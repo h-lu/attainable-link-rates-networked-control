@@ -2,7 +2,7 @@
 
 **Haibo Lu** · Shanghai Institute of Technology
 
-[Read the paper (PDF, 60 pages)](Attainable-Link-Rates.pdf) · [Complete LaTeX and reproducibility archive](Attainable-Link-Rates-reproduction.zip) · [Reproduction instructions](reproduction/README.md)
+[Zenodo DOI (v1.0.0)](https://doi.org/10.5281/zenodo.25549528) · [Read the paper (PDF, 60 pages)](Attainable-Link-Rates.pdf) · [Complete LaTeX and reproducibility archive](Attainable-Link-Rates-reproduction.zip) · [Reproduction instructions](reproduction/README.md)
 
 ## The problem
 
