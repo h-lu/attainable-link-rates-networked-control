@@ -1,0 +1,392 @@
+\section{Selecting the attainable points of a closed region}\label{sec:realization}
+
+We use \lref{lem:plant} with binary demands. An output bit $d_e$
+means $m_e=2^{d_e}$. The main difficulty is that the program may
+be interrupted after any prefix, even before a proposed point has
+been verified. For $K\ne\varnothing$ we arrange that the vector
+of average costs on each prefix dominates a point of $K$.
+For $K=\varnothing$ the program always demands one bit per edge.
+At a boundary point of a nonempty $K$, a supporting linear
+functional will bound the frequency of resets.
+
+\subsection{Periods that may be started safely}\label{sec:charge}
+Fix one set of range data and suppress its radius index. Write
+$B'$ for the c.e.\ set of all rational convex combinations of the
+generators $B$. For every $y\in K$ and $\epsilon>0$ there is
+$b\in B'$ with $b<y+\epsilon\one$. This follows by approximation
+in the convex hull and then by rational approximation of the
+coefficients.
+
+At reset and until a first period is started, the output is $\one$.
+A reset takes one full tick. On a nonreset run the program chooses
+one of the alternatives specified below. For each ordinary rate
+$p$ it uses the period $W_p$ of \eqref{eq:ceilword}, starting at
+its first letter. A finite insertion at rate $q$ uses an initial
+part of $W_q$, also starting at its first letter. The program can
+take as long as necessary to compute a new word on a spare track.
+In the meantime it continues the last approved period.
+
+Fix $q_0\ge1$ so large that $\beta+4\epsilon_1<1$, where
+\begin{equation}\label{eq:eps}
+             \epsilon_t=2^{-q_0-t},\qquad \delta_t=\epsilon_t/2
+             \quad(t\ge1).
+\end{equation}
+Three of the alternatives proceed in stages. We call the installation
+of an ordinary period a \emph{commit}. A single binary field marks
+each commit and is zero at all other times. We say that an execution
+makes infinite progress if it has infinitely many commits.
+
+The program counts stages on its work tape. Between the commit at
+stage $t$ and the next commit it must produce at least $t$ ordinary
+outputs. If the stage includes insertions, it must produce at least
+$t$ ordinary outputs before the first insertion, between successive
+insertions and after the last one before the next commit. The program
+can enforce these delays by counting to $t$ on the tape. It chooses
+the alternative and any integer index $j$ before the first commit.
+To choose a natural number, it appends one stroke at a time and then
+stops, taking at least as many ticks as the value chosen. All
+searches below run on the machines themselves, without an oracle.
+
+For \eqref{eq:C} and \eqref{eq:D}, write eligibility as
+$\forall l\ \exists m\ P(j,l,m)$ with $P$ decidable. At stage $t$
+the program first finds witnesses for all $l\le t$. Given a computable
+nondecreasing sequence $d_s$ of candidate vectors for that stage,
+it then searches for
+\begin{equation}\label{eq:license}
+       s\ge t,\quad b\in B',\quad b<d_s+\epsilon_t\one .
+\end{equation}
+The program dovetails the searches over all pairs. Only when it has
+found such a pair does it commit to $p_t=d_s+2\epsilon_t\one$.
+Since $p_t-\delta_t\one$ dominates $b$ and $K$ is an upper set,
+\begin{equation}\label{eq:buffer}
+                       p_t-\delta_t\one\in K .
+\end{equation}
+If $d_s$ converges to $y\in K$, the approximation property of $B'$
+ensures that the search terminates. The program repeats all checks
+at the next stage. If a search never finishes, the old period
+continues.
+
+\subsection{Four ways of specifying the output}\label{sec:modes}
+We start with finite periods and then consider the three ways
+to keep changing the period. The distinction matters at a budget
+$R\in I\cap\partial K$. For a nonnegative supporting vector
+$\lambda$ with $\lambda\cdot\one=1$ and
+$\lambda\cdot(p-R)\ge0$ on $K$, call $\lambda\cdot(p-R)$ the
+excess of $p$ at this support. By \eqref{eq:buffer} the ordinary
+rate at any fixed stage has excess at least $\delta_t$.
+Only a final period can have zero excess without further commits.
+
+\parthead{Finite periods}
+The program can choose a rational $p\in[0,1)^d$ strictly above
+some enumerated $b\in B'$ and repeat $W_p$ forever. These choices
+approximate the closed region. It can also choose a listed generator
+$s$ from item~(4) of \dref{def:admissible} and repeat $W_s$.
+It obtains a finite certificate by specifying an enumeration step
+and an entry and running the enumeration through that step.
+The finite calculation, including the preparation of the word,
+precedes all uses of the period. The work tape is then frozen.
+
+For \eqref{eq:S} we use the same rule, together with a test that
+an indicated machine $M$ never halts. In this case the list is
+internal to $K$. The test, constructed in \crefsec{sec:storage},
+has two properties. A nonhalting entry can run forever with
+finite-state devices. A halting entry requires a reset in finite
+time. Until that time the assigned $s$ is already in $K$. The
+construction for item~(4) needs no such test.
+
+\parthead{A computable window bound}
+For an index $j$ in \eqref{eq:D} we take
+$d_s=\max_{1\le l\le s}a_{jl}$ in \eqref{eq:license}. If $j\in G_D$
+and $u_j\in I$, then $u_j\in K$ by \eqref{eq:chain}. Since the
+candidate vectors converge to $u_j$, each stage finishes.
+Conversely, on any run with infinitely many commits, $j\in G_D$ and
+\begin{equation}\label{eq:Dlimit}
+       p_t\longrightarrow u_j,\qquad p_t\le u_j+2\epsilon_t\one .
+\end{equation}
+There are no insertions in this alternative.
+
+We can compute a bound as in \eqref{eq:mod} at $u_j$ itself. Given
+$k$, we choose $t$ with $2\epsilon_t+1/t\le2^{-k-1}$ and simulate
+the program until the first output of stage $t$, at global time
+$T$. A window of length $n$ in the tail meets at most $n/t+2$
+pieces, counting each installation once. Each piece contributes at
+most one unit of rounding error per coordinate. Allowing also for
+the first $T$ ticks, we obtain from \eqref{eq:ceilword} and
+\eqref{eq:Dlimit} the following bound on any length-$n$ average,
+\[
+                 u_j+\left(2\epsilon_t+\frac1t+
+                           \frac{T+2}{n}\right)\one .
+\]
+One may take $N(k)=2^{k+1}(T+2)$. The computation has no need of an
+upper approximation to $u_j$.
+
+\parthead{A computable protocol without a required bound}
+For \eqref{eq:C} put
+\begin{equation}\label{eq:d}
+ d(i,s)=\min_{1\le r\le i}\max_{1\le l\le s} b_{jrl},
+ \qquad y_i=\lim_s d(i,s)=\min_{1\le r\le i}\sup_{l\ge1} b_{jrl}.
+\end{equation}
+Thus $y_i\downarrow v_j$ coordinatewise. At stage $t$ use
+$d_s=d(t,s)$ in \eqref{eq:license}. If $j\in G_C$ and $v_j\in I$,
+then $y_t\ge v_j\in K$, so each stage finishes. On any run with infinitely many
+commits,
+\[
+                         p_t\le y_t+2\epsilon_t\one .
+\]
+At a commit the approximation in \eqref{eq:d} may still be too small.
+To obtain a matching lower bound, the program makes one insertion
+for each $1\le i\le t$ at stage $t$. This insertion lasts exactly
+$i$ ticks at rate
+\begin{equation}\label{eq:pulse}
+                         \max\{p_t,d(i,t)\}.
+\end{equation}
+There is a second family of insertions. Fix an enumeration of programs
+on their own indices $i=1,2,\ldots$, counting time from one.
+If program $i$ first halts after $s$ steps, insert $s$ ticks at rate
+\begin{equation}\label{eq:haltpulse}
+                            p_t+\epsilon_i\one
+                   \quad\text{at stage } t=\max(i,s).
+\end{equation}
+Only simulations of $t$ programs for $t$ steps are needed at stage $t$.
+Both families respect \eqref{eq:buffer}, and all coordinates are below
+one by \eqref{eq:eps}.
+
+The two kinds of insertions serve different purposes. Formula
+\eqref{eq:pulse} determines the exact rate, while \eqref{eq:haltpulse}
+will rule out a computable window bound on the boundary.
+
+\begin{lemma}\label{lem:Cmean}
+On a run of the \eqref{eq:C} program with infinitely many
+commits, $j\in G_C$ and the long-window rates of the required
+bits form the vector $v_j$. If $j\in G_C$
+and $v_j\in I$, a single computable run attains it.
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound.} Infinitely many commits imply that the
+eligibility tests pass at every level. For each fixed $i$ we can
+choose $t\ge i$ so large that $d(i,t)\ge y_i-i^{-1}\one$.
+By the prefix inequality in \eqref{eq:ceilword}, the length-$i$
+insertion \eqref{eq:pulse} then has average at least
+$v_j-i^{-1}\one$. Letting $i\to\infty$ gives the lower bound.
+
+\emph{Upper bound.} Fix $\zeta>0$ and choose $i_0$ so large that
+$y_i\le v_j+\zeta\one$ and $2\epsilon_i\le\zeta$ for $i\ge i_0$.
+Each index $i<i_0$ contributes at most one insertion of the form
+\eqref{eq:haltpulse}. We can therefore start at any sufficiently
+late stage $T\ge i_0$ beyond all these insertions. In this tail the
+ordinary and inserted rates are at most $v_j+3\zeta\one$, except
+possibly for insertions \eqref{eq:pulse} with $i<i_0$. Each exception
+lasts less than $i_0$ ticks.
+
+In an interval of length $n$ in the tail, each intervening complete
+ordinary piece lasts at least $T$ ticks. The interval thus meets
+at most $n/T+2$ ordinary pieces and at most $n/T+3$ insertions.
+Allowing one unit of rounding error for each nonexceptional piece
+and the full cost of each exception, we bound the average by
+\[
+              v_j+\left(3\zeta+
+               (i_0+2)\frac{n/T+3}{n}\right)\one .
+\]
+For fixed $T$ the initial segment we omitted has fixed length.
+We first let $n$ tend to infinity, then $T$ tend to infinity and
+finally $\zeta$ decrease to zero. This proves the upper bound.
+If the index is eligible and $v_j\in I$, all searches terminate
+and the run is computable once we have chosen $j$.
+\end{proof}
+
+\parthead{Arbitrary protocols}
+We need a witness that survives the analytic test but cannot arise by
+taking limits of runs of a computable protocol at a boundary point.
+Write $\halt$ for the halting problem. A sequence $f$ is bounded
+by $g$ if $f(i)\le g(i)$ for every $i$.
+
+\begin{lemma}\label{lem:jump}
+There exists a decidable tree $T_*$ on natural numbers with an infinite
+path but no infinite path bounded by a function computable in $\halt$.
+\end{lemma}
+
+\begin{proof}
+We start both lists of programs, the coordinates and the computation
+steps at one. Coordinate $i$ encodes a pair $(a_i,b_i)$ by an
+integer at least as large as either entry. We use $a_i$ for the
+first halting time of ordinary program $i$ on input $i$, with zero
+for nonhalting. On a prefix of length $l$ we check positive times
+exactly and zero entries through step $l$.
+
+We can now answer queries to $\halt$ of index at most $l$ using the
+signs of the $a_i$. We simulate each of the first $l$ oracle programs
+on its own index for $l$ steps, suspending a simulation if it asks a
+query outside this range. If program $i$ halts during the simulation,
+its halting time must be at most $b_i$. We impose these checks on
+every shorter prefix as well.
+
+The true records give a path if for the second entries we use the
+actual relative halting times, or zero in the nonhalting case.
+Conversely, on any infinite path the answers to all ordinary halting
+queries are correct. Every relative halt uses only finitely many
+queries and is eventually seen. A bound on the path computable in
+$\halt$ would therefore let us decide the halting problem relative
+to $\halt$ using that same oracle. This contradicts diagonalization
+by the program that loops if the decision predicts its own halt and
+halts otherwise.
+\end{proof}
+
+The analytic alternative chooses digits and witness entries for
+$U^\A$ as in \crefsec{sec:descriptions}, together with a path through
+$T_*$. At stage $t$ it extends the analytic prefix to length $t+q_0$
+and the auxiliary prefix to length $t$. It checks both prefixes.
+It writes the auxiliary coordinate in unary, with a separate command
+field for its append decisions. Let $r_t$ denote the vector of binary
+partial sums. Require $r_t\le h\one$ and search for
+\[
+                b\in B',\qquad b<r_t+\tfrac32\epsilon_t\one .
+\]
+Only then commit $p_t=r_t+2\epsilon_t\one$. This satisfies
+\eqref{eq:buffer}. For a true witness of $x\in U^\A$ one has
+$r_t\le x\le r_t+\epsilon_t\one$, so all searches finish. Conversely,
+infinitely many commits give $p_t\to x\in U^\A$. The average required
+cost converges uniformly over long windows to $x$. Indeed, after
+stage $T$ the error from cutting periods is at most $n/T+2$ on
+$n$ ticks, and the ordinary rates converge. There are no insertions.
+
+\subsection{What can survive repeated resets?}\label{sec:reset}
+The preceding constructions give the proposed points from single
+runs. We must still control limits of different trials. At global tick $k$ let
+$\kappa_k$ be the command. On the priced edges the actual costs
+$c(k)$ and the minimum demands $d(k)$ satisfy
+\[
+  c_e(k)=\log_2 M_e(k)\ \ge\ d_e(k)=\log_2 m_e(\kappa_k).
+\]
+For the proof we assign a third vector $p(k)$, equal to $\one$ on a
+reset or during initial preparation and to the ordinary or inserted
+rate otherwise. The essential prefix inequality is
+\begin{equation}\label{eq:prefix}
+       \sum_{k<n} c(k)\ \ge\ \sum_{k<n}d(k)\
+                   \ge\ \sum_{k<n}p(k)\qquad(n\ge1).
+\end{equation}
+The first inequality is \eqref{eq:lower}. For the second, we separate
+the insertion ticks from the ordinary ticks. Even if a reset
+interrupts a word, the ordinary ticks for each installation form a
+prefix of its repetition. Each insertion is itself a prefix of
+another repetition. Summing the prefix inequalities in
+\eqref{eq:ceilword} gives the result. After a reset each new word
+starts at its first letter, so $\sum d(k)\ge\sum p(k)$ also holds on
+every prefix beginning immediately after a reset.
+
+Suppose $K$ is nonempty. All $p(k)$ belong to $K$, since $\one\in K$
+and we checked every other assigned vector before use. By convexity
+their average belongs to $K$. By upward closure the same holds for
+the actual average on every prefix, including the mean of any safe
+finite table starting from $Q$. Hence every achieved $R\in I$ belongs
+to $K$ by closedness and the window bounds. If $K$ is empty, the
+program always demands $\one$, giving the empty envelope in
+\eqref{eq:envelope}.
+
+Let $R\in I\cap\partial K$ be achieved. By separation for closed
+convex sets and upward closure, there is a supporting vector
+$\lambda$ with
+\begin{equation}\label{eq:normal}
+   \lambda\ge0,\qquad \lambda\cdot\one=1,\qquad
+   \lambda\cdot(p-R)\ge0\quad(p\in K).
+\end{equation}
+For example one can take a limit of unit inward normals obtained by
+projecting exterior points tending to $R$ onto $K$, then normalize
+by the coordinate sum. The rays $R+\R_+^d$ give nonnegativity.
+Each reset contributes at least $1-h$ to this excess. Thus
+\begin{equation}\label{eq:resets}
+ (1-h)\#\{k<n:\kappa_k=\#\}
+              \le \lambda\cdot\sum_{k<n}(c(k)-R)=o(n).
+\end{equation}
+For the last equality, the left inequality gives nonnegativity
+and the componentwise window bounds give upper limit zero after
+division by $n$.
+
+\emph{Extraction after a reset.} If there is a last reset we use
+the run following it. Otherwise, since the resets have density zero,
+we can find arbitrarily long runs beginning just after a reset.
+Over the finite command alphabet we take a diagonal subsequence
+from the beginnings of these runs. Every finite prefix of the limit
+occurs immediately after a reset. By \lref{lem:plant} and the
+initialized row rules, we obtain a legal infinite run with no further
+reset. Each finite interval of its \emph{required} costs occurs in
+an original run and is bounded there by the calendar costs on an
+interval of the same length. Thus every bound \eqref{eq:mod} passes
+to this run, whether or not the bound is computable.
+
+\emph{Possible runs.} Initial preparation cannot last forever, since
+it costs one on each edge. Suppose a staged alternative stops making
+progress after $t$ commits. That stage has only finitely many
+insertions, each finite. The remaining ordinary tail would have
+excess at least $\delta_t$ by \eqref{eq:buffer} and \eqref{eq:normal},
+contrary to the inherited bounds.
+
+There are two possibilities left. For a final period the mean is at
+most $R$. If it strictly exceeded a generator from $B'$, then $R$
+would be interior to $K$. A listed generator gives membership in
+$U^{\Sfin}$ provided the nonhalting test, when used, passes.
+For infinitely many commits we obtain
+\[
+\begin{array}{lll}
+ \eqref{eq:D}: &j\in G_D,\quad u_j\le R &\Longrightarrow R\in U^\D,\\
+ \eqref{eq:C}: &j\in G_C,\quad v_j\le R &\Longrightarrow R\in U^\C,\\
+ \text{analytic test}: &x\in U^\A,\quad x\le R &\Longrightarrow R\in U^\A .
+\end{array}
+\]
+Indeed all eligibility or prefix tests pass. In the first case
+the rates converge to $u_j$ by \eqref{eq:Dlimit} and the interval
+rounding estimate in \eqref{eq:ceilword}. The other two cases
+use \lref{lem:Cmean} and the analytic construction following
+\lref{lem:jump}.
+
+\subsection{Separating the strategy classes}\label{sec:separation}
+Extraction of a limiting word may discard computability. The next
+three arguments use properties of the \emph{original} protocol to
+exclude the undesired alternatives. None requires computing a
+supporting vector.
+
+\parthead{A computable protocol}
+Suppose we obtained the analytic alternative from a computable
+protocol. We can compute the original command sequence because $v$
+has no incoming edge. For fixed $i$ we enumerate the lengths observed
+in all unary choices of the $i$th coordinate of $T_*$, including
+partial choices. We can identify the stage and the choice by
+simulating the tape calculation from each reset. During a choice
+the ordinary rate stays fixed. Its excess is at least $\delta_i$
+by \eqref{eq:buffer}, and before the first commit the excess is
+at least $1-h>\delta_i$. Thus on any $n$ ticks forming an interval
+within the choice the total supporting excess of the required cost
+is at least
+\[
+                               n\delta_i-1
+\]
+by the interval bound in \eqref{eq:ceilword}. The original window
+constraint thus bounds these lengths for fixed $i$, uniformly over
+all resets. Their running maximum, initialized at zero, stabilizes.
+Its limit is computable in $\halt$, since the oracle can decide
+whether a larger value will ever appear. Each completed choice in the
+limiting word appears in the original sequence. This would give a
+path excluded by \lref{lem:jump}.
+
+\parthead{A computable window bound}
+Suppose a protocol of type $\D$ yielded the alternative of
+\eqref{eq:C}. If program $i$ halts at step $s$, the entire insertion
+\eqref{eq:haltpulse} occurs in the limiting word. By the prefix
+inequality its mean supporting excess is at least $\epsilon_i$.
+At precision $q_0+i+1$ the tolerance in \eqref{eq:mod} is only
+$\epsilon_i/2$. Since the limiting word inherits this bound, we have
+\[
+                         s<N(q_0+i+1).
+\]
+With a computable $N$ we could therefore decide halting. This is
+why the insertions \eqref{eq:haltpulse} exclude the branch
+\eqref{eq:C} for type $\D$.
+
+\parthead{A finite-state protocol}
+The original command word is ultimately periodic. By
+\eqref{eq:resets} it has a last reset. The resulting run cannot
+have infinitely many marked commits with gaps tending to infinity.
+Thus it must use a final period.
+
+Together with the inclusions in \eqref{eq:chain}, these exclusions
+give the required upper set for each type on $I\cap\partial K$.

@@ -1,0 +1,787 @@
+\section{Realization with a single convex target}\label{sec:convex}
+
+So far we have used separate boxes for different labels. Does the
+difficulty of attaining a boundary rate depend on the resulting
+disconnected target? To obtain a convex target we use a separate
+coordinate for each possible value of a label. The initial states
+can now include intermediate values of both current and delayed
+labels. A reset must work from all these states.
+
+\begin{mainthm}\label{thm:convex}
+The following restrictions on $Q$ are possible.
+\begin{enumerate}
+\item All realization and hardness assertions of
+Theorems~\ref{thm:levels}--\ref{thm:burst} hold with $Q$ a single
+compact rational polytope of nonempty interior.
+\item The realizations of \tref{thm:range}\textup{(1)}, also
+on the graphs in \tref{thm:arch}\textup{(2), (3)}, can use
+a single rational ellipsoid. The lower bounds for $\A,\C,\D$ in
+\tref{thm:graph}\textup{(2)} also hold with one ellipsoid.
+\item The entire dichotomy of \tref{thm:graph} holds for
+ellipsoids, including the one-edge finite-state lower bound.
+\item All the realizations of \tref{thm:range} and
+\pref{prop:fast}, also on the graphs and with the pricing of
+\tref{thm:arch}\textup{(2), (3)}, can use a single rational ellipsoid.
+In particular one ellipsoid suffices for both rows of
+\tref{thm:levels} on the four edges in \eqref{eq:featured}.
+\item The lower bounds and fixed-plant assertions of
+\tref{thm:burst} hold with ellipsoids.
+\end{enumerate}
+The ellipsoids are joint targets of unrestricted dimension.
+Their defining positive definite quadratic forms need not be
+block diagonal. For the auxiliary graph in \tref{thm:range} the
+stated contraction and bounded-memory conclusions are retained.
+The transfer to \tref{thm:arch}\textup{(2)} concerns the regions
+and envelopes only. In \tref{thm:arch}\textup{(3)} the reserve
+row retains bounded memory, and the construction for both rows
+of \tref{thm:levels} retains contraction. The recurrent comparison
+in \crefsec{sec:fanout} has no contraction hypothesis.
+\end{mainthm}
+
+The ellipsoid in part~\textup{(2)} needs to detect only failures
+with a fixed positive gap. Part~\textup{(3)} adds a single terminal
+comparison with arbitrarily small gap. In part~\textup{(4)} such
+comparisons must continue indefinitely while the plant retains
+the product used in the next test. Part~\textup{(5)} also limits
+the cost of preparation.
+
+\subsection{Turning finite implications into linear inequalities}
+We first arrange that every check, once the relevant finite labels
+are specified, is a conjunction of affine inequalities. The labels
+will then be implemented with suitable slack.
+
+\begin{proof}[Proof of \tref{thm:convex}\textup{(1)}]
+We first express the report and wildcard tests by affine inequalities
+for fixed labels. We then encode the labels so that a single
+polytope enforces all these conditional tests.
+
+\parthead{Step 1. Reports}
+For a sign report, membership in $\mathcal S(b^+)$ following
+\eqref{eq:raw} requires just one affine inequality,
+$b^+\ge-8$ for $+$ or $b^+\le8$ for $-$. On a data edge of peak
+$P>2$ we use one fresh coordinate $a^+=w_a$, $|a|\le4$, with
+measurement error at most $1/(10P)$. For each required size
+$m\le P$ we divide the real line at
+\[
+                   -1+2i/m,\qquad i=1,\ldots,m-1 .
+\]
+Read the interval of the perturbed coordinate for each $m$,
+with any fixed tie rule. This is a finite joint reading.
+Use $b^+=100P a+w_b$ in a box $|b|\le400P+10$. For a reported
+interval require $b^+/(100P)$ to lie in its closure enlarged at
+each finite end by $1/(4P)$. These are affine inequalities.
+The $m$ midpoints $-1+(2i-1)/m$ for $1\le i\le m$ force the
+respective reports with zero delay noise. At radius $3/2$, even
+with a further unit perturbation of the updated state, the
+discrepancy from the measured value is at most
+\[
+                  1/(10P)+(3/2+1)/(100P)<1/(4P).
+\]
+Thus all upper constructions still have strict slack on these
+tests. This includes the variable-sized demands in
+\crefsec{sec:select}.
+
+\parthead{Step 2. Comparing a row of wildcard inputs}
+We retain the affine tests in \lref{lem:anchors} for the two forced
+answers. To replace the conditions on the absolute values of several
+delays by a single comparison, we add the following chain at each
+source, with $m=4L$ as in \eqref{eq:probe},
+\[
+ \begin{split}
+      v_1^+&=Ga^2+w_1',\qquad v_{j+1}^+=v_j+w_{j+1}',\\
+       G&=100(m+1)^3,\qquad |v_j|\le16G+10j
+                         \quad(1\le j\le m).
+ \end{split}
+\]
+Index the query edges by $e=1,2$. At the end of a checking row
+the $q=L-1$ answer bits on each edge have delays $1,\ldots,q$,
+with delay one for the last bit. The spacing between checking rows
+is $s=L$ in \crefsec{sec:merge} and $s=2L$ in
+\crefsec{sec:allpriced}. For the first row after reset we need only
+$D=\{1,\ldots,q\}$. For every later row we also need the preceding
+checking row, so $D=\{1,\ldots,q\}\cup\{s+1,\ldots,s+q\}$.
+Whenever the labels violate a row test, we require
+\[
+ \sum_{(e,j)\in\mathcal D} v_{e,j}\ge G/10,\qquad
+ \mathcal D=\{1,2\}\times D,\qquad |\mathcal D|\le4q\le m.
+\]
+On the all-wildcard trials
+with $a=0$ at those ticks and zero delay noise, the sum is zero.
+Thus every required test still applies. For honest answers a
+failed row test requires at least one nonwildcard reading at
+these positions. Then $|a|\ge 0.4$ there. Even throughout the
+unit cube about the successor at radius $3/2$ the sum is at least
+\[
+                         0.16G-m(1.5m+1)>G/10 .
+\]
+All delayed terms used here originate after a reset. The boxes
+also allow shifts from arbitrary initial points. The extra chain
+has bounded memory, and its Lipschitz estimates are of the same
+triangular form as in \lref{lem:machine}.
+
+\parthead{Step 3. Storing and testing labels}
+Replace \eqref{eq:labels}, at each vertex with finite label set $J$,
+by the coordinates
+\begin{equation}\label{eq:onehot}
+    Z_j^+=H\mathbf 1_{\{u=j\}}+w_j,\qquad
+    \widehat Z_j^+= Z_j+\widehat w_j\qquad (j\in J)
+\end{equation}
+in boxes $[-6,H+6]$ and $[-12,H+12]$, respectively.
+Here $H$ will be a sufficiently large positive integer. At a
+vertex reporting the common command include an additional flag $F$ and its delay with
+the same bounds, updated by $F^+=H+w_F$ and
+$\widehat F^+=F+w_{\widehat F}$. Require $\widehat F\ge H/2$
+whenever the current command is a nonreset. The flag replaces
+the dummy-label test.
+
+We enumerate the tuples of current and, where necessary, previous
+labels. For an illegal tuple we impose the impossible inequality
+$1\le0$. For a legal tuple we impose each required affine inequality
+$g(x)\le0$ separately. This includes the conditional tests in
+\crefsec{sec:fanout}. If the tuple violates the test for state $t$,
+we require $z_t-1/2\le0$ in the normalized coordinates. For the
+flag test we take $g=1/2-\widehat F/H$.
+
+Every antecedent includes a current label. In particular, tests on
+previous records include the current command, and tests at reset
+use only current labels and reports. We impose the numerical boxes
+unconditionally, including the upper endpoint in \eqref{eq:discount}.
+
+For such an implication write $X_1,\ldots,X_l$ for the indicator
+coordinates of its specified labels, using the delay for a previous
+label. Impose the single linear inequality
+\begin{equation}\label{eq:gate}
+                g(x)\le M\sum_{i=1}^l (1-X_i/H).
+\end{equation}
+Take $M>2+2\max|g|$ for all the tests on their boxes, using a
+uniform bound for the normalized flag for $H\ge100$. The right
+side vanishes on an exactly matching tuple without label noise.
+With exact labels any mismatch gives at least $M$.
+
+To bound the error in \eqref{eq:gate}, consider the entire depth-one
+cube about an intended update. Each correctly written coordinate is
+within $3$ of its new center, and a copy of a previously written
+coordinate is within $5$ of its center. At the first update, even
+an arbitrary old indicator has delayed value at most $H+9$ throughout
+the cube.
+
+On a match the corresponding $g$ has a strictly negative upper
+bound by the sign estimates of \lref{lem:plant}, Steps~1 and 2,
+the bounds for \eqref{eq:soft} and the estimate
+$\widehat F/H\ge 1-5/H$ after initialization. Illegal tuples never
+match. We choose a common rational slack $\sigma>0$ for the finitely
+many bounds and take $H$ large enough that $10Ml/H<\min(1,\sigma)$
+for every implication. On a match the negative error on the right
+of \eqref{eq:gate} is then smaller in magnitude than $\sigma$.
+
+On a mismatch the right side is at least $M-1$, strictly above $g$.
+This holds even at the first update. Any test that uses a previous
+record requires a current nonreset label, which necessarily
+mismatches at that update.
+
+For the lower bounds start with all indicator and flag coordinates
+zero. Put all fresh inputs at their required trial values, with
+the remaining numerical coordinates in the interiors of their
+boxes. This gives interior initial states since every antecedent
+includes a current label. Taking zero label and flag noise requires
+an initial reset and then enforces the exact label tests. The other
+disturbances used in the lower bounds are independent of these.
+In particular the product score is unaffected. Conversely the
+first reset just verified is safe from the entire polytope for
+every intended implementation. The extra shifts preserve all
+stated memory and contraction properties.
+\end{proof}
+
+\subsection{Selecting a violated inequality by a fresh disturbance}\label{sec:quad}
+To test an individual affine inequality we add an unread coordinate
+$\theta_i^+=w_i'$ for each inequality, with independent disturbances.
+Once the readings and actions are fixed, we choose the disturbances
+and test every point of the unit depth cube about the successor.
+At radius one we may take $w_i'$ and its depth offset both equal to
+$+1$ or both equal to $-1$. At the point tested this gives
+$\theta_i=2$ or $-2$. Thus the multiplier $2+\theta_i$ can select
+one inequality with weight four and suppress the others.
+
+The initial state needs separate attention. An ellipsoid designed
+to test the next update need not confine the old labels to their
+former boxes at time zero.
+
+\begin{proof}[Proof of \tref{thm:convex}\textup{(2)}]
+We first separate the initial-state issue from the inequalities.
+Then we construct the quadratic form. We include constants for
+use with the product test in parts~\textup{(3)} and
+\textup{(4)}.
+
+\parthead{Step 1. What the reset has to clear}
+Denote by $a$ the $q\ge1$ independent fresh inputs, updated
+to fresh disturbances. In each application count all such inputs
+in $q$, including any for the product or the comparison at a
+common sender. All readings are functions of these
+coordinates and measurement errors alone. Write $x$ for the
+remaining coordinates, excluding new coordinates to be added
+below. Let
+\[
+              g_i(x)\le0,\qquad g_i(x)=A_i x+c_i,
+                         \qquad 1\le i\le b,
+\]
+be the tests \eqref{eq:gate} with the right side subtracted.
+They involve updated labels, delays and comparison states.
+No test uses the fresh coordinates of the \emph{successor}.
+We omit the old box inequalities. Their bounds on the intended
+updates will be obtained directly.
+
+At every vertex we add a reset bit to the action and use finite
+tests of current labels to require agreement with the command.
+In the intended execution the devices know the resets by design.
+On a local reset we clear the stored delays to zero plus noise,
+including the delayed labels and flag. We write the new labels and
+current flag as usual and initialize the comparison automaton to
+its prescribed state plus noise.
+
+The delay needed to check the sign at the reset itself is the
+one exception. We fix $R_* =4(q+1)$ and replace \eqref{eq:raw}
+throughout by
+\begin{equation}\label{eq:largesign}
+        b_{\rm sign}^+=20a_j+a_j^2/(100R_*^2)+w_b
+\end{equation}
+for an individual fresh sign. Its bound for $|a_j|\le R_*$
+is $20R_*+10$, with the same sign implications and strict slack
+as before. The probe chains of \eqref{eq:probe} and Step~2 of
+part~\textup{(1)} are cleared on reset. They are used only on
+inputs that arose after it. Choose the constants in
+\eqref{eq:gate} with the updated bounds.
+
+Consequently the first prescribed reset ignores all of $x(0)$,
+and its sign tests work from $\|a(0)\|_\infty\le R_*$. All later
+fresh inputs have magnitude at most $3/2$ at that disturbance
+radius. By the earlier estimates we have computable rational
+bounds $B_*,G_*$ such that, on the whole depth-one cube about
+every intended successor through radius $3/2$,
+\begin{equation}\label{eq:bounded}
+              \|x\|_2\le B_*,\qquad -G_*\le g_i(x)\le0 .
+\end{equation}
+Indeed each shifted record is now either cleared or a copy of
+a record written since initialization. For the soft automaton
+its prescribed reset and the uniform approximation on its boxes
+give the bounds at every later tick.
+
+For necessity we start with $x(0)=0$ and the prescribed forced
+inputs. The initial flag still requires a reset, since a nonreset
+copies the zero flag. On the trials with exact label centers used
+in the lower bounds, the failures have a common gap
+\begin{equation}\label{eq:violate}
+                         g_i(x)\ge\gamma>0
+                      \quad\text{for some }i.
+\end{equation}
+Indeed, an illegal label tuple gives one and a missing initial
+reset gives $1/2$. A false sign at $a_j=\pm1$ with zero delay
+noise violates the sign inequality strictly by \eqref{eq:largesign}.
+The probes at $-1,0,1$ have the strict separations of
+\lref{lem:anchors} and Step~2 of part~\textup{(1)}. An invalid
+active comparison in \eqref{eq:soft} gives at least $0.965-1/2$.
+Thus we may take $\gamma=1/4$ for these particular trials. We use
+no such estimate for arbitrary violations of affine inequalities.
+
+\parthead{Step 2. An ellipsoid}
+Place the $b$ unread selectors at one vertex.
+Use positive rational coefficients $\epsilon,D,W$ and set
+\begin{equation}\label{eq:quadratic}
+ \begin{split}
+ F(a,\theta,x)&=W\|a\|_2^2+D\|\theta\|_2^2+
+       \epsilon\|x\|_2^2+\sum_{i=1}^b(2+\theta_i)g_i(x),\\
+                 K_*&=4(qW+bD).
+ \end{split}
+\end{equation}
+We first take $\epsilon B_*^2<\gamma/16$, leaving room to decrease
+$\epsilon$ before fixing the remaining coefficients. We then take
+$4D\epsilon>\sum_i\|A_i\|_2^2$. By Cauchy--Schwarz the quadratic
+part in $(\theta,x)$ is positive definite, so we can compute the
+rational minimum $-C_*$ of $F-W\|a\|_2^2$ by solving linear
+equations. We choose $W$ large enough that
+\[
+                W>4bD+2\gamma+|C_*|.
+\]
+Then $F\le K_*+2\gamma$ implies $\|a\|_2^2\le4q+1$ and in
+particular $\|a\|_\infty\le R_*$. Increase $W$ further if needed
+so that $x=\theta=0$ and $\|a\|_\infty\le1$ give $F<K_*$.
+This is possible since the coefficient of $W$ on the left
+is at most $q$. All changes are effective.
+
+Use the target $F\le K_*+\gamma$. At radius one, on a depth-one
+cube, $|a_j|,|\theta_i|\le2$ after a tick. On intended updates
+all terms $(2+\theta_i)g_i(x)$ are nonpositive. At radius
+$1+\delta\le3/2$ the increase above $K_*+\epsilon B_*^2$ is
+bounded by
+\begin{equation}\label{eq:extra}
+              (4\delta+\delta^2)(qW+bD)+b\delta G_* .
+\end{equation}
+Indeed each multiplier is at least $-\delta$. Thus one sufficiently
+small rational $\delta>0$ works uniformly over all intended
+executions. The new ellipsoid contains all the initial trials,
+and the initial bound just proved permits the reset from every
+point of the ellipsoid.
+
+Conversely, at a tick witnessing \eqref{eq:violate} for index
+$i$, take the fresh disturbances and their depth offsets at
+matching endpoints. At the point tested we then have
+\[
+  |a_j|=2\quad(1\le j\le q),\qquad
+  \theta_i=2,\qquad \theta_l=-2\quad(l\ne i).
+\]
+We keep $x$ at the violating successor, with zero depth offset
+in that block. Neither the readings nor this value of $x$ depends
+on the new fresh or selector disturbances.
+We obtain $F\ge K_*+4\gamma$. Hence every forced trial used
+in the earlier arguments still enforces its tests. The readout
+of a soft comparison, when used, has exactly the same induction
+from a reset. In particular all the sign-word arguments of
+\crefsec{sec:inside} apply.
+
+The reserve realizations in this part use no product test from
+\lref{lem:machine}. Their upper constructions at radius $3/2$
+therefore work at $1+\delta$ with the new target. Their lower
+bounds already follow at radius one. The extra coordinates are
+fresh at every tick, and clearing a shift can only shorten its
+memory.
+\end{proof}
+
+\subsection{A terminal comparison with arbitrarily small slack}\label{sec:terminal}
+For a finite accepting word the sign in \crefsec{sec:loop} can
+be arbitrarily close to zero. No uniform slack is available for
+rounding that test. Instead we arrange a known maximum for the
+quadratic cost of all other coordinates on the very tick of the
+comparison.
+
+\begin{proof}[Proof of \tref{thm:convex}\textup{(3)}]
+The upper bound in \tref{thm:arch}\textup{(1)} applies to arbitrary
+targets of \crefsec{sec:model}. By part~\textup{(2)} it remains
+to prove the finite-state lower bound on a single edge, possibly
+a loop. On a larger graph only
+that edge is needed, as in \crefsec{sec:witness}.
+
+We modify the timing in \crefsec{sec:loop} to obtain a fixed label
+at finish. We then compute the maximum contribution of the other
+coordinates at this tick and compare the two possible signs.
+
+\parthead{Step 1. The last report}
+In \crefsec{sec:loop} the receiver reports a sign even at finish.
+Here we insert a compulsory preparation tick immediately before
+finish. Its command label is fixed, it requires a fresh sign report
+and it uses $y^+=y/4+w_y-\one$. Only finish or reset may follow.
+Every tick before finish, including every reset, requires a fresh
+report. Finish and idle have fixed labels and require no sign.
+
+At finish we apply the opposite row of \lref{lem:score} to the
+current $y$ as in \crefsec{sec:loop}, write $y^+=w_y$ and replace
+the sign delay by fresh noise. We store the command and sign report
+separately and delay only the command. On a loop both fields belong
+to one action. At unused vertices a reset field and a fixed nonreset
+action suffice.
+
+\parthead{Step 2. The other coordinates at finish}
+Let $z$ be the score coordinate of \eqref{eq:discount}. It is
+neither read nor used in the dynamics. We use \eqref{eq:quadratic}
+for the other coordinates, including $y$ in $x$. At a finish
+tick of radius one the $x$ coordinates throughout the depth cube
+belong to a known rational box $D_f$. The current command, report
+and flag coordinates have fixed centers and radii two, as do the
+coordinates cleared to noise. The delayed command and flag are
+copies from the preparation tick and have fixed centers and radii
+three. We can attain every corner by choosing the hidden label and
+flag noises on the preparation tick, the noises on the finish tick
+and the depth offsets. These choices leave the current sensor
+history and the value of $y$ used for the test unchanged.
+
+Put $M_f=\max_{x\in D_f}\|x\|_2^2$, computable at the corners.
+Choose $B_*$ large enough for this box as well. Use the ellipsoid
+\begin{equation}\label{eq:terminal}
+ F(a,\theta,x)+\gamma\psi(z)\le K_*+\gamma+\epsilon M_f,\qquad
+                      \psi(z)=\left(\frac{16+z}{17}\right)^2 .
+\end{equation}
+The estimate for the initial fresh coordinates still holds.
+Use $z=0$ at the forced initializations. An affine failure
+\eqref{eq:violate} still violates the ellipsoid by the same
+choice of selectors. At all nonfinish ticks $z^+=-4+w_z$,
+so throughout the unit cube at radius $3/2$ one has
+$\psi(z)\le(14.5/17)^2<3/4$. Thus \eqref{eq:bounded} and
+\eqref{eq:extra} give slack for a small uniform increase of
+the radius on these ticks.
+
+\parthead{Step 3. The sign at finish}
+If the machine never halts, any first finish has $z^+>0$ on
+the extreme trials of \lref{lem:machine}. At the point tested we
+choose a corner attaining $M_f$, all $\theta_i=-2$, all fresh
+inputs of magnitude two and a positive unit offset on $z^+$.
+Then $\psi(z^++1)>1$, contradicting \eqref{eq:terminal}. Choosing
+when to finish from the received history cannot avoid this trial,
+since only the fresh signs are read. A bit is thus compulsory at
+every tick, ruling out the proposed rates zero and $3/4$.
+
+If the machine halts, prescribe a finite accepting word and then
+prepare, finish and idle. At finish one has $-16<z^+-1$ and
+$z^++1<1$ for all radius-one disturbances. The first inequality
+uses $\|y\|_\infty\le8$ and the norm of the row. The second is
+the strict opposite score. Hence $\psi<1$ throughout the depth
+cube. There $F\le K_*+\epsilon M_f$, because the affine tests
+are satisfied. The strict inequality at finish persists under
+some enlargement of the radius. Indeed the score calculation
+is continuous on the compact noise box for the fixed finite
+word, and the other estimates hold uniformly over the sign
+readings. The finite protocol therefore has a reserve.
+\end{proof}
+
+\subsection{Keeping the sign through an infinite sequence of tests}\label{sec:infinite}
+With both safety specifications on one plant, we may have to
+test the product indefinitely while retaining it for the next
+comparison. Here we use the opposite signs in the two halves of
+the representation in \lref{lem:score} a second time. After a
+common translation, the linear terms in the squared norm cancel.
+We will bound the remaining quadratic error by a quantity smaller
+than the magnitude of the negative score, even as that score
+approaches zero.
+
+\begin{proof}[Proof of \tref{thm:convex}\textup{(4)}]
+We first give the details for the four auxiliary edges and
+for either construction at a common receiver. We separate the
+costs of the ordinary records, the scaled products and the choice
+of radius. Finally we treat the extra comparison state at a
+common sender.
+
+\parthead{Step 1. A common maximum for the ordinary records}
+We keep the raw sign coordinates, labels, flags and delays of
+part~\textup{(2)}. Let $x_0$ collect the nonfresh coordinates
+among them. We treat the product and score separately. At each
+vertex we represent the finite action alphabet by an indicator
+block as in \eqref{eq:onehot}. Exactly one center in the block is
+$H$ and all others are zero. If we need several distinct fields,
+we use a full block for each, of fixed size across phases.
+We update the sign and probe delays at every nonreset tick, even
+in the data phase, but impose only the tests for the current phase.
+
+Let $m$ be the longest delay chain, taking at least one.
+After at least $m+2$ consecutive nonreset ticks at radius one,
+there is a common upper bound $M_0$ on $\|x_0\|_2^2$ throughout
+the depth cube. Crucially, this bound can be attained on any
+such command segment, regardless of the labels reported there.
+Here are the individual contributions.
+\begin{itemize}
+\item A block of $J$ current indicators contributes at most
+$(H+2)^2+4(J-1)$, and a delayed block at most
+$(H+3)^2+9(J-1)$. The flag has the same formulas with $J=1$.
+The largest value in every block is obtained with positive
+unit noises and positive unit depth perturbations.
+\item Each sign delay is bounded in absolute value by the
+value in \eqref{eq:largesign} at $a_j=1$, with positive unit
+noise and an additional unit perturbation. The probe and square
+delays have the same property. Indeed their first entries are
+of the form $K'a+a^2/64$ or $Ga^2$ before noise. At delay $j$
+one adds at most $j$ for noise and one for the depth cube.
+All these maxima occur together with the ordinary raw inputs
+equal to $+1$ and positive noises.
+\end{itemize}
+We take $M_0$ to be the sum of these squared maxima, counting the
+indicator blocks as above. The fresh inputs dedicated to
+\eqref{eq:mix} are separate from the ordinary inputs and never
+enter a report. They are outside $x_0$. Since no device reads
+label or delay noise, we can change these noises to attain the
+maximum without changing any command or report for the same raw
+inputs. The command source has no inputs, so its word is also
+independent of the ordinary inputs.
+
+\parthead{Step 2. Controlling the error from storage}
+Let $m_y$ denote the dimension of $y$ in \eqref{eq:discount}.
+Use the physical variable $Y=16\one+y$, with the translated
+updates, and put $x=(x_0,Y)$. When the test is unused or reset
+take $y^+=w_y-\one$. Use $z^+=-4+w_z$ except at the test and
+the radius check in Step~3. The tests $g_i$ of
+\eqref{eq:quadratic} do not involve $Y$ or $z$.
+Replace the terminal bound in \eqref{eq:terminal} by
+\begin{equation}\label{eq:infinite}
+       F(a,\theta,x)+\gamma\psi(z)
+       \ \le\ K_*+\gamma+\epsilon\big(M_0+17^2m_y\big).
+\end{equation}
+We choose $B_*^2$ at least $M_0+17^2m_y$ and large enough for all
+intended $x$, including initial resets. To use the bound from
+Step~1, we require six full-cost logical outputs after each reset
+before any product test or radius check. These give at least $m+2$
+nonreset ticks. With auxiliary edges or a common sender $m=1$,
+and at a common receiver $m=4L$ with $6L\ge m+2$. The six outputs
+are ordinary preparation rows of the array, so we can fix their
+number before choosing the triple code.
+
+Write the letter matrices in \lref{lem:score} as
+$A_b=\lambda B_b$ with the nonnegative integer block matrices
+$B_b$ of its proof. For \eqref{eq:mix} with $k$
+fresh inputs, the absolute weight sum on the new box
+$[-R_*,R_*]^k$ is at most $R_*^k$. Take $\lambda>0$ rational
+so small that $R_*^k\max_b\|A_b\|_\infty\le1/4$ and
+\[
+                    \lambda\max_b\|B_b\|_\infty^2\le1
+\]
+for the induced maximum norm. Let $p$ count the letters applied
+since initialization, including loading letters, and let $t$ be
+the product of the waiting factors $1/4$ so far.
+
+At radius one, write $\bar y$ for the trajectory with $w_y=\one$
+and the same mixture inputs. It dominates $y$ componentwise and
+is a convex combination of vectors with opposite halves. Hence
+$\sum_i\bar y_i=0$, and this remains true after the next update.
+The score uses the current $y$, whereas the quadratic form charges
+the next $Y^+$. At a test tick we have
+\[
+ z^+=hy+w_z-1,\qquad Y^+=16\one+A(a)y+w_y-\one
+\]
+by \eqref{eq:mix} and \eqref{eq:discount}. For a nonhalting entry,
+\begin{equation}\label{eq:scale}
+       h\bar y\le -c_0\lambda^p t,\qquad
+       \|\bar y^+\|_2^2\le m_y\lambda^p t
+\end{equation}
+with fixed rational $c_0>0$. For the first inequality, observe that
+before scaling, the integer score in \eqref{eq:integer} is at most
+$-1$ for every choice of the suffix after loading. The initial and final normalizations contribute
+the factor $c_0$. For the second inequality, the maximum norm before
+the update is at most $t(\lambda\max_b\|B_b\|_\infty)^p$ and the
+test update cannot increase it. We square this bound, use the choice
+of $\lambda$ and $t\le1$, and sum over the $m_y$ coordinates.
+
+Throughout the depth cube the physical coordinates of $Y$ are
+positive on the intended trials, by the bounds in
+\lref{lem:machine}. Their squared norm after this update is
+at most
+\[
+    \|17\one+\bar y^+\|_2^2=17^2m_y+\|\bar y^+\|_2^2.
+\]
+The score coordinate after the update and perturbation is at most
+$1+h\bar y$ and greater than $-16$. For $-1\le v\le0$ we have
+$1-\psi(1+v)\ge -v/17$. Since $\|\bar y\|_\infty\le1$, choose
+\[
+                          \epsilon m_y<\gamma c_0/17 .
+\]
+By \eqref{eq:scale} the storage term in \eqref{eq:infinite}
+is at most $\epsilon 17^2m_y+\epsilon m_y\lambda^p t$.
+The decrease in $\gamma\psi$ is at least
+$\gamma c_0\lambda^p t/17$, strictly more than the second term.
+Since the
+affine tests hold, every test of a nonhalting entry is safe.
+On the other ordinary ticks, including loading and waiting,
+$\psi\le(14.5/17)^2$ gives the necessary slack by the choice of
+$\epsilon B_*^2$.
+
+Conversely, for a halting entry we realize a witnessing suffix at
+vertices of the mixture cube, taking $w_y=\one$ from initialization
+onward. At the violating tick we choose the ordinary inputs, hidden
+noises and depth offsets attaining $M_0$ in Step~1. We choose matching
+noise and depth endpoints for the new fresh and selector coordinates
+so that $|a_j|=2$ and $\theta_i=-2$ for \emph{all} $i$. All affine
+terms vanish. With depth offset $\one$ on $Y^+$, the opposite halves
+give
+\[
+     \|Y^++\one\|_2^2=17^2m_y+\|\bar y^+\|_2^2\ge17^2m_y.
+\]
+Taking $w_z=1$ and depth offset one gives $\psi(1+h\bar y)>1$,
+contradicting \eqref{eq:infinite}. No device reads the mixture
+history. Any earlier failure on this trial would already contradict
+safety.
+
+Each inserted wait multiplies the extremal product by $1/4$.
+The first score is still tested before applying any suffix letter.
+A certificate of length $l$ after loading is therefore detected
+by test $l+1$, independently of the intervening waits. In
+\pref{prop:fast}, \eqref{eq:reject} still bounds the number of
+product tests.
+
+\parthead{Step 3. Selecting the radius}
+We remove the independent radius selector $s_{\rm rad}$ of
+\crefsec{sec:joint}. The radius-one program now uses the score
+coordinate $z$ for a single compulsory \emph{radius check}.
+After the full-cost preparation of Step~2, but before allowing
+any reduction in cost or initializing a product, the program
+requires a full-cost tick with
+\[
+                 z^+=w_z-1,\qquad y^+=w_y-\one.
+\]
+Unless interrupted earlier, every such run must reach this tick.
+At radius one, \eqref{eq:infinite} holds by Step~1 since
+$\psi\le1$ and $\|Y\|_2^2\le17^2m_y$ throughout the depth cube.
+To attain equality in \eqref{eq:infinite}, we take the ordinary
+block at its Step~1 maximum. As in Step~2, we choose fresh and
+selector endpoints including depth offsets so that $|a_j|=2$
+and every $\theta_i=-2$. With $w_y=\one,w_z=1$ and positive unit
+depth offsets we obtain
+\[
+ \|x_0\|_2^2=M_0,\qquad Y^++\one=17\one,\qquad
+ z^++1=1,\qquad \psi(1)=1 .
+\]
+At any larger radius we may increase $w_z$ alone, violating the
+inequality. Thus any attempt in that program interrupted before
+the check pays only full costs. In the reserve program we omit
+both this check and the product test. The strict estimate
+\eqref{eq:extra} applies with $\psi\le(14.5/17)^2$.
+
+\par\noindent\emph{Timing at a common receiver.}
+With the one-row delay of \crefsec{sec:merge}, the radius check
+and the product updates occur at row ends. The first payment for
+a proposed period occupies the $L$ ticks immediately after its
+first test. In \crefsec{sec:allpriced} the updates occur at the
+end of the checking half, before the $L$ data ticks. Even a
+partial checking half costs one per tick by \eqref{eq:frame}.
+
+For a proposal at distance $d(s)>0$ let $T$ be as in
+\eqref{eq:reject}. In either implementation the deficit is at most
+$Ld(s)T$. The $D$ preparation outputs in \pref{prop:fast} cover
+it in both cases, since in the frame construction the excess per
+tick is halved over twice as many ticks. The prefix inequalities
+and the extraction in \crefsec{sec:reset} are therefore preserved.
+
+\par\noindent\emph{Transfer of \pref{prop:nonselection}.}
+The command source still has no input. In the analytic alternative
+the additional preparation has fixed length. We recover a persistent
+run on complete frames by the Borel tests in
+\crefsec{sec:selector}, including the choice of analytic test.
+In the forward direction the added reset fields and delays use
+only finite command prefixes, so the map remains Borel.
+The estimate \eqref{eq:extra} gives a single $\delta>0$ for all
+reserve witnesses. It also applies when we omit the product block
+as in part~\textup{(2)}. Thus both assertions hold on the four
+edges with an ellipsoid, with $r_*=1+\delta$ in each realization.
+
+The quadratic part in \eqref{eq:infinite} is positive definite
+by Step~2 of part~\textup{(2)} and the positive coefficient of
+$z^2$. The unused initial coordinates may be zero since the reset
+overwrites them. The estimates on $\|a\|_\infty$ are unchanged.
+Translation of $y$, clearing shifts, and writing fresh selectors
+preserve the contraction estimate of \lref{lem:machine} on
+enclosing boxes, increasing the weight of the fresh coordinates
+if necessary. The norm used to specify disturbances and safety
+has not changed.
+
+\parthead{Step 4. The comparison at a common sender}
+The recurrent indicators in \crefsec{sec:fanout} must also
+admit a simultaneous known maximum for their squared norm.
+Add one unread fresh coordinate $a_*$ and put
+$\alpha=(1+a_*)/2$. On nonreset ticks replace the normalized
+pre-noise polynomial $f_t$ approximating \eqref{eq:soft} by
+\[
+                         \alpha f_t-2(1-\alpha).
+\]
+We compute the approximants on the normalized indicator boxes
+$[-3,2]$ and the original raw sign boxes. At reset we use the
+original initial unit vector. At radius one we have $0\le\alpha\le1$
+on nonreset ticks and $-0.02\le f_t\le1.02$, so the normalized
+values before noise lie in $[-2,1.02]$.
+
+For the verification trials we take $a_*=1$ throughout. To attain
+the maximum in Step~1 we take $a_*=-1$ at the comparison update
+and negative noise and depth perturbation on each indicator.
+The contribution to $M_0$ in physical coordinates is then exactly
+$202^2$ per indicator, independently of its previous value. This
+additional input is separate from the raw signs and product inputs.
+
+For honest answers at radius $1+\delta$, $0\le\delta\le1/100$,
+the same induction gives $f_t\le0.02$ on false states. The new
+polynomial is then at most $0.02+3.02\delta/2$, still below $1/4$
+after normalized noise and unit perturbation. All indicators stay
+in their enlarged boxes. This gives \eqref{eq:bounded} with adjusted
+constants on the range needed in \eqref{eq:extra}.
+
+We use $a_*=1$ on forced query trials and $a_*=-1$ at the tested
+update in Steps~2 and~3. In both cases we can still choose the
+fresh successor endpoints.
+\end{proof}
+
+\subsection{Preserving a hard burst bound}
+With the four auxiliary edges of \crefsec{sec:select} we must
+respect the burst bound during preparation and still rule out
+an infinite unary choice at any enlarged radius.
+
+\begin{proof}[Proof of \tref{thm:convex}\textup{(5)}]
+We use \eqref{eq:infinite} with the interval reports of
+part~\textup{(1)} for larger alphabets.
+
+\emph{Interval reports.} On reset the delayed value for a data
+class is $100P a$ plus noise, with $|a|\le R_*$. We enlarge
+its box bound to $100PR_*+10$. After preparation its maximum
+absolute value at radius one, including depth, is $100P+2$,
+attained at $a=1$ with positive noise and perturbation. We add
+its square to $M_0$ for each such coordinate. Incorrect reports
+at the prescribed midpoints have normalized gap at least $3/(4P)$,
+so we take $\gamma=1/(4P)$ in the ellipsoid construction.
+
+\emph{Preparation.} Between the stop and the period we insert
+a fixed number of ticks to obtain the delay bounds in Step~1
+of part~\textup{(4)}. All four index edges have low costs and
+the reset guards continue their pattern. The estimate for intervals
+crossing into the period still applies. With the instance compiled
+into the plant, we need only maintain the guards and full-rate queries
+during preparation. Alternative $i=4$ in \crefsec{sec:checks} uses
+the sign comparison of part~\textup{(4)}.
+
+\emph{Duration of a choice.} For $i=1$ we remove $s_{\rm ch}$
+of \crefsec{sec:checks} and reuse the score coordinate $z$.
+During the unary choice we set
+\[
+                         z^+=z/2+w_z-1 .
+\]
+Outside the choice we set $z^+=-4+w_z$. The product is unused.
+At radius one the largest $z$ starts at $-3$ and approaches zero
+strictly from below, while $z\ge-5$. For each finite choice,
+\eqref{eq:infinite} thus holds strictly throughout the depth cube
+and persists for a sufficiently small increase of the radius.
+
+For an infinite choice at $r>1$ we take $w_z=r$ throughout the
+choice. Since $z$ tends to $2(r-1)>0$, we obtain a violation by
+attaining the other maxima at a late enough tick as in Step~3
+of part~\textup{(4)}. The remaining alternatives use only the
+affine tests and the slack of the unused comparison. All reductions
+therefore hold, including those with an unspecified finite burst bound.
+\end{proof}
+
+\subsection{When the target separates over vertices}\label{sec:product}
+The cross terms in \eqref{eq:quadratic} couple different vertices.
+For a product target on the graph of \eqref{eq:featured}, the first
+tick would suffice to decide feasibility. We examine the role of loops.
+
+\begin{proposition}\label{prop:product}
+Suppose $Q=\prod_i Q_i$. Write $(Q_i)_\eta$ for its local depth
+sets.
+\begin{enumerate}
+\item If there are no loops, feasibility at radius $r$ for any
+nonnegative budgets and any of the four types is equivalent to
+\begin{equation}\label{eq:prod}
+   \forall i\ \exists u_i\in U_i\qquad
+   F_i(Q_i,u_i)+[-r,r]^{n_i}\subseteq (Q_i)_\eta .
+\end{equation}
+Zero communication then suffices, including under hard burst
+bounds.
+\item Suppose there is at most one loop at a vertex and no vertex
+with a loop belongs to a directed cycle through another vertex.
+For binary peaks and rational long-window budgets with a reserve,
+the four tests coincide. They reduce to \eqref{eq:prod} at
+nonlooped vertices for some $r>1$ and the individual one-loop
+problems with a reserve at the looped vertices.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} At a vertex $i$ without a loop, fixing the initial
+states and readings elsewhere fixes all incoming messages and
+hence the first action at $i$. By the product assumption this
+action must work on all of $Q_i$ for every allowed disturbance.
+Conversely, we can repeat these actions jointly at every tick
+since $Q_\eta=\prod_i(Q_i)_\eta$.
+
+\par\noindent\textup{(2)} Fix a looped vertex $i$ and one entire
+trial of its strict predecessors, the other vertices from which
+$i$ is reachable. No path leads back from $i$ to them, so their
+states and messages evolve independently of the trial at $i$.
+A protocol of type $\A$ on the loop can replay their messages
+\emph{to $i$} as fixed functions of time.
+
+Every local trial is compatible with this predecessor trial.
+Thus network feasibility gives a one-loop solution of type $\A$
+and hence, by \tref{thm:arch}\textup{(1)}, a finite-state solution
+with a reserve. At nonlooped vertices we apply part~\textup{(1)}.
+Conversely, we combine the local protocols using the smallest
+of their finitely many enlarged radii and singleton alphabets
+off the loops.
+\end{proof}

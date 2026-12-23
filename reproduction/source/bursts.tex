@@ -1,0 +1,415 @@
+\section{A sharp threshold for hard burst bounds}\label{sec:burst}
+
+A long-window rate allows the cumulative excess to grow without
+bound. For instance, suppose the cost is one at positive square
+times and zero elsewhere. The rate is zero because an interval of
+length $n$ contains at most $\sqrt n+1$ squares. Yet the total cost
+is unbounded, and no finite interval starting at a square has mean
+zero. Thus \eqref{eq:window} also differs from requiring a bounded
+wait for a compensating prefix at every position
+\cite[preprint, Section~4.1, p.~8]{CDRR}. We now impose on the
+alphabet costs the affine constraint familiar from network calculus
+\cite[Section~1.2]{LBT},
+\begin{equation}\label{eq:bucket}
+            \sum_{t\in J}c_e(t)\le |J|R_e+B
+        \qquad(e\in E,\ J\text{ any nonempty finite interval}).
+\end{equation}
+Token bucket constraints have also been used in predictive control
+\cite{JWA}. We distinguish a fixed $B\ge0$ from existence of a finite
+common $B$. For a fixed bound we allow any rational linear
+combination of logarithms of positive integers, specified by
+that expression. This includes rational numbers and the threshold
+itself. Comparisons of such expressions reduce to comparisons of
+integer products by clearing denominators and exponentiating.
+Use a common alphabet peak $P\ge2$, and set
+\begin{equation}\label{eq:gap}
+            g=\log_2 P-\log_2(P-1).
+\end{equation}
+This is the smallest positive difference of two alphabet costs.
+
+\begin{mainthm}\label{thm:burst}
+For the plant and information pattern of \crefsec{sec:model} with
+\eqref{eq:bucket}, the following assertions hold.
+\begin{enumerate}
+\item For $0\le B<g$ and a fixed plant, each of the eight regions
+is a finite union of closed upper orthants. Each base coordinate
+is a rational linear combination of $B$ and logarithms of integers
+at most $P$. Rational membership is decidable for each fixed
+plant. At $B=0$ the bases can be found uniformly from the plant.
+For each fixed $0<B<g$ no such uniform algorithm exists.
+\item For every fixed $B\ge g$ the rational membership problems
+have the complete levels in the first two rows below. The last two
+rows hold when a finite $B$ may be chosen.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Specification & $\A$ & $\C=\D$ & $\Sfin$\\
+\midrule
+Fixed $B$, radius one & $\pio{1}$ & $\sig{3}$ & $\sig{2}$\\
+Fixed $B$, with reserve & $\sig{2}$ & $\sig{3}$ & $\sig{1}$\\
+Some finite $B$, radius one & $\sig{2}$ & $\sig{3}$ & $\sig{2}$\\
+Some finite $B$, with reserve & $\sig{2}$ & $\sig{3}$ & $\sig{1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the two fixed-$B$ rows one plant per pair $(P,B)$ suffices,
+varying just four rational budgets with constant row and column
+sums. One fixed plant also suffices for the last two rows.
+\item If the plant is input, the two fixed-$B$ rows hold for
+every such $B>0$, even with binary alphabets. For $B=0$
+there is a uniform decision procedure.
+\end{enumerate}
+\end{mainthm}
+
+We first prove the finite-basis assertion. The obstruction to a
+decreasing sequence of minimum rates is a missing arc on a circle.
+At the threshold the arc disappears.
+
+\subsection{Minimum rates of single words}\label{sec:wellorder}
+For a finite or infinite word $w$ over a finite nonnegative cost
+alphabet, its least allowed rate is
+\begin{equation}\label{eq:rword}
+         r(w)=\max\left(0,\sup_{J\subset w}
+                       \frac{\sum_{t\in J}w_t-B}{|J|}\right).
+\end{equation}
+Only nonempty consecutive subwords are used. In the following proof
+$g$ can be the minimum gap of any finite alphabet of at least two
+different costs.
+
+\begin{proof}[Proof of \tref{thm:burst}\textup{(1)}]
+We first handle the zero bound. For $0<B<g$ we prove that the
+possible scalar minima are well ordered and then pass to vectors.
+
+\emph{Zero bound.} When $B=0$ only the maximum letter matters.
+We enumerate the first-tick tables and test safety, quantifying
+existentially over $r>1$ for a reserve. Since every successful
+table can be repeated from all of $Q$, its cost vector is feasible
+for all four types. Conversely, every feasible budget dominates one
+such vector. We retain the minimal vectors.
+
+\emph{Finite words.} Suppose $0<B<g$ and consider a strictly
+decreasing sequence of positive values $r_n$. For each value choose
+a maximizing interval of length $l_n$. Then $l_n\to\infty$, since
+bounded lengths give only finitely many values. After we subtract
+$r_n$ from each letter of this interval the whole sum is $B$.
+Every prefix sum lies in $[0,B]$. Indeed, \eqref{eq:rword} bounds
+both the prefix sum and the complementary suffix sum above by $B$.
+Taking differences of consecutive prefix sums shows that each
+original letter lies in $[r_n-B,r_n+B]$. This interval contains
+at most two alphabet values since $B<g$.
+
+We pass to a subsequence with the same set of letters. A single
+letter $a$ gives $r_n=a-B/l_n$, which cannot decrease to $a$ from
+below. For two letters $a>c$ put $G=a-c$ and $h_n=a-r_n$.
+We have $0<h_n\le B<G$. Every prefix sum of length $j\le l_n$
+is congruent to $jh_n$ modulo $G$. Since $h_n$ increases strictly
+to a limit $h$, the closed arc $[0,B]$ on the circle contains
+the limit for each fixed $j$. Thus
+\begin{equation}\label{eq:arc}
+                      jh\bmod G\in[0,B]\qquad(j\ge1).
+\end{equation}
+If $h/G$ is irrational its positive multiples are dense modulo
+one. This follows, for example, by taking an arbitrarily small
+nonzero step modulo one from two close fractional parts and
+iterating that step in its given direction. If $h/G=p/q$,
+then $qh_n$ approaches $pG$ strictly from below, so its residue
+exceeds $B$ for large $n$. Both cases contradict the prefix bounds.
+
+\emph{Infinite words.} The minimum rate of an infinite word is
+the supremum of the rates of its finite prefixes. Given a strictly
+decreasing sequence of such suprema, we could choose for each word
+a prefix whose rate exceeds the next supremum. The resulting
+finite-word rates would decrease strictly, which we just ruled out.
+
+It remains to describe the possible values of a supremum that is
+not attained. Choose prefix rates increasing strictly to it and
+again take maximizing intervals of lengths $l_n\to\infty$ with a
+common set of letters along a subsequence. For one letter the limit
+is that letter. For two letters the prefix sums still lie in
+$[0,B]$, so \eqref{eq:arc} again excludes irrational $h/G$. This
+time $r_n$ increases, so $h_n=a-r_n$ approaches $h$ from above.
+If $h/G=p/q$, the residues of $qh_n$ approach zero from above,
+consistently with the arc. The limiting rate is $a-Gp/q$. In
+lowest terms we even have $q\le G/(G-B)$, since \eqref{eq:arc}
+contains the residue $G(1-1/q)$. For an attained supremum the
+required form follows directly from \eqref{eq:rword}.
+
+\emph{Rate vectors.} The scalar values are well ordered. By taking
+minima of tails we can extract a nondecreasing subsequence in one
+coordinate and repeat for each remaining coordinate. Hence there
+is no infinite antichain. Also, every vector dominates a minimal
+one, obtained by successively minimizing the coordinates among
+vectors below it. Applying this argument to the vectors
+\eqref{eq:rword} of all safe protocols of the specified kind gives
+a finite set of minimal vectors. For $\D$ we may use $\C$, since
+\eqref{eq:bucket} gives $N(k)=\max(1,\ceil{2^kB})$, computable
+by the same exact comparisons. For alphabet costs we can compare
+each base coordinate with a rational rate by clearing denominators
+and comparing integer powers. This proves nonuniform decidability.
+\end{proof}
+
+\subsection{Upper bounds and resets}\label{sec:hardupper}
+Unlike \eqref{eq:mod}, a fixed \eqref{eq:bucket} is already a test
+on each finite prefix, with no modulus to choose.
+
+\begin{proof}[Proof of the upper bounds in \tref{thm:burst}\textup{(2) and (3)}]
+\emph{Arbitrary protocols.} At a fixed radius the tree of safe
+finite tables satisfying \eqref{eq:bucket} is decidable and finitely
+branching. It has an infinite branch exactly when every level is
+nonempty, giving $\pio{1}$ for $\A$. For a reserve we first choose
+a rational radius, and for an unspecified finite burst constant
+we choose an integer. Either choice or both give $\sig{2}$.
+
+\emph{Computable protocols.} For $\C$ we choose a program and check
+totality and all finite tests as in \crefsec{sec:necessary}. The
+bound $N(k)=\max(1,\ceil{2^k B})$ is computable even when we
+hardwire an admissible integer $B$. Hence $\C$ and $\D$ coincide.
+
+\emph{Finite clocks.} A period mean above $R$ in any coordinate
+precludes a finite $B$. Otherwise we can shorten a violating
+interval by deleting whole periods in the periodic part without
+decreasing its excess. It suffices to test the transient and two
+periods. The remaining safety tests are those of
+\crefsec{sec:necessary}.
+
+\emph{Zero bound.} When $B=0$ we have a per-tick cap. A successful
+first table is necessary and sufficient by the argument in
+\crefsec{sec:wellorder}.
+\end{proof}
+
+There is also a difference in the dependence on real budgets.
+For $\A$ under \eqref{eq:bucket}, a Borel selection of protocols
+always exists on the feasible set. At a fixed radius and burst
+bound the joint relation between budgets and protocol codes
+is closed, since any violation occurs on a finite interval.
+The projection onto budgets is closed by compactness of the codes.
+For a reserve or an unspecified burst constant take the first
+successful choice in a countable list as in the upper bound.
+Then choose a protocol entry by entry as in \pref{prop:choose}.
+The obstruction of \pref{prop:nonselection} thus disappears even
+when the finite burst constant is not supplied in advance.
+In particular, on the interval $J$ of \pref{prop:nonselection},
+uncountably many parameters admit no finite burst bound even at
+radius one. Otherwise one could extend the Borel selection to
+$J$ by choosing individually at the countably many exceptions.
+
+For the lower bounds we need to prevent arbitrarily many restarts.
+Use guard edges from the command source to distinct new sinks.
+Low and high on a guard mean minimum alphabet sizes one and two,
+respectively. By \eqref{eq:lower}, on every interval $J$,
+\[
+ \sum_{t\in J}c_e(t)\ \ge\ \sum_{t\in J}\log_2 m_e(\kappa_t).
+\]
+Thus \eqref{eq:bucket} must hold for the minimum costs.
+For sufficiency we use exactly the requested sizes. If $B\ge1$, a single edge with rate zero is
+high exactly at resets. There can be at most $\floor B$ resets.
+This also gives finitely many resets for any finite $B$ in the
+existential version.
+
+If $0<B<1$, use two edges indexed by $k=1,2$, at rational rates
+\begin{equation}\label{eq:guard}
+ \max\{k/(k+1),\,1-B/k\}<R_k<1-B/(k+1).
+\end{equation}
+These intervals are nonempty. For the two-valued word of minimum
+costs on guard $k$, condition \eqref{eq:bucket} is equivalent to
+having at most $k$ consecutive highs. A longer run violates the
+bound. Conversely, each allowed run contributes excess at most
+$k(1-R_k)<B$, and a single low tick more than offsets this excess.
+
+Both guards are high at a reset. Subsequent nonreset commands
+alternate between a high on the second guard alone and a high on
+the first alone, starting with the second. A reset immediately
+after a high on the first guard would give two consecutive highs
+there. A reset after a high on the second alone would have to be
+followed by a nonreset command, giving three consecutive highs
+on the second. Thus only the initial reset is possible. We can
+check this rule on consecutive commands.
+
+\subsection{Selecting an index by four rational rates}\label{sec:select}
+How can four rational budgets specify an unbounded index when the
+plant never receives the budgets as inputs? The controller chooses
+an index. We arrange that only the prescribed index can meet all
+four bounds.
+
+Write $a=\log_2P$, $b=\log_2(P-1)$, so $g=a-b$.
+Choose rational $T,\alpha$ and computable rational pairs
+$(x_j,y_j)$ for $j\in\N$ satisfying
+\begin{align}
+ 2b+5g/4&<T<2b+3g/2,\qquad 0<\alpha<g/16,\label{eq:T}\\
+ \alpha 2^{-j-1}&<a-x_j<3\alpha 2^{-j-2},
+                         \qquad y_j=T-x_j .\label{eq:xy}
+\end{align}
+All these open intervals can be searched by rational approximation.
+Both coordinates are strictly between $b$ and $a$, and
+$x_{j+1}-x_j>\alpha 2^{-j-3}$. Choose dyadics
+$q_j^x,q_j^y\in(0,1)$ with
+\begin{equation}\label{eq:dyadic}
+                0<z_j-b-gq_j^z<\alpha 2^{-j-5}
+                             \qquad(z=x,y).
+\end{equation}
+Let $e\in\N$ now denote the externally specified index of a
+budget pair, and $j$ the index chosen by the program. The spacing
+implies
+\begin{equation}\label{eq:pin}
+          (b+gq_j^x,b+gq_j^y)\le(x_e,y_e)
+                      \quad\Longleftrightarrow\quad j=e .
+\end{equation}
+For $j>e$ use the gap to $x_{j-1}$, and for $j<e$ the gap
+$y_j-y_{j+1}$. This choice avoids any exact storage of a logarithm.
+
+Use four priced edges in the arrangement of \eqref{eq:line}, now
+at diagonal rate $x_e$ and off-diagonal rate $y_e$.
+On these four index edges the low and high demands are $P-1$
+and $P$ letters, of cost $b$ and $a$. We again bound arbitrary
+calendars below by the demands and attain equality in the construction.
+After a reset, $j$ successive selection commands have high diagonal
+and low off-diagonal demands. A stop ends the selection. The reset,
+stop and every preparation command are low on all four edges.
+For this selection add a read-only track to the array. The new
+cell of row $n$, including row zero, records the current selection
+or stop symbol at birth and retains it. This is a finite test at
+the last position and at every subsequent vertical update.
+The work tracks are still born blank away from zero. Thus the
+unary input takes exactly $j$ high ticks, irrespective of how
+long it takes the head to read it later.
+
+Since $x_e<a$, selection cannot continue forever. After the stop
+the machine computes \eqref{eq:dyadic} deterministically and prepares
+a joint period with the specified diagonal and off-diagonal
+frequencies, using the floor version of \eqref{eq:ceilword}.
+Preparation terminates for every $j$. A bit $d$ in the period
+requires minimum cost $b+gd$. The period runs throughout all
+subsequent tests, including the time spent making choices. Comparing
+its means with the budgets on the final reset-free run gives
+\eqref{eq:pin}, hence $j=e$.
+
+Conversely, take $j=e$ and use only the initial reset. Every
+interval in the periodic part has excess at most $g$, and every
+prefix has nonpositive excess. For $j>0$ the selection ticks
+contribute diagonal excess at most $j(a-x_j)<\alpha$ and no positive
+off-diagonal excess. An interval crossing into the periodic part
+uses only a prefix of it, so its excess cannot exceed that of
+its selection ticks. Thus \eqref{eq:bucket} holds even at $B=g$.
+By \lref{lem:plant} these alphabet sizes are necessary and
+attainable at each tick, including on the extra reset edges.
+
+\subsection{The tests performed during the period}\label{sec:checks}
+We give the individual tests so that the distinction between
+arbitrary and computable paths, and the role of a reserve, are
+explicit. In this construction rejection permits only a reset,
+and \crefsec{sec:hardupper} guarantees a final reset.
+
+\begin{proof}[Proof of the lower bounds in \tref{thm:burst}\textup{(2)}]
+Use $j=6n+i$ for six alternatives $0\le i\le5$. The integer $n$
+indexes an instance of a complete predicate of the indicated class.
+In the table of \tref{thm:burst}\textup{(2)} the correspondence
+is as follows.
+\[
+\begin{array}{ccl}
+  i & \text{type} &\text{specification}\\
+  0 & \A &\text{fixed }B,\ \text{radius one}\\
+  1 & \A &\text{fixed }B,\ \text{reserve}\\
+  2 & \A &\text{some finite }B,\ \text{both specifications}\\
+  3 & \C,\D &\text{all four rows}\\
+  4 & \Sfin &\text{radius one, either burst condition}\\
+  5 & \Sfin &\text{reserve, either burst condition}
+\end{array}
+\]
+The array program carries out all finite tests. Only $i=4$
+activates the product test of \lref{lem:machine}. Outside the
+unary choice for $i=1$, the independent coordinate
+$s_{\rm ch}\in[-1,9]$ has update $s_{\rm ch}^+=4+w_{\rm ch}$.
+The extra edge for $i=2$ requires just one letter outside its
+own choice, including on resets.
+
+\parthead{Arbitrary protocols, $i=0,1,2$}
+For $i=0$ the computation rejects if machine $n$ halts. This
+gives $\pio{1}$ hardness at a prescribed radius. For $i=1,2$ use
+a complete $\sig{2}$ predicate $\exists l\ \forall u\ P(n,l,u)$
+with decidable $P$. The program chooses $l$ in unary and checks
+successive $u$, rejecting on failure.
+
+For $i=1$ the command source uses
+$s_{\rm ch}^+=1+s_{\rm ch}/2+w_{\rm ch}$ throughout the unary
+choice, including any intervening calculation. If the choice
+were endless at radius $r>1$, taking $w_{\rm ch}=-r$ would drive
+$s_{\rm ch}$ towards $2(1-r)<0$, contrary to depth one. For any finite choice
+the worst lower value at radius one is positive throughout
+the choice, and the upper values are at most five. A sufficiently
+small increase of the radius still works. This gives the fixed-$B$
+lower bound with a reserve.
+
+For $i=2$ we require two letters on the extra rate-zero edge
+throughout the choice. A finite $B$ precludes an endless choice,
+and any finite successful choice fits some sufficiently large
+finite $B$. In both rows allowing some finite $B$, we also use
+the rate-zero reset edge, so there can be only finitely many
+resets. The two radius conditions give the same lower bound here.
+
+\parthead{Computable protocols, $i=3$}
+We use a decidable binary tree $T$ with nodes at every length
+and no computable path. At length $l$ require the $k$th bit,
+$1\le k\le l$, to differ from program $k$ on $k$ if that
+program produces a bit within $l$ steps. The restrictions are
+consistent, and a computable path would contradict its own
+program index.
+
+For a complete $\sig{3}$ predicate
+$\exists m\ \forall k\ \exists s\ P(n,m,k,s)$ the program chooses
+$m$, then $s$ for successive $k$. Each choice of a natural number
+is made as the length of a binary string. Each new bit must keep
+the string in $T$, with the finite membership test completed
+before another choice. At a stop the indicated predicate is
+checked when applicable. The empty string is allowed.
+When extracting a word from a computable protocol, we may hardwire
+the last reset time as a finite constant. The word cannot then
+stay in one choice forever, since its successive bits would form
+a computable path in $T$.
+
+Conversely, for a correct $m$ we can search for the required $s$
+and find a string of the chosen length by exhaustive search on
+that finite level. This gives a computable protocol with a
+computable modulus by \eqref{eq:bucket}. The argument works at
+both radii and for a fixed or an existential burst bound.
+
+\parthead{Finite machines, $i=4,5$}
+For $i=4$ the program chooses the witness $l$ of the $\sig{2}$
+test by a single string in $T$, as for $i=3$. An ultimately
+periodic command word is computable, so this choice must end.
+The array prepares the input to \lref{lem:machine} for a search
+for a failing $u$. It then freezes except for rotation of the
+prescribed period. By that lemma the test can continue forever
+at radius one exactly when $l$ is correct. A finite control can
+store the choice and loading sequence.
+
+For $i=5$ the program waits for machine $n$ to halt and then
+freezes. While waiting, it marks one command after each simulated
+step, with an increasing number of ordinary work ticks between
+marks. If $n$ never halts there are infinitely many marks with
+unbounded gaps. A finite clock and the input-free controller
+cannot produce such a sequence. If $n$ halts, only a finite
+calculation precedes the frozen period, which works with a reserve.
+This gives $\sig{1}$ hardness.
+
+All alternatives use a single alphabet of commands and a single
+finite array program. The unary track is constant after the stop
+apart from a fixed blank extension, so the frozen case still
+has finite-state answers. For both rows allowing some finite $B$,
+one may take $P=2$. The successful runs use $B=1$ except when
+a larger finite choice cost is needed. For fixed $B<1$ the guards in
+\eqref{eq:guard} replace the rate-zero reset edge, and the unused
+$i=2$ test is immaterial.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in \tref{thm:burst}\textup{(3)}]
+Here the instance is part of the plant. We compile the desired
+alternative and its input directly into the program, omitting the
+four index edges and the selection stage. The reset edges ensure
+a last reset for every fixed positive $B$. Each query edge uses
+at most one bit per tick at budget one. For the two fixed-$B$
+rows we use $i=0,1$ for $\A$, $i=3$ for $\C,\D$ and $i=4,5$
+for $\Sfin$, in the order of specifications in \crefsec{sec:checks}.
+Binary peaks suffice throughout. In particular, for any fixed
+$0<B<g$ there is no general algorithm computing the bases of
+part~\textup{(1)} uniformly from the plant.
+\end{proof}

@@ -1,0 +1,443 @@
+\section{A dichotomy for directed communication graphs}\label{sec:dichotomy}
+
+The two-edge graph with one sender and two receivers presents a
+problem left open by the count in \crefsec{sec:fanout}. At a rate
+below peak, a spare transmission may tell one receiver what the
+other was asked. Even a link of rate zero elsewhere in the graph
+can carry such information infinitely often. We show that it
+suffices to find arbitrarily long intervals on which no spare
+transmission occurs. To use such an interval, a verification must
+be able to start at \emph{any} position in it, after an arbitrary
+earlier exchange of information.
+
+\begin{mainthm}\label{thm:graph}
+Fix a finite directed graph with at least one edge and at most one
+edge per ordered pair. Loops and opposite edges are allowed.
+Consider binary peaks, rational budgets and a disturbance reserve,
+with the plant data of \crefsec{sec:model} as input.
+\begin{enumerate}
+\item If no two edges share an endpoint, the four regions agree
+on rational vectors. The common membership problem is
+$\sig{1}$-complete.
+\item If two edges share an endpoint, membership for
+$\A,\C,\D,\Sfin$ is respectively $\siga$-, $\sig{4}$-,
+$\sig{3}$- and $\sig{1}$-complete. The lower bounds hold at
+one fixed vector, equal to $3/4$ on two incident edges and zero
+elsewhere.
+\end{enumerate}
+\end{mainthm}
+
+Here sharing an endpoint includes one edge entering a vertex and
+another leaving it. The distinction concerns what may occur as
+the plant varies. On a particular plant a new link need never be
+used. With no edges at all the successful first-tick test decides
+feasibility by repetition, including the choice of a larger radius
+by real quantifier elimination.
+
+A test that starts far into an execution may have no access to
+the original choices. We therefore encode the choices in a word
+so that an unbounded integer choice would produce a persistent
+bias of one sign on arbitrarily long subintervals.
+
+\subsection{Encoding a path by uniform balance}\label{sec:balance}
+A factor of a word on $\{-1,1\}$ is a contiguous subword.
+Its discrepancy is the absolute value of its sum. We call an
+infinite word \emph{uniformly balanced about zero} if the
+supremum of the discrepancies of its length-$n$ factors is $o(n)$.
+We use decidable prefix-closed trees $T$ of finite strings of
+positive integers, containing the empty string.
+
+\begin{lemma}\label{lem:basefive}
+Uniformly from $T$ one can construct a decidable test on nonempty
+finite sign words with these properties.
+\begin{enumerate}
+\item If all finite factors of a word uniformly balanced about zero
+pass, then $T$ has an infinite path.
+\item A path gives such a word. From a computable path one obtains
+a computable word and a computable length bound for discrepancy
+divided by length to be at most $2^{-k}$.
+\item A node of length $n$ gives effectively a word $w^{(n)}$
+of length $n$ all of whose nonempty factors pass. If these nodes
+converge coordinatewise to a path, then for every $\epsilon>0$
+there exist $n_0,l_0$ such that for every $n\ge n_0$ and every
+interval $J\subseteq[0,n)$,
+\[
+       |J|\ge l_0\quad\Longrightarrow\quad
+       \left|\sum_{t\in J}w^{(n)}_t\right|\le\epsilon |J|.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We describe the test. At positions $t=0,1,\ldots$ read the digits
+of $t$ in base five from least to most significant. Level $i$
+consists of those positions whose first $i$ digits are $4$ and
+whose next digit differs from $4$. In each group of $5^{i+1}$
+successive positions starting at a multiple of $5^{i+1}$, there
+are four level-$i$ positions. For digits $0,1,2,3$, their signs
+in order are
+\begin{equation}\label{eq:five}
+                   \sigma,\quad\sigma,\quad+1,\quad-1 .
+\end{equation}
+The position with digit $4$ and the same $i$ lower digits is
+reserved for higher levels. For a positive integer $m_i$, the
+successive group signs $\sigma$ at level $i$ repeat $m_i$ pluses
+followed by $m_i$ minuses. Each level can have its own phase.
+For example, at level zero with $m_0=1$ and initial sign $+$,
+the first two groups are $(+,+,+,-,\circ)$ and
+$(-,-,+,-,\circ)$, where $\circ$ is filled at a higher level.
+
+For a word of length $n$ we try every offset modulo $5^n$ for its
+first position and assign consecutive integers to the rest. We
+inspect only levels $0,\ldots,n-1$, leaving positions assigned to
+higher levels free. At each inspected level we choose either
+$m_i\in\{1,\ldots,n\}$ and a phase, or the symbol $*$. In the
+latter case we allow at most one change of group sign among all
+groups meeting the word at that level. In both cases we check the
+prescribed signs at the positions present.
+
+The string of integers preceding the first $*$ must belong to $T$.
+If there is no $*$ we test all $n$ integers. The word passes if
+some choice in this finite search succeeds.
+
+\par\noindent\textup{(1)} For each successive prefix choose a
+representation that passes the test. We show by induction on $i$
+that eventually the first $i+1$ parameters are finite and uniformly
+bounded. Assume the assertion for levels below $i$, with no
+assumption needed at $i=0$.
+
+If $*$ occurs infinitely often at level $i$, or if $m_i$ is
+unbounded, we can find arbitrarily many consecutive whole groups
+with the same sign at this level. Indeed, the number of whole
+groups tends to infinity. Along a subsequence either there is at
+most one change or successive changes are separated by
+$m_i\to\infty$ groups.
+
+On $a$ such groups the contribution of level $i$ is $\pm2a$,
+and the deeper positions can cancel at most $a$. Each earlier
+level $j$ contributes at most $2m_j+8$ in absolute value by
+periodicity on whole groups and the two partial end groups.
+By induction the total from these earlier levels is bounded
+independently of $a$. The discrepancy on an interval of length
+$a5^{i+1}$ is therefore at least $a-O(1)$, contradicting uniform
+balance. We can now take a diagonal subsequence. The stabilized
+integers form a path since each of their initial strings was tested.
+
+\par\noindent\textup{(2)} We use the path entries $m_i$ in
+\eqref{eq:five}, starting all phases at zero. For a factor of
+length $n$, reducing the offset preserves the positions at every
+inspected level and changes the phases only by whole groups. We can
+replace each $m_i>n$ by $*$ since at most one change is visible.
+Thus every factor passes. For every $H$ and factor of length $l$,
+\begin{equation}\label{eq:discrep}
+       \left|\sum_{t\text{ in the factor}}w_t\right|
+          \le \sum_{i<H}(2m_i+8)+l5^{-H}+1 ,
+\end{equation}
+where $w_t$ denotes the sign at position $t$. The last two terms
+bound the number of positions still free after level $H-1$.
+We first choose $H$ to control the coefficient of $l$, then take
+$l$ large enough to absorb the fixed sum and the final unit.
+Both choices are effective for a computable path.
+
+\par\noindent\textup{(3)} For a node of length $n$ we use its
+entries through level $n-1$ and keep positions $0,\ldots,n-1$.
+None is delegated to a higher level. The test on each factor
+inspects only as many levels as the length of that factor, so the
+same argument applies. For a chosen $H$, coordinatewise convergence
+ensures that the finite sum in \eqref{eq:discrep} stabilizes for
+all $n\ge n_0$ with $n_0$ sufficiently large. We can then choose
+one length threshold $l_0$ for all these $n$.
+\end{proof}
+
+\subsection{Starting a test inside a transmission interval}\label{sec:inside}
+Take two incident edges $e_1,e_2$ with distinct heads. Up to
+interchange they have a common tail or form a directed walk of
+length two. In either case one vertex can compare the two current
+queries. At a common tail it has both raw inputs. At the middle of
+a walk it has the first query as an action report and the second
+as a raw input. This observation uses the plant at the vertex,
+even though its sensor and its controller have separate memories.
+
+\begin{construction}\label{con:inside}
+Given the finite-word test in \lref{lem:basefive}, put
+$R_{e_1}=R_{e_2}=3/4$ and all other budgets equal to zero.
+Use the following requirements at the two heads.
+\begin{enumerate}
+\item At every tick they must report identical commands. A reset
+is allowed at any tick and required initially. Between resets
+commands form successive frames of four ticks, with a possible
+incomplete last frame. A frame specifies a sign $w$ at its first
+tick and retains it for all four ticks. The phase and sign are
+checked by successive labels. On a reset both edges must report
+a fresh bit. Within a frame the required bits are as follows.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Tick & 1 & 2 & 3 & 4\\
+\midrule
+$e_1$ & start & marker & if $w=+1$ & if $w=+1$\\
+$e_2$ & start & marker & if $w=-1$ & if $w=-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry that calls for a bit uses the same fresh sign coordinate
+for that edge as on a reset. Write $y_1,y_2$ for the two
+measured signs. At a common tail there is one sensor. It reads
+$(y_1,y_2)$ and may use the full history of both signs through
+the present tick for every outgoing letter. It can reconstruct
+all its past sends. For distinct tails on a walk $u\to v\to w$,
+the sensor at $u$ reads $y_1$ and the sensor at $v$ reads $y_2$.
+The report of $y_1$ is an action at $v$, unavailable to its
+sensor. These rules apply also to loops and opposite edges.
+All other sensors have constant readings.
+\item A start bit of one asks its receiver to begin a new array.
+When both start bits are one, enable the comparison with a new
+row zero. When just one is one, disable comparison. When both are
+zero retain the previous status. Reset disables comparison.
+The marker bits are the streams used in \eqref{eq:marker}, starting
+in the frame of the new row zero itself. While comparison is
+enabled require the array tests of \crefsec{sec:array} at tick two.
+A receiver uses its own most recent start since reset. Thus when
+comparison is enabled the origins used by the two receivers agree.
+\item The array program reads the signs $w$ starting in its own
+row zero. The last cell of each row, including the first row,
+records that row's sign at birth on a read-only track, retained
+under the vertical updates. Work cells are initialized as before.
+The head tests the prefixes of lengths $1,2,\ldots$ in order
+by \lref{lem:basefive}. It moves at most every other row and so
+can read the symbols it needs after they have been written.
+It can wait for an extra cell before reading if necessary.
+Rejection is a forbidden head state. Every failed test is thus
+detected in finite time on an uninterrupted infinite array.
+No command from a preceding computation is needed.
+\end{enumerate}
+\end{construction}
+
+In the physical realization of Construction~\ref{con:inside} the
+local updates compare the queries. We use \eqref{eq:raw} and
+\eqref{eq:labels} to test signs and labels. One receiver starts with the dummy label.
+At both heads the action labels retain the last completed answers
+between reports and, when needed, the preceding row sign. We check
+them against the preceding labels. A reset clears the records.
+At tick two the comparison state includes the enabled and initial-row
+flags and the marker automaton. Otherwise it records a pending
+initialization or stays unchanged.
+
+We implement the automaton at the common vertex by \eqref{eq:soft}.
+A receiver knows the phase from its command. At a common tail
+that is not a receiver, the controller gets a copy of the command
+which must agree with both reports.
+
+At the middle of a walk we use the exact bit reported by
+the action and the raw coordinate for the other input. At a common
+tail we use both raw coordinates. Simultaneous starts initialize the
+state via the minimum of the two start indicators. A mismatch disables
+comparison. Neither transition depends on the preceding state.
+The Bernstein approximation and the bounds $0.035,0.965$
+from \crefsec{sec:fanout} apply even to command-dependent transitions.
+Without an input update we use only the state indicators. The target
+tests the new state at threshold $1/2$. Thus active comparisons
+are mandatory on forced sign trials. With honest reports at radius
+$3/2$ no false comparison is active in the depth-one cube. All maps
+and tests have the required rational descriptions.
+
+Both receivers may have inputs, but they must agree on the
+\emph{choice} of the frame sign $w$. We use this agreement below.
+
+\begin{lemma}\label{lem:clean}
+If the budgets in Construction~\ref{con:inside} are feasible even
+at radius one, there is an infinite sign word uniformly balanced
+about zero, all of whose finite factors pass the word test.
+\end{lemma}
+
+\begin{proof}
+We first locate intervals where both receivers see only their own
+required bits. We then start an array at an arbitrary frame of
+such an interval.
+
+\parthead{Step 1. Counting the extra transmissions}
+We start with the dummy label, fresh signs $\pm1$, zero measurement
+error and zero disturbances elsewhere. All sign sequences are
+possible. Fix one such trial. The preceding phase determines the
+bits required if the frame continues. A reset also requires those
+bits. Varying one such bit cannot affect any other message to its
+receiver, since sends are simultaneous and no ordered pair repeats.
+Thus each mandatory edge needs two letters. Both are mandatory at
+the first tick.
+
+Every reset costs at least two across the graph. Only a reset in
+place of tick three or four needs checking. At total cost one the
+other receiver would have only singleton inputs. Varying its fresh
+bit could change neither its reset decision nor its report, yet
+the report must give that bit.
+
+A nonreset tick is \emph{exact} if only the mandatory alphabets
+are nonsingletons. Each prefix of $2,2,1,1$ has mean at least
+$3/2$. In the first $n$ ticks let $a_n$ count resets and $b_n$
+count inexact nonreset ticks. Summing over frame prefixes gives
+\begin{equation}\label{eq:lost}
+        \tfrac12 a_n+b_n\le
+        \sum_{t<n}\sum_e c_e(t)-\tfrac32 n=o(n).
+\end{equation}
+The upper limit after division by $n$ is at most zero by the
+budgets. There are arbitrarily long consecutive exact frames,
+since otherwise a reset or an extra use would occur with bounded
+gaps.
+
+\parthead{Step 2. Independence within an interval}
+We fix the entire history up to a string of exact frames, including
+all earlier sends, and vary both streams of fresh signs within the
+string. At a common tail the encoder still sees both streams. We
+prove by induction that the commands stay fixed and each receiver's
+transcript depends only on its own mandatory signs since the start
+of the string.
+
+Given the preceding commands, each currently mandatory bit must be
+reported even if the receivers choose a reset. The calendar stays
+fixed. A receiver with only singleton inputs acquires no new
+dependence. At a receiver required to report a bit, fix its earlier
+transcript. Both values of the new bit are possible. Only one
+incoming edge has two letters, so there are just two possible
+message tuples. The sets giving the two reports are nonempty and
+disjoint. Each is therefore a singleton. Thus the earlier transcript
+and the required sign determine the current tuple even as the other
+stream varies.
+
+The two receivers must report the same command for every pair of
+independent streams. A function of one stream equal everywhere to
+a function of the other is constant. Hence the command agrees with
+the one on the fixed trial, completing the induction. A required
+copy at a third vertex must agree as well.
+
+\parthead{Step 3. Extracting the sign word}
+Along a sequence of longer and longer strings we pass to a limit
+in which every finite prefix of frame signs stabilizes. In any
+one string we can set both start bits to one at a chosen frame,
+use no further starts and vary the markers independently. By
+Step~2 and \lref{lem:array}, every row that fits after this start
+is correct. If a factor of the limiting word failed a test, the
+failure would be detected within a fixed finite number of frames
+from its first position. The entire segment occurs in a sufficiently
+long string, a contradiction.
+
+A consecutive sequence of $l$ complete exact frames with signs
+$w_t$ costs $3l+\sum w_t$ and $3l-\sum w_t$ on the respective
+edges. Each finite segment of the limit occurs as such a sequence.
+The two uniform rate bounds on intervals of length $4l$ imply
+$\left|\sum w_t\right|=o(l)$ uniformly in the segment. This gives
+the required word.
+\end{proof}
+
+\subsection{Which trees have sufficiently effective witnesses?}\label{sec:witness}
+The converse construction uses a path for arbitrary protocols
+and for protocols with a computable modulus. For type $\C$
+it uses finite approximations to a path. At the beginning of
+each approximation a reset discards all unfinished tests.
+
+\begin{proof}[Proof of \tref{thm:graph}]
+\textup{(1)} This is \tref{thm:arch}\textup{(1)}.
+
+\par\noindent\textup{(2)} The upper bounds are those in
+\crefsec{sec:hardness}. Choose a weak component with at least two
+edges. We distinguish two cases.
+
+\parthead{Case 1. There are two incident edges with distinct heads}
+By Construction~\ref{con:inside}, \lref{lem:clean} and
+\lref{lem:basefive}\textup{(1)}, feasibility implies that $T$ has
+a path, regardless of protocol type.
+
+\emph{Arbitrary protocols.} Conversely, given a path, we prescribe
+the frame signs of \lref{lem:basefive}\textup{(2)} with just one
+initial reset. The sensors transmit their required bits. Each
+receiver knows its own start and marker history and can compute
+the row for its most recent start from the prescribed signs.
+Whenever comparison is enabled, the two answers describe the same
+computation. Every factor passes, so no failure is detected.
+The bounds $0.035$ and $0.965$ in the physical realization of
+Construction~\ref{con:inside} give a reserve. For the rates we use
+the count in Step~3 of \lref{lem:clean}, allowing at most two
+incomplete end frames. This proves $\siga$-hardness by the tree
+representation in \crefsec{sec:descriptions}, with natural numbers
+shifted up by one.
+
+\emph{Computable window bounds.} For $\D$ we reduce a complete predicate
+$\exists j\ \forall l\ \exists m\ P(n,j,l,m)$ with $P$ decidable.
+A nonempty node records $j$ followed by a witness $m$ for each
+successive $l$ starting at zero, again adding one to each entry.
+If the predicate holds, a fixed correct $j$ gives a computable
+path by successive searches. All maps in the construction are
+computable on formal histories, with fixed default actions whenever
+a history is inconsistent. Equation~\eqref{eq:discrep} gives a
+computable modulus. Indeed, if $l$ whole frames are in a window
+of length $p$, then $p-4l\le7$ including a possible initial reset.
+The cost on either edge is at most $3l$ plus the bound in
+\eqref{eq:discrep} and seven. One chooses $H$ and then $p$ large
+enough for the excess divided by $p$ to be at most $2^{-k}$.
+
+\emph{Computable protocols.} For $\C$ we use a complete predicate
+\[
+       \exists j\ \forall l\ \exists m\ \forall k\ P(n,j,l,m,k).
+\]
+In a node of length $a$ we check the recorded witnesses only
+through $k\le a$. These conditions are prefix-closed, and a path
+gives genuine witnesses. Given a correct $j$, for each $a\ge1$
+and each required $l$ we take the least $m$ passing these finite
+checks. This gives a computable sequence of nodes. At every fixed
+coordinate the entries stabilize at the least true witness because
+each smaller candidate fails a finite test.
+
+We use the length-$a$ word of \lref{lem:basefive}\textup{(3)}
+as a block of $a$ frames preceded by one reset. Every test completed
+before the next reset concerns a factor of this block and therefore
+passes. The devices compute the blocks independently from time.
+
+To bound averages across resets we use the uniform estimate in
+\lref{lem:basefive}\textup{(3)}. Given $\epsilon>0$, we choose
+$H$ and discard finitely many blocks so that any $l$ consecutive
+whole frames within a remaining block have discrepancy at most
+$C_H+\epsilon l$, with $C_H$ fixed by \eqref{eq:discrep}.
+Beyond block $a_0$ a window of $p$ ticks meets at most
+$p/(4a_0)+2$ blocks. Its excess is at most
+\[
+       \epsilon p + (C_H+9)\big(p/(4a_0)+2\big)
+\]
+apart from a fixed initial cost. Let $p$, then $a_0$, tend to
+infinity and finally decrease $\epsilon$ to zero. This proves the
+$\sig{4}$ lower bound without requiring a computable stabilization
+time for the entries.
+
+\emph{Finite machines.} For $\Sfin$ we use the one-edge reduction
+of \crefsec{sec:loop} on the first selected edge, ignoring all
+other links. The
+nonhalting trials still require a bit there at every tick. Indeed
+every other incoming letter at its head originates at a different
+sensor, which we give constant readings. The successful finite
+protocol has rate zero. Thus the same fixed vector gives the
+$\sig{1}$ lower bound.
+
+\parthead{Case 2. All incident pairs in the component have the same head}
+By connectivity all edges of the component enter one vertex.
+Choose two, with the first from a different vertex. That first
+source has no incoming edge. Use the construction for
+\tref{thm:arch}\textup{(3)} on this pair. If the second edge
+is a loop, its sensor reads only its own independent fresh
+coordinates, and its controller receives the messages at the
+common head. Hence the forced-input proof in \lref{lem:anchors}
+still applies. The product of the sensor and controller coordinates
+at the vertex implements the same updates. Give every further
+source constant readings. Any additional incoming letters are
+fixed functions of time and can be held fixed in the comparison.
+No edge outside this pair is needed.
+
+In the inverse coordinates take rational $1/2<h<\beta<1$,
+$z=(1/2,1/2)$ and $K=\cyl z$. The tested budget is $\Phi(z)$.
+For each complexity lower bound include $I\cap\intt K$ in all
+four regions. Include $I\cap K$ in each larger type and leave
+each smaller type at the interior. In the type under test add
+$I\cap K$ exactly for positive instances. This choice satisfies
+the range conditions effectively. For $\A$ use the analytic
+predicate, for $\C$ add the offsets \eqref{eq:offset} to $z$,
+for $\D$ use one copy of $z$ per first witness with $\pio{2}$
+eligibility, and for $\Sfin$ enumerate $z$ on acceptance.
+Thus the four reductions hold on this graph as well.
+\end{proof}

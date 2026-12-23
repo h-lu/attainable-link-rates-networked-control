@@ -1,0 +1,84 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=25mm,right=25mm,top=27mm,bottom=27mm,includeheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Attainable Link Rates for Robust Invariance in Networked Control},
+ pdfauthor={Haibo Lu},pdfsubject={Networked control and computability}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{pdftext}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\renewcommand{\theHmainthm}{main.\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathsf A}
+\newcommand{\C}{\mathsf C}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Sfin}{\mathsf S}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Reg}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\siga}{\Sigma^1_1}
+\newcommand{\sig}[1]{\Sigma^0_{#1}}
+\newcommand{\pio}[1]{\Pi^0_{#1}}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\cyl}[1]{\mathord{\uparrow}#1}
+\newcommand{\boxx}{I}
+\newcommand{\parthead}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\dref}[1]{Definition~\ref{#1}}
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\tref}[1]{Theorem~\ref{#1}}
+\newcommand{\pref}[1]{Proposition~\ref{#1}}
+\newcommand{\crefsec}[1]{Section~\ref{#1}}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=*}
+
+\begin{document}
+\title[Attainable link rates for robust invariance]{Attainable Link Rates for Robust Invariance in Networked Control}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\date{23 December 2026}
+\keywords{Networked control, strong invariance, distributed synthesis, computability, data rates, bounded disturbances}
+\input{abstract}
+\maketitle
+\input{introduction}
+\input{model}
+\input{regions}
+\input{verification}
+\input{realization}
+\input{storage}
+\input{obstruction}
+\input{allocation}
+\input{architecture}
+\input{dichotomy}
+\input{bursts}
+\input{convex}
+\input{conclusion}
+\input{references}
+\end{document}

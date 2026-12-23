@@ -1,0 +1,292 @@
+\section{How slowly can a boundary rate be approached?}\label{sec:slow}
+
+A finite-state calendar with rational period mean has a window bound
+of order $2^k$ at precision $2^{-k}$. We now construct a computable
+closed region that precludes such bounds at some of its rational
+points on \emph{every} realization. This explains why the mere
+description \eqref{eq:S} is insufficient in \tref{thm:range}.
+The obstruction applies even to protocols with unrestricted memory.
+Comparing rates of convergence over all realizations has a precedent
+in symbolic dynamics. Sablik and Schraudner \cite[p.~110:2]{SS}
+study the strip width needed to recover words of prescribed length
+in a projective subaction. Here we control the minimum time
+needed for a mean cost to approach a boundary point.
+
+\subsection{Using an approximation algorithm before a period}\label{sec:fast}
+An entry in \eqref{eq:S} may propose a period with mean outside
+the closed region. How much can that period cost us before we
+reject it? A sufficiently fast algorithm for approximating distance
+gives a second sufficient condition at the prescribed radius in
+\tref{thm:range}.
+
+For a nonempty $K$ as in \dref{def:admissible} and $s\in I$, put
+\[
+    d(s)=\dist_\infty(s,K)=\min\{v\ge0:s+v\one\in K\}.
+\]
+The equality follows from upward closure, and $d(s)\le\beta$
+by the existence of a generator. Use binary numerators and
+positive binary denominators for rational arguments.
+
+\begin{proposition}\label{prop:fast}
+In \tref{thm:range}\textup{(2), (3)}, suppose $K_0$ is nonempty
+and its distance $d(s)$ at rational $s\in I$ can be approximated
+with error at most $2^{-m}$ in time polynomial in $m$ and the
+encoding length of $s$. Then \eqref{eq:S} suffices in place
+of an internal list.
+\end{proposition}
+
+\begin{proof}
+We first bound how many ticks of an incorrect period can be used,
+and then charge the possible deficit to earlier transmissions.
+
+\parthead{Step 1. Bounding the duration}
+For each listed pair $(s,M)$ we run a modified machine. In parallel
+with $M$ it computes approximations to $d(s)$ at successive
+precisions $m=1,2,\ldots$. It halts if $M$ halts or if the
+approximation at step $m$ exceeds $2^{-m}$. Thus it runs forever
+exactly when $M$ runs forever and $d(s)=0$. By \eqref{eq:chain}
+this additional check removes no point of the desired region.
+
+We use this machine in \lref{lem:machine}. If $d=d(s)>0$, it halts
+no later than the check at $m=\ceil{\log_2(4/d)}$. We have an
+effective upper bound
+\begin{equation}\label{eq:reject}
+                   C(s,M)(m+1)^a
+\end{equation}
+on the number of product tests up to and including a test
+witnessing a violation.
+To see this, fix a polynomial bound for the distance algorithm
+as part of the construction. The machine can be chosen to
+interleave one step of $M$ with one step of the approximation
+calculation on a separate tape. The universal machine in
+\lref{lem:score} may have a fixed routine for these inputs.
+Reading the unary code and decoding the fixed arguments takes
+computably bounded time depending on $(s,M)$. Through precision
+$m$ the sum of the calculation times is polynomial in $m$ with
+computable coefficients for these arguments. A single tape can
+simulate a step by scanning all used squares, which adds at most
+a quadratic overhead in the initial length plus elapsed time.
+Finally, if the machine halts in $t$ steps from a configuration
+of length $l$, the sum of the padded lengths gives a tagged
+certificate of length $O((l+t+1)^2)$ in \lref{lem:score}. We can
+bound the constants by counting symbols per column and scans per
+instruction in the fixed machines. We enlarge $C(s,M)$ to include
+the test of the final row and one extra tick.
+
+Here one logical output takes one tick. We test at the start of
+the proposed period and once per output thereafter.
+Sections~\ref{sec:merge} and \ref{sec:allpriced} will change the
+number of physical ticks per output. Since $d\le 8\,2^{-m}$,
+we can compute an integer $B(s,M)$ bounding $d$ times the number
+of ticks of this period in any successful finite trial. Indeed,
+by \eqref{eq:reject} it suffices to bound
+$8C(s,M)\sup_m (m+1)^a2^{-m}$ from above by an integer. The ratio
+of consecutive terms is less than one once $m+1>2a+1$. If $d=0$,
+the product is zero regardless of the duration.
+
+\parthead{Step 2. Covering the deficit}
+Before using the proposed period, the program waits for the
+enumeration of a generator $b$ of $K_0$. It then spends at least
+$D$ additional nonreset ticks at full cost, where
+\[
+                          D(1-\beta)\ge B(s,M).
+\]
+The program can compute and count this delay.
+
+For the proof of \eqref{eq:prefix} we assign $b$ to these $D$ ticks
+and $s+d(s)\one$ to each tick of the period. Both vectors belong to
+$K_0$. In each coordinate the preparation leaves a surplus of at
+least $D(1-\beta)$. On every prefix of the period, rounding ensures
+an average payment of at least $s$, so the deficit per coordinate
+is at most the prefix length times $d(s)$. By Step~1 that product
+is at most $B(s,M)$. If the computation is interrupted before the
+period starts there is no deficit to cover.
+
+The reset itself still pays the full unit in \eqref{eq:resets}.
+In an infinite extracted period the modified machine cannot halt.
+The arguments of \crefsec{sec:joint} therefore apply even when
+both specifications are required on the same plant.
+\end{proof}
+
+\subsection{A closed region that forces slow convergence}\label{sec:diagonal}
+The polynomial hypothesis can hold even when rational membership
+is undecidable. Mere computability of the distance, however, does
+not suffice. We give the negative result first and then compare
+two closed regions with the same complexity of rational membership.
+
+Take $d=2$, $h=3/4$ and $\beta=7/8$. A computable description
+of a closed upper set $K$ here is a total algorithm returning a
+finite rational polytope $P_m$ on input $m$ such that
+\[
+              d_H^\infty(P_m+\R_+^2,K)\le2^{-m},
+\]
+where $d_H^\infty$ is Hausdorff distance for the maximum norm.
+We call a point exposed if some
+linear functional takes its minimum there and nowhere else.
+
+\begin{mainthm}\label{thm:slow}
+Let $(N_i(k))_{i,k\ge0}$ be any uniformly computable array of
+positive integers. There is a closed upper set $K$ with a computable
+description and c.e.\ generators as in \dref{def:admissible}, with
+the following properties for binary peaks.
+\begin{enumerate}
+\item On every realization of $I\cap K$ as
+$I\cap\cl\Reg_\tau^\A$, for either specification, some exposed
+dyadic point $z\in I\cap K$ has the following property.
+For every protocol attaining $z$ and every bound $N$ satisfying
+\eqref{eq:mod} there,
+\begin{equation}\label{eq:domination}
+          \forall i\ \exists k_i\ \forall k\ge k_i
+                           \quad N(k)>N_i(k).
+\end{equation}
+\item One such realization attains every rational point of
+$I\cap K$ in type $\D$, simultaneously for both specifications.
+It has bounded plant memory.
+\item If the array includes all positive primitive recursive
+functions, no realization at the prescribed radius can attain
+every rational point of $I\cap K$ in type $\Sfin$. Yet taking
+$U^{\Sfin}$ to be the upper set generated in $I$ by all those
+rational points meets \eqref{eq:S} and is compatible with all
+the other necessary conditions in \tref{thm:range}\textup{(2)}.
+\end{enumerate}
+\end{mainthm}
+
+\begin{proof}
+\textup{(1)} We assign a site to each candidate realization. At
+that site we test finite tables of increasing lengths. A successful
+test will rule out the candidate, while failure of every test will
+give the desired lower bound on window lengths.
+
+\emph{Sites.} We enumerate the data of \crefsec{sec:model} with
+binary peaks, two distinguished edges, all other budgets one and
+a choice of $\tau$. We assign these data to the even sites $j$,
+reserving odd sites for ordinary halting. Real quantifier elimination
+lets us check the rational finite descriptions. In particular,
+we can decide uniformly whether there exists a successful table
+of specified length with mean at most a prescribed rational vector. For $\tau=+$
+we quantify existentially over $r>1$ in the finite safety test.
+
+To index $j$ we assign the point
+\[
+    u_j=\tfrac14+2^{-j-4},\quad z_j=\big(u_j,(1-u_j)^2\big),
+    \qquad z_\infty=\big(\tfrac14,\tfrac9{16}\big).
+\]
+The functional $\lambda_j=(2(1-u_j),1)$ separates that point
+from all other sites. With $u_\infty=1/4$, for $i\ne j$,
+\begin{equation}\label{eq:gapsite}
+     \lambda_j\cdot(z_i-z_j)=(u_i-u_j)^2\ge 2^{-2j-10}.
+\end{equation}
+
+\emph{Stopping rule.} We include $z_\infty$ among the generators.
+At site $j$ we start with $s=0$ and generate
+\begin{equation}\label{eq:trial}
+ z_j+d_{js}\one,\qquad d_{js}=2^{-2j-13-s}.
+\end{equation}
+Immediately after this step put
+\[
+     k=2j+14+s,\qquad n=\max\{s+1,N_0(k),\ldots,N_s(k)\}.
+\]
+At an even site $j$ we ask whether instance $j$ has a successful
+$n$-tick table with mean at most
+\begin{equation}\label{eq:half}
+             z_j+2^{-k}\one=z_j+\tfrac12d_{js}\one .
+\end{equation}
+At an odd site $j=2l+1$ we ask whether program $l$ has halted on
+$l$ within $s$ steps. A positive answer ends the enumeration at
+that site. Otherwise we increase $s$ by one and repeat. We dovetail
+over the sites, since each individual test terminates. Let $K$ be
+the closed convex upper hull of all the generators, which lie in
+$(0,h)^2$.
+
+\emph{Computable approximation.} To construct $P_m$ we run each
+site $j\le m$ through $s=m$ or until it stops, whichever comes
+first. We take the convex hull of the last point at each of these
+sites together with $z_\infty$. At omitted sites,
+$\|z_j-z_\infty\|_\infty\le2\cdot2^{-j-4}$. At sites still running,
+the possible decrease is at most $d_{jm}$. Together with
+\eqref{eq:trial} these estimates give error below $2^{-m}$ even
+before we take convex combinations and add the orthant. Both
+operations preserve this error bound.
+
+\emph{Lower bound.} If a site $j$ stops, the point in
+\eqref{eq:half} lies outside $K$. Indeed, $\lambda_j\cdot\one<3$
+and $3d_{js}<2^{-2j-10}$. By \eqref{eq:gapsite} the last point
+generated at this site minimizes $\lambda_j$ over $K$, and the
+point in \eqref{eq:half} has strictly smaller value. At an even
+site, repeating the table that stopped the enumeration attains
+the latter budget, which belongs to $I$. Thus instance $j$ cannot
+realize the required closure.
+
+For any realizing index $j$ the site must therefore run forever.
+Then $z_j\in K$, and \eqref{eq:gapsite} exposes it because
+$\lambda_j$ is strictly positive and all other sites are uniformly
+separated. If a protocol attaining $z_j$ had $N(k)\le n$ at the
+chosen precision, its first $n$ ticks would pass the test. Hence
+$N(2j+14+s)>n$ for every $s$. For each fixed $i$ we have
+$n\ge N_i(k)$ once $s\ge i$, and these stages cover every
+sufficiently large integer precision. This gives \eqref{eq:domination}.
+
+\par\noindent\textup{(2)} Rational membership in $K$ is $\pio{1}$.
+Indeed nonmembership is witnessed by distance greater than $2^{-m}$
+from $P_m+\R_+^2$ for some $m$. Take $U^\A=I\cap K$ and
+\[
+      U^\C=U^\D=I\cap\bigcup_{q\in I\cap K\cap\Q^2}\cyl q,
+      \qquad U^{\Sfin}=I\cap\intt K .
+\]
+The rational indices have $\pio{2}$ eligibility. For each rational
+base we use its computable increasing dyadic approximations in
+\eqref{eq:D} and, independently of $r$, in \eqref{eq:C}. The
+rational points strictly above rational convex combinations of
+enumerated generators generate the interior. By
+\tref{thm:range}\textup{(1)} we thus obtain protocols with
+computable bounds even at the points of part~\textup{(1)}.
+
+\par\noindent\textup{(3)} An array as stated exists by enumerating
+primitive recursion expressions and evaluating them on each input,
+taking the maximum with one. Every finite clock at an attainable
+vector admits a bound $N(k)=C2^k$ for some positive integer $C$,
+by the finite transient and period. This contradicts
+\eqref{eq:domination} at the exposed point of any realizing
+index. On the other hand, assign $U^{\Sfin}=U^\D$ in the data
+of part~\textup{(2)}. List each rational point of $I$ with the
+machine searching for the nonmembership witness just described.
+This gives \eqref{eq:S}, with all inclusions intact.
+\end{proof}
+
+In particular a fast bound on all rational points cannot be inferred
+from the existence of a computable approximation to the closed
+region. The construction makes no claim about the speed at which
+the polytopes $P_m$ themselves can be computed.
+
+\subsection{Two envelopes with the same rational membership complexity}
+The odd sites in \tref{thm:slow} have a separate purpose. At
+$j=2l+1$, $z_j\in K$ exactly when program $l$ never halts on
+$l$. Together with part~\textup{(2)} of the proof this gives
+$\pio{1}$-complete rational membership.
+
+For another set $\widehat K$, use the same generators
+\eqref{eq:trial} and $z_\infty$, with the same halting test at
+odd sites, but let every even site run forever. The same
+separation and approximation estimates give $\pio{1}$-complete
+rational membership. In this case the polytopes $P_m$ can be
+computed in polynomial time in $m+1$, using a standard binary
+program numbering and bounded universal simulation for $m$ steps
+on each of the first $m$ programs. The $O(m+1)$ retained points
+have $O(m+1)$ bits per coordinate.
+
+At $s$ the distance to $P_m+\R_+^2$ is the minimum of
+$\max(0,p_1-s_1,p_2-s_2)$ over $p\in P_m$. Decreasing both
+coordinates until we reach the boundary of the polygon cannot
+increase this maximum. It therefore suffices to examine the segments
+joining pairs of retained points, including singleton segments.
+On each segment the maximum of the three affine functions is
+minimized at an endpoint or a crossing of two nonidentical functions.
+This takes polynomial time with rational numbers of polynomial bit
+length. The Hausdorff bound gives the same error bound for distance,
+so \pref{prop:fast} applies to $\widehat K$.
+
+In particular all rational points of $I\cap\widehat K$ can be
+attained by finite machines at the prescribed radius. Use
+\eqref{eq:S} as in \tref{thm:slow}\textup{(3)}. For $K$ that
+choice was impossible. The complexity of the rational membership
+predicate alone does not distinguish these two situations.

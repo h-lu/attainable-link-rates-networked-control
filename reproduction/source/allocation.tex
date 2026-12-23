@@ -1,0 +1,470 @@
+\section{One allocation line with fixed row and column sums}\label{sec:allocation}
+
+To realize both rows of \tref{thm:levels} on a single allocation
+line, we first apply \tref{thm:range}\textup{(3)} with four auxiliary
+edges. We remove those edges in \crefsec{sec:allpriced} to obtain
+\eqref{eq:featured}. For now the two sources and two sinks in
+Figure~\ref{fig:tree} have the priced budget matrix
+\begin{equation}\label{eq:line}
+ x(t)=\begin{pmatrix} t&1-t\\1-t&t\end{pmatrix},
+               \qquad 1/4\le t\le3/4 .
+\end{equation}
+Take $h=3/4$, any rational $\beta\in(h,1)$ and, in both specifications,
+\[
+ K=\co\{x(1/4),x(3/4)\}+\R_+^4.
+\]
+The sum of the four coordinates is minimal everywhere on the segment.
+Consequently a point of $K$ below $x(t)$ must equal $x(t)$.
+
+\subsection{Exact complexity at equality}\label{sec:hardness}
+First, the upper bounds in \tref{thm:levels} hold for arbitrary
+finite graphs. For rational budgets, arithmetic tests on names in
+\crefsec{sec:necessary} give the $\siga$ upper bound. For one
+computable protocol the window condition is
+\begin{equation}\label{eq:arith}
+     \forall k\ \exists n\ \forall a\quad
+           \av_{[a,a+n)}c\le R+2^{-k}\one .
+\end{equation}
+By \eqref{eq:window} we can use the same sufficiently large $n$
+for all finitely many edges. For a given program index and starting
+time we test for the absence of a finite computation witnessing a
+violation. We check totality and legality separately. Including the
+initial existential quantifier over the program gives $\sig{4}$.
+For $\D$, once we have chosen the two total programs, failure of
+\eqref{eq:mod} has a finite witness, giving $\sig{3}$.
+
+For $\Sfin$ we compare period means. With a reserve we can verify
+safety by a finite certificate, while at radius one we require
+the absence of a failed prefix. This yields $\sig{1}$ and
+$\sig{2}$, respectively. Comparisons of integer powers give the
+same argument for general finite peaks.
+
+We next realize all the lower bounds by varying one parameter.
+
+\begin{proof}[Proof of the lower bounds with four auxiliary edges]
+We first assign parameters to the five tests. We then verify the
+range conditions, treating the $\sig{4}$ entry separately.
+
+\parthead{Step 1. Parameters}
+We use the distinct rational parameters
+\[
+              t_j=1/2+2^{-j-4},\qquad j\in\N .
+\]
+We partition the indices into five infinite computable progressions.
+Within a progression let $n$ be the rank of $j$, starting at zero.
+The table gives membership of $x(t_j)$. In each row $E$ denotes a
+fixed complete set for the indicated class, and the entry $E$ means
+$n\in E$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Test & $\A$ & $\C$ & $\D$ & $\Sfin$ at radius one &
+                $\Sfin$ with reserve\\
+\midrule
+$\siga$   & $E$ & no & no & no & no\\
+$\sig{4}$ & yes & $E$ & no & no & no\\
+$\sig{3}$ & yes & yes & $E$ & no & no\\
+$\sig{2}$ & yes & yes & yes & $E$ & no\\
+$\sig{1}$ & yes & yes & yes & yes & $E$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three columns are identical for both specifications.
+Complete sets here can be obtained by a universal bounded simulation
+of the final tests in the defining formulas. More explicitly, for
+an arithmetic class use an enumeration of primitive recursive final
+predicates and pair the index with the input. A decidable final test
+can be replaced by a bounded computation, putting a time witness or
+a universal time bound in the last block according to its sign.
+For $\siga$ use the indices of trees on natural numbers having a
+path, testing finite rejections by bounded simulation as in
+\crefsec{sec:descriptions}.
+
+\parthead{Step 2. The five columns}
+In each column we take the upper closure in $I$ of the union of
+$I\cap\intt K$, the two endpoints and the points specified in the
+table. A c.e.\ set of rational points generates the interior. The
+first column is effective analytic. Since a $\sig{2}$ predicate
+asserts the existence of a nonhalting witness, the last two columns
+have the descriptions in \eqref{eq:S} and item~(4), respectively.
+Both lists are internal to $K$. For $\D$ we take one rational base
+for each possible first witness of a $\sig{3}$ predicate and use
+the remaining $\pio{2}$ test for eligibility. The points $x(t_j)$
+are dyadic.
+
+\parthead{Step 3. The offset for computable protocols}
+For $\C$ it remains to implement the $\sig{4}$ entry. We write
+its predicate as
+$\exists i\ \forall l\ \exists m\ \forall k\ P(n,i,l,m,k)$
+with positive inner indices and a decidable $P$. Choose a positive
+dyadic $\alpha<\beta-h$. For each $(n,i)$ put
+\begin{equation}\label{eq:offset}
+ \theta_{rs}=\max\big(\{0\}\cup
+ \{\alpha 2^{-l}:l\le s,\ \forall m\le r\
+                         \exists k\le s\ \neg P(n,i,l,m,k)\}\big).
+\end{equation}
+Then $\inf_r\sup_s\theta_{rs}=0$ precisely when the three inner
+blocks hold. If they hold, we can cover any finite initial set of
+$l$'s by choosing $r$ large enough. Only the remaining, arbitrarily
+small offsets can then contribute. If some $l$ fails, for every $r$
+we eventually see a counterexample for each $m\le r$, so the
+supremum is at least $\alpha 2^{-l}$ for every $r$.
+
+We use $x(t_j)+\theta_{rs}\one$ as the array in \eqref{eq:C}.
+A positive limiting offset contributes only interior points, already
+included. For any nondyadic rational interior generator we can use
+a dyadic point below it that is still interior. These constructions
+are uniform, so we can apply \tref{thm:range}\textup{(3)}. Since
+the segment is an antichain of minimal points, upward closure adds
+no other test point. On each progression we obtain the required
+reduction by varying only $t$.
+\end{proof}
+
+More generally, any effective analytic subset $E$ of $[1/4,3/4]$
+can be the exact $\A$ section. Use the upper closure of $x(E)$
+together with $I\cap\intt K$, and take the three smaller regions
+to be just that interior. This follows from \tref{thm:range}\textup{(1)}.
+
+For a non-Borel section we use a universal relation $V$ on two
+copies of Cantor space. The first argument $a$ codes a tree on
+pairs of equal-length binary and natural strings. In a computable
+enumeration of such pairs, a node belongs to the tree if its bit
+and those of all its prefixes are one. We write $V(a,z)$ if some
+sequence of natural numbers forms a path with $z$ in this tree.
+By the closed-set projection representation
+\cite[Section~14]{Kechris}, the sections $V(a,\cdot)$ range over
+all analytic sets. Indeed, the infinite branches of a tree form
+a closed set, and every closed set is recovered from its extendible
+prefixes. The code $a$ need not be computable.
+
+These projections contain all Borel sets. They
+contain clopen sets and are closed under countable unions by adding
+a witness index, and under countable intersections by coding all
+witnesses in one sequence. Thus the sets which, along with their
+complements, are projections form a sigma-algebra containing the
+basic clopen sets.
+If $V$ were Borel, the Borel set
+$\{z:\neg V(z,z)\}$ would be one of its sections, a contradiction.
+
+It is the joint relation $V$ that has an effective tree test.
+With $a$ and $z$ both supplied as inputs, the test reads the bits
+of $a$ for the successive prefixes of the proposed branch and $z$.
+Each check waits until its bit is available. Interleaving the
+digits of $a,z$ and then using ternary digits $0,2$ embeds the
+pair space in the interval by a computable homeomorphism onto
+a closed subset.
+
+To retain all five reductions on the very same line, scale the
+embedding into $[1/3,3/8]$. Add the image of $V$ in the parameter
+space to the $\A$ column for both radii, taking upper closures
+in budget space as before. This changes neither endpoint nor any
+$t_j$, since $t_j>1/2$ and the segment consists of incomparable
+points. The restriction to $[1/3,3/8]$ recovers exactly the
+non-Borel set. In fact every analytic subset of Cantor space
+is a continuous preimage of the resulting section, by fixing
+the first argument of $V$. All hypotheses of \tref{thm:range}\textup{(3)}
+are preserved.
+
+\subsection{Choosing a calendar as the budget varies}\label{sec:selector}
+Measurability of a device on finite histories says little about
+choosing a design as a function of its budget. In fact the difficulty
+persists even on an interval on which \emph{every} parameter is
+feasible.
+
+For a fixed plant, code a protocol by its calendar and all entries
+of its local tables, using alphabets up to peak and padding the
+tables on unused histories. Give this space and the space of
+calendars their product topologies, with discrete factors. Both
+are compact, by diagonal subsequences. We use Borel maps on a
+set of budgets with its relative Borel sets. A selection is a map
+assigning to each budget an object that occurs in some successful
+protocol at that budget.
+
+\begin{proposition}\label{prop:choose}
+Fix either specification and a subset of the feasible budgets for
+$\A$. The following are equivalent.
+\begin{enumerate}
+\item There is a Borel selection of protocols.
+\item There is a Borel selection of calendars.
+\item There is a Borel selection of bounds $N$ in \eqref{eq:mod},
+with the product topology on the space of bounds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1) $\Rightarrow$ (2).} Projection onto the calendar
+coordinates is continuous.
+
+\par\noindent\textup{(2) $\Rightarrow$ (3).}
+For each $k$ we take the least length beyond which all the
+inequalities in \eqref{eq:mod} hold. Each candidate length can be
+tested by a countable intersection of Borel conditions.
+
+\par\noindent\textup{(3) $\Rightarrow$ (1).}
+For a fixed radius, the triples $(R,N,\text{protocol})$ satisfying
+legality, safety and \eqref{eq:mod} form a closed set. A safety
+failure involves only finitely many table entries. A strict excess
+is witnessed by one interval, one value of $N$ and a strict
+inequality on $R$.
+
+For each finite prefix of a protocol code, the pairs $(R,N)$
+admitting a completion form a closed set by compactness of the code
+space. With a reserve we first choose the earliest rational radius
+greater than one in a fixed enumeration for which the empty prefix
+admits a completion. We then choose the entries in a fixed order,
+always taking the least value that still allows a completion.
+Each choice is Borel. By closedness, the limiting protocol succeeds.
+\end{proof}
+
+The distinction between Borel and universal measurability matters
+here. A universally measurable selection of protocols of type $\A$
+always exists on the feasible region. Indeed the successful pairs
+$(R,\text{protocol})$ form a Borel set. Safety is closed for a fixed
+radius and a countable union of closed conditions for a reserve.
+The rate test uses only countably many comparisons by
+\eqref{eq:arith}, also for real $R$. Both ambient spaces are
+Polish. By the Jankov--von Neumann theorem
+\cite[Section~2.1(c), p.~5]{Yu}, an analytic relation on such
+spaces has a selection on its projection measurable for the
+sigma-algebra generated by analytic sets. This gives measurability
+in the completion of every Borel probability measure, using
+a constant default code off the projection.
+
+For $\C,\D,\Sfin$ a Borel selection always exists on the entire
+feasible region. The protocols, with the algorithm for $N$ in
+type $\D$, form countable families. Each safe member works on
+a closed upper orthant, by \eqref{eq:window} or \eqref{eq:cert}.
+Thus the region is a countable union of closed sets and one can
+use the first successful member of a fixed list. This is a Borel
+argument without an effective enumeration of the safe members.
+
+A fixed positive relaxation also simplifies selection. Given
+$\epsilon>0$, we partition any bounded set of feasible budgets for
+$\A$ by a finite grid of mesh less than $\epsilon/2$. For one
+feasible budget in each occupied cell, \eqref{eq:closure} gives a
+safe table with mean below that budget plus $(\epsilon/2)\one$.
+Repeating this table works at $R+\epsilon\one$ for every budget
+$R$ in the cell. Thus finitely many periodic protocols suffice.
+
+At the exact rates, choosing a calendar can be as hard as selecting
+from any closed relation $\mathcal F\subseteq 2^\N\times\N^\N$.
+Here $2^\N$ is Cantor space and both spaces carry the product topology.
+For each $z$ in the projection we seek a $y$ with
+$(z,y)\in\mathcal F$. One fixed plant can represent all these
+problems. Only the embedding of the parameter depends on $\mathcal F$.
+
+\begin{proposition}\label{prop:nonselection}
+In \tref{thm:levels} one can choose a single plant and a single
+$r_*>1$ with both properties below. They also hold in the
+realization with bounded plant memory.
+\begin{enumerate}
+\item For every closed $\mathcal F\subseteq2^\N\times\N^\N$
+there is a continuous injection $\rho\colon2^\N\to[1/3,3/8]$
+such that at $t=\rho(z)$ the following conversions are Borel.
+From $(z,y)\in\mathcal F$ one obtains a successful protocol at
+radius $r_*$. From $z$ and any successful calendar at radius one
+one obtains a $y$ with $(z,y)\in\mathcal F$.
+\item For every $t\in J=[7/16,15/32]$ there exists a protocol of
+type $\A$ at radius $r_*$. There is no Borel selection of calendars
+on $J$, even at radius one.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove both parts for \eqref{eq:line} with four
+auxiliary edges. Section~\ref{sec:allpriced} transfers the
+conversions to \eqref{eq:featured}. Step~3 in
+\crefsec{sec:infinite} verifies them for the ellipsoid.
+
+In \crefsec{sec:joint} the radius-one and reserve programs each
+offer the following analytic tests. The realization with bounded
+plant memory offers them in its single program.
+\begin{itemize}
+\item Keep the test for the $\A$ column of the five reductions,
+including the endpoints and interior points.
+\item On $[1/3,3/8]$ use the test for $V$ in part~\textup{(1)}.
+\item On $J$ offer the two tests indexed by $b$ in part~\textup{(2)}.
+\end{itemize}
+The choice, including $b$ when applicable, is declared before
+the first commit and remains fixed until reset. Each test uses
+the additional path through $T_*$ in \crefsec{sec:modes}.
+In the last two families the program specifies the exact $x(t)$.
+Larger budgets follow by monotonicity. We leave $\C,\D,\Sfin$
+unchanged. For $t$ in either of the two intervals, no endpoint,
+point of the five reductions or interior point is $\le x(t)$,
+by minimality on the segment and disjointness of the parameter
+sets. Moreover, if a test in either family produces a point
+$x(s)\le x(t)$, then $s=t$ by the constant sum in \eqref{eq:line}.
+Thus the tests on the two disjoint intervals cannot supply
+witnesses for each other.
+
+\emph{Recovering a run from a calendar.} Given a successful calendar,
+we first complete it to a protocol at radius one by the compactness
+argument of \pref{prop:choose}. We hold the calendar fixed and impose
+only safety and legality, since the calendar already determines the
+rates. This completion is Borel. The command word at the input-free
+source depends continuously on the resulting protocol code.
+
+Call a finite nonreset word $p$ persistent if it occurs immediately
+after a reset at the start of arbitrarily long segments containing
+no further reset. The reset may depend on the length requested.
+For a command word $\kappa$ the test is
+\[
+ \bigcap_{n\ge |p|}\ \bigcup_{t\ge0}
+ \{\kappa:\kappa_t=\#,\quad
+   \kappa_{t+1}\cdots\kappa_{t+|p|}=p,\quad
+   \kappa_{t+i}\ne\#\ (1\le i\le n)\}.
+\]
+Each set inside the union depends on finitely many commands, so
+the test is Borel. At a feasible point of the allocation line the
+empty word is persistent by \eqref{eq:resets}. Every persistent
+word has a persistent one-letter extension, since there are only
+finitely many possible next letters. Taking the least such extension
+at each step gives a Borel map to an infinite run. By
+\crefsec{sec:reset} this run inherits every window bound and must
+reach a final period or progress indefinitely.
+
+For $t\in[1/3,3/8]$ only the test for $V$ can succeed. For $t\in J$
+the run must use one of the two tests for $J$, and either bit may
+be allowed. We recover the unary append and stop decisions for the
+witness entries by finite searches along the run. This recovery is
+Borel even if the run is not computable.
+
+\par\noindent\textup{(1)} Let $\iota$ denote the embedding of
+pairs $(a,z)$ in $[1/3,3/8]$ from \crefsec{sec:hardness}.
+A witness for the universal test supplies $a,z$ in bits and a
+sequence $y\in\N^\N$. We check that every pair of corresponding
+prefixes of $(z,y)$ belongs to the tree coded by $a$ and that
+the proposed point equals $x(\iota(a,z))$. Both tests are effective
+on prefixes. We wait for each requested tree bit to become available.
+For equality of real names we check that the successive closed
+bounds given by the two names intersect, since their diameters tend
+to zero.
+
+For a given $\mathcal F$ fix a code $a$ for its prefix tree and
+put $\rho(z)=\iota(a,z)$. Only the parameter depends on this code.
+By injectivity the recovery procedure must return precisely $a,z$
+and hence a compatible $y$.
+
+Conversely, we fix one path through $T_*$ for all inputs. Given
+$(z,y)\in\mathcal F$, we use the reserve alternative with this
+path, the bits of $a,z$, the entries of $y$ and the binary names
+of $x(\rho(z))$, taking terminating names at dyadics. These digits
+are Borel functions. Each finite part of the execution, including
+each completed search and every answer on a formal history, uses
+only finitely many supplied entries. All searches needed for progress
+terminate by \crefsec{sec:modes}. Thus \lref{lem:plant} gives a Borel
+conversion to protocols at a common radius.
+
+\par\noindent\textup{(2)} We need an effective analytic choice
+problem with just two possible answers. We use the classical
+obstruction to Borel uniformization by two disjoint coanalytic
+sets \cite[Proposition~5.26 and Definitions~7.1--7.2]{Marker}.
+We specify the coding to ensure that the tests have no real
+parameters.
+
+A sequence $c\in2^\N$ can code a Borel subset of $2^\N$ by a
+labelled tree. Use a computable partition of its bits into
+infinite columns indexed by finite strings of natural numbers.
+Require a bit equal to one in every column. The position of
+the first such bit, starting at zero, encodes a natural number.
+From the root, label zero denotes complement and uses child zero,
+label one denotes union over all children, and higher labels
+denote basic cylinders in a fixed enumeration and have no children.
+The code is valid if the column condition holds and the resulting
+tree has no infinite branch. Well-founded recursion defines its
+set $B_c$. Every Borel set has such a code, since the coded sets
+contain the cylinders and are closed under complement and
+countable union.
+
+We allow a bit $b\in\{0,1\}$ at $c$ if $c$ is invalid or
+$\mathbf 1_{B_c}(c)\ne b$. Write $E_b$ for the set of codes at
+which $b$ is allowed. There are two ways to witness $c\in E_b$.
+One can exhibit an all-zero column or an infinite branch of the
+labelled tree. Alternatively, one can supply the column labels and
+a truth assignment at argument $c$ satisfying the local Boolean
+rules with root value $1-b$. Both tests are arithmetic in the data
+supplied. For an invalid code the first witness suffices for either
+bit. For a valid code only the second is possible, and well-founded
+recursion determines the truth value at each node.
+
+Thus the two effective analytic sets $E_b$ cover Cantor space.
+Suppose a Borel function $f$ always chose an allowed bit. Taking
+a code $c$ for the Borel set $\{x:f(x)=1\}$ gives
+$\mathbf 1_{B_c}(c)=f(c)$, a contradiction.
+
+Embed $2^\N$ into $J$ by the ternary map and affine rescaling,
+writing $\nu$ for the embedding. On $J$ use two tests indexed
+by $b=0,1$, allowed respectively on
+\[
+     \nu(E_0)\cup(J\setminus\nu(2^\N)),\qquad \nu(E_1).
+\]
+These sets are effective analytic since the image of the whole
+space is effectively closed. This completes the specification of
+the analytic tests and preserves the range conditions. Every
+parameter in $J$ has a witness in the reserve program. At
+$t=\nu(c)$, recovery must give a test index $b$ with $c\in E_b$.
+A Borel selection of calendars would therefore give the forbidden
+function $f$.
+
+Thus on the enlarged graph the same plant realizes both parts
+with $r_*=3/2$. The two transfers must preserve recovery from the
+input-free command, the Borel construction from a witness and a
+common reserve.
+\end{proof}
+
+One consequence of \pref{prop:nonselection}\textup{(2)} is that no prescribed
+countable family of bounds $N$ can suffice throughout $J$.
+Otherwise, for each $N$ the budgets at radius one admitting that
+bound form a closed set by the proof of \pref{prop:choose}.
+Taking the first available $N$ would give a Borel selection.
+
+\subsection{What is lost on passing to scalar costs}\label{sec:scalar}
+When we know the sum of the coordinates in \eqref{eq:line}, we
+can recover two-sided approximations to a single base vector from
+one-sided ones. Testing one scalar price at a time is different,
+since the witnessing protocol can depend on the price.
+
+In \crefsec{sec:necessary} the bases in \eqref{eq:C} and
+\eqref{eq:D} are obtained by truncating \eqref{eq:window} and
+\eqref{eq:cert}, respectively. If
+$x(t)\in U^\D$, then some eligible $u_j\le x(t)$ belongs to $I$
+and hence to $K$. Thus $u_j=x(t)$ by minimality. Its coordinates
+can be approximated from below, and their known sum two gives
+upper approximations as well. Thus $t$ is computable. Similarly,
+$x(t)\in U^\C$ implies $x(t)=v_j$ for some eligible $j$.
+Each $\sup_s b_{jrs}$ is computable in $\halt$, by asking whether
+an entry exceeds a rational threshold. Taking the infimum gives
+upper approximations relative to $\halt$, and the sum gives lower
+ones. Thus $t$ is computable in $\halt$. The $\C$ and $\D$
+sections are countable. The same argument works with any strictly
+positive computable supporting vector and computable support value.
+
+Now use the five reductions of \crefsec{sec:hardness}, where both
+endpoints are attained by finite machines. For every $\lambda\ge0$
+and every $1/4\le t\le3/4$,
+\[
+ \min_{s\in\{1/4,3/4\}}\lambda\cdot x(s)\le\lambda\cdot x(t).
+\]
+By convexity of the segment, a minimizing endpoint works for this
+price throughout the segment. Its cost satisfies
+$\LL(\lambda\cdot c)\le\lambda\cdot x(t)$, with bounded
+excess on every interval. Yet deciding whether one protocol of
+type $\A$ meets the four separate bounds is $\siga$-complete for
+rational $t$.
+
+For a finite policy graph with reachable vertex set $V$ and arc
+excess $w(a)=\lambda\cdot(c(a)-R)$, the optimal bound on all
+finite subwalks, allowing $+\infty$, is
+\begin{equation}\label{eq:potential}
+ \inf\{B\ge0:\exists b\in[0,B]^V,\quad
+              b(v)\ge b(u)+w(a)\quad(a:u\to v,\ u\in V)\}.
+\end{equation}
+Summing the inequalities along any subwalk bounds its excess by
+$B$. A reachable positive cycle precludes a finite bound. Otherwise
+we can delete cycles without decreasing the excess, so the maximum
+excess of a walk ending at $v$ is attained on a simple path, allowing
+the empty path. Taking these maxima for $b(v)$ attains
+\eqref{eq:potential}. The cycle test is related to that for a fixed
+positional policy in mean-payoff games \cite[Proposition~2.2]{OAIdet}.
+The potential bounds internal subwalks as well as prefixes.

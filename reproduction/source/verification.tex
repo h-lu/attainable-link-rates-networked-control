@@ -1,0 +1,338 @@
+\section{How a plant with short memory checks a computation}\label{sec:impl}
+
+The construction for \tref{thm:range} begins with a controller
+that receives no inputs. At each tick it prescribes a minimum
+alphabet size for each priced edge. We need to enforce both these
+minima and the rules for choosing them, even if the computation
+stops partway through. We do so with a continuous-state plant that,
+for fixed actions and disturbances, forgets its initial state after
+two ticks. We allow arbitrary finite peaks here because we will
+use this construction again in \crefsec{sec:burst}.
+
+\subsection{Private queries for a common array}\label{sec:array}
+Fix a simple bipartite graph of priced edges, directed from sources to
+sinks. At one source $v$ attach the four edges
+\[
+                 v\to L,\quad v\to H,\quad
+                 v'\to L',\quad v'\to H ,
+\]
+where $v',L,L',H$ are new vertices. In our protocol each of these
+edges carries a binary letter at every tick. Since the controller
+at $v$ receives no inputs, its actions form a fixed word over a
+finite alphabet. We call its letters commands. The first command
+must be a reset $\#$. Another reset may interrupt the computation
+at any tick. On each priced edge $e$, a command $\kappa$ specifies
+a number $m_e(\kappa)\in\{1,\ldots,P_e\}$ of cases to distinguish.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[>=Stealth,thick,
+ dot/.style={circle,draw,minimum size=7.6mm,inner sep=1.2pt},
+ query/.style={->,draw=blue!72!black}]
+ \node[dot] (v) at (0,1.55) {$v$};
+ \node[dot] (s) at (0,0) {$s$};
+ \node[dot] (d) at (-2.5,1.55) {$D_1$};
+ \node[dot] (e) at (-2.5,0) {$D_2$};
+ \node[dot] (h) at (2.25,0) {$H$};
+ \node[dot] (a) at (2.25,2.35) {$L$};
+ \node[dot] (u) at (4.5,1.55) {$v'$};
+ \node[dot] (b) at (6.35,2.35) {$L'$};
+ \draw[->] (v)--(d); \draw[->] (v)--(e);
+ \draw[->] (s)--(d); \draw[->] (s)--(e);
+ \draw[query] (v)--node[above,sloped] {$p$} (a);
+ \draw[query] (v)--node[above,sloped] {$p$} (h);
+ \draw[query] (u)--node[above,sloped] {$p'$} (b);
+ \draw[query] (u)--node[above,sloped] {$p'$} (h);
+\end{tikzpicture}
+\caption{Four priced edges on the left and the four query edges on the right.}
+\label{fig:tree}
+\end{figure}
+
+In Figure~\ref{fig:tree} each leaf sees only one query stream.
+The joint target compares answers at the two leaves with a finite
+record at $H$. For a finite tiling problem,
+Bernstein et al.\ \cite[authors' manuscript, p.~8, Query and
+Test phases]{BZIG} compare two agents' answers at equal or
+neighboring positions. The simulation
+of effective subshifts by local rules in an extra dimension is
+also well established \cite[Theorem~3.1]{AS}. Here the rows
+start at a fixed boundary, and every prefix has a cost even if
+the computation is later interrupted.
+
+Between two successive resets let $\kappa_0,\kappa_1,\ldots$ be the nonreset
+commands, indexed locally. Row $n$ of an array has cells $0,\ldots,n$
+over a finite alphabet. A cell has a triple consisting of its left
+neighbor, itself and its right neighbor, with distinct boundary
+symbols at the two ends. We allow the following rules.
+\begin{itemize}
+\item Row zero has a specified initial cell. Admissibility of $\kappa_n$
+is checked at the origin from its triple and finite command fields.
+\item A cell already present in row $n$ is updated in row $n+1$
+from its old triple and $\kappa_n$. The new cell $n+1$ is blank.
+A missing right neighbor is treated as blank in a tape update.
+\end{itemize}
+All tests are finite. We may put finite alternatives for a machine
+instruction in the command. For example, a choice to append a
+unary stroke or to end the current number is visible in the
+command word. We use deterministic row updates once
+the command is specified.
+
+The two queries $p,p'$ are independent fresh bits at every tick.
+Each leaf and $H$ must report their respective current bits. Starting
+just after a reset, a history
+\begin{equation}\label{eq:marker}
+                       0^i1\,0^{n-i}
+\end{equation}
+asks its leaf for the triple at $(n,i)$. A history with no marker
+or more than one marker asks for no triple. The action of $H$ also
+reports the state of a fixed automaton on the pair of bit streams.
+From its old state and the current bits the new state is checked in
+the target. This automaton recognizes valid histories, origin and
+last positions, equality of marked positions, and adjacency in either
+order. It suffices to retain the marker counts capped at two, whether
+each first marker occurred initially or just now, and whether the
+two first markers were simultaneous or one tick apart in either order.
+
+The target requires equality of triples at equal positions and
+agreement on the two shared cells at adjacent positions. It checks
+the boundary symbols, the initial and new cells, and admissibility
+at position zero. At each old position the center is checked against
+the previous answer of the same leaf and the previous command.
+Indeed, removing the last zero of \eqref{eq:marker} gives the query
+for that position in row $n-1$. A reset ignores earlier answers and
+initializes the automaton.
+
+\begin{lemma}\label{lem:array}
+Suppose all pairs of query streams are possible, and fixing other
+inputs and the past leaves each leaf's answer dependent only on its
+own stream. Then the tests on a finite or infinite interval after
+reset imply a valid array through every row of that interval.
+Conversely an array for a prescribed word supplies the answers.
+For a computable word with computable rows the answers can be
+generated by total algorithms.
+\end{lemma}
+
+\begin{proof}
+Fix the past at the reset and all other inputs. For each $n,i$ we
+take the answer of $L$ to \eqref{eq:marker}. When $L'$ receives
+the same query, its answer must agree. If we change only the query
+at $L'$ to ask about the next position, the answer at $L$ stays
+fixed. Thus consecutive triples agree on their overlap and describe
+a single row. Along a single history the center tests now give the
+vertical updates, starting with the initialization of each new cell.
+The origin test applies in every row. To verify a row we have used
+only histories up to that row.
+
+Conversely, each leaf knows the time and its own marker history.
+For a prescribed word it can therefore report the corresponding
+triple, while $H$ updates its automaton on the two bits. If the
+word and rows are computable, each tick requires only a finite
+row computation. We can use fixed defaults for invalid queries.
+\end{proof}
+
+\subsection{Commands and the timing of their costs}\label{sec:rotation}
+While the array verifies a new calculation, it must continue to
+demand the rate already approved, however long the calculation takes.
+For a rational vector $p\in[0,1]^d$ we use the periodic binary vector
+word
+\begin{equation}\label{eq:ceilword}
+             W_p(k)=\ceil{(k+1)p}-\ceil{kp},\qquad k\ge0.
+\end{equation}
+Every prefix of length $l$ has sum $\ceil{lp}$. On any interval of
+length $l$, each coordinate differs from $lp$ by less than one.
+The same interval bound holds with floors in place of ceilings, and
+that version has prefix sum at most $lp$. For example the first
+three letters in a coordinate of value $1/3$ are $1,0,0$ for ceilings
+and $0,0,1$ for floors. We will use the two prefix inequalities in
+opposite directions.
+
+\begin{construction}\label{con:program}
+A finite program has a one-sided work tape, a single head, and a
+finite control. Its choices are made at the origin. The program
+can compute a finite word, start repeating it at a designated tick,
+and prepare a replacement during repetition. It may also insert a
+previously computed finite word, suspending the repetition until the
+insertion ends. Each tick has a command field giving the current
+output vector, including during calculation. The program determines
+the permissible fields. Rejection permits only a reset.
+
+We implement the program by the row rules. Each cell carries a work
+symbol, and the cell under the head also carries the control state.
+The head starts at the origin in row zero and can move only on a
+transition from an odd row to an even row. Its position in row $n$
+is thus at most $\floor{n/2}$, so it never needs to move onto a
+newly created cell. The old head determines the symbol to write and
+the move. For each old cell, its triple and the command therefore determine
+its new symbol and whether the head will be there.
+We record the row parity in the commands and check it on consecutive
+ticks. A finite product alphabet suffices for any finite number of
+tracks.
+
+Two more tracks hold words beginning at column zero. A word of length
+$l\ge1$ has marked cells $0,\ldots,l-1$ and a final flag at $l-1$.
+The head can clear and write the inactive track, including its flags,
+while the other track is read. It returns to zero before a command
+changes tracks. Such a command is allowed only at the corresponding
+instruction at zero. At all other ticks the origin test forbids a
+change. The new track is used from the next row. The current output
+is required to equal the symbol at zero of the active track. During
+rotation each marked cell except the last copies its right neighbor's
+symbol, and the last copies the output field of the current command.
+Positions and flags stay fixed. Thus the next output is the next
+letter of the stored word, with wrap at its end. A length-one track
+works by the same rule. Before the first activation a fixed default
+output is used.
+
+For a finite insertion the head prepares a separate track with the
+final flag attached to its last \emph{symbol}. On insertion ticks the
+origin outputs the first symbol of this track. Symbols and flags shift
+left with a blank supplied on the right. The final flag at zero
+requires a return to ordinary output on the next tick. The head and
+periodic track are held during these ticks. All mode fields in the
+command are checked at zero by retaining a finite mode there. In
+particular the field supplied at a distant last cell is already
+constrained by the test at zero. Clearing a track can be done by a
+single command checked at zero and applied at all cells of that
+track. New cells remain blank.
+\end{construction}
+
+Consider any prefix of the execution. Between consecutive replacements,
+deleting the insertion ticks leaves a prefix of the periodic word.
+Each insertion contributes either its entire word or a prefix of
+that word. We can thus apply the prefix inequalities from
+\eqref{eq:ceilword} even when a calculation is interrupted. The local
+rules specify what to output at each tick without imposing a bound
+on the time needed to finish the calculation.
+
+A useful special case occurs when the program completes a finite
+calculation, then leaves its head and work tape fixed and rotates
+a fixed finite word forever. After a fixed time all nonblank cells
+are in a fixed finite interval and their contents are periodic.
+A leaf can keep the marker position truncated just beyond this
+interval, the validity and endpoint flags, and time modulo the
+period. This suffices even for the right boundary of a triple.
+The finite initial segment can be tabulated. All the required
+answers then have finite-state implementations.
+
+\subsection{Realization by local polynomial plants}\label{sec:plant}
+We next implement the finite tests in a state constraint. The inputs
+to the queries and the data to be sent must be available independently
+even on a trajectory close to the safety boundary.
+
+\begin{lemma}\label{lem:plant}
+For any finite program as in Construction~\ref{con:program} and any
+maps $m_e$ from commands to required alphabet sizes, there is a
+plant on the graph in \crefsec{sec:array} with the following properties.
+\begin{enumerate}
+\item Safety at radius one gives a fixed command word beginning with
+$\#$. Every segment between resets passes the array tests up to its
+last nonreset row. At each tick,
+\begin{equation}\label{eq:lower}
+                 M_e(t)\ge m_e(\kappa_t)
+\end{equation}
+on the priced edges, and all four query edges require two letters.
+Here $\kappa_t$ is indexed by global time.
+\item Conversely, any such word with valid arrays can be implemented
+at equality in \eqref{eq:lower}, with radius $3/2$ and depth one.
+Computable executions give computable protocols. A finite initial
+calculation followed by frozen work and a periodic output gives
+a finite-state protocol.
+\end{enumerate}
+The updates forget their initial values within two ticks for fixed
+actions and disturbances.
+\end{lemma}
+
+\begin{proof}
+We first describe the coordinates and the joint target used in both
+directions. All disturbances act independently. At the source of each
+priced edge we introduce $\ceil{\log_2 P_e}$ fresh coordinates $a$.
+At each of $v,v'$ we add one more for its query. Each $a$ has a
+delayed coordinate $b$ governed by
+\begin{equation}\label{eq:raw}
+ a^+=w_a,\qquad b^+=20a+a^2/64+w_b,\qquad
+              |a|\le4,\quad |b|\le90 .
+\end{equation}
+Only the signs of $a+\xi$, with $|\xi|\le1/10$, are read.
+Fix either sign at zero. The allowed reports for a delayed value
+$b^+$ form the set
+\[
+ \mathcal S(b^+)=\{+\mid b^+\ge-8\}\cup\{-\mid b^+\le8\}.
+\]
+For each required size $m$ on a priced edge choose a surjection
+$\pi_m$ from its sign strings onto $\{1,\ldots,m\}$. The allowed
+class reports are exactly the image under $\pi_m$ of the product
+of the sets $\mathcal S(b^+)$ for that edge. At a binary peak
+we identify the two classes with the two signs when $m=2$.
+For $m=1$ the sole report is always allowed. Each query sign
+must be reported at both destinations, with equal copies in
+$\mathcal S(b^+)$.
+
+Each vertex records its action label $j$ in two local coordinates,
+\begin{equation}\label{eq:labels}
+   \ell^+=100j+w_\ell,\qquad
+   \widehat\ell^+=\ell+w_{\widehat\ell}.
+\end{equation}
+Labels have distinct integer numbers at each vertex. The boxes
+around the corresponding centers have radii $6$ for $\ell$ and $12$
+for $\widehat\ell$. Thus the state after a tick records the new and
+the preceding label. The label at $v$ gives the command. The
+labels at the sinks give the class reports, those at $L,L'$ give
+the bit and triple reports, and the label at $H$ gives the pair
+of bits and the automaton state. Trivial labels suffice elsewhere.
+
+The set $Q$ consists of the coordinate boxes subject to the class,
+copy and array tests just described. At a reset, query and class
+reports are still required but no old record is tested. At $v$
+include a dummy label in the boxes for both current and delayed
+labels, with no corresponding action. A current dummy imposes
+only the box bounds. A previous dummy requires a reset for any
+nondummy current command. All tests are finite unions of products
+of closed intervals. In particular each finite label condition
+selects whole boxes. For each finite action alphabet the formulas
+can be written as one rational polynomial by using unit vectors
+for the actions and summing the formulas multiplied by the
+corresponding input coordinates.
+
+\par\noindent\textup{(1)} The controller at $v$ produces a fixed
+word. Its first command must be $\#$ because the initial state
+may carry the dummy label. Starting with that label, we can realize
+\emph{arbitrary} strings of fresh values $a=\pm1$ at every source,
+including at the initial tick. We take zero measurement errors and
+zero disturbances in the delayed and label coordinates. Safety keeps
+all these trials in $Q$, and each $b^+$ admits just the corresponding
+sign.
+
+Now fix the past and all other current coordinates and vary only the
+string for one edge $e$. Since the priced graph is simple, every
+other edge entering its sink comes from a different source. The
+letters on those edges stay fixed. As the string varies, the sink
+must distinguish all $m_e(\kappa_t)$ classes, proving \eqref{eq:lower}.
+The same argument applies to both copies of each query. Once we fix
+the nonquery inputs, each private leaf can depend only on the query
+stream at its own source. Thus \lref{lem:array} applies even if the
+devices retain information across a reset.
+
+\par\noindent\textup{(2)} We design all devices using the prescribed
+word. Each source sends the required class of its readings and uses
+the same query bit on both copies. The sinks report the classes and
+the three additional terminals answer as in \lref{lem:array}.
+No recipient needs to observe the command through the plant.
+When a finite calculation precedes a fixed periodic output, we
+use the finite memory described after Construction~\ref{con:program}.
+
+At radius $3/2$, $|b^+|\le80+1/4+3/2$. A positive reading implies
+$b^+\ge-2-3/2$, and a negative reading implies
+$b^+\le2+1/4+3/2$. All required interval tests have slack greater
+than one. Current labels are within $3/2$ of their centers and
+delayed labels within $6+3/2$, including the first tick from
+arbitrary initial boxes. Consequently the whole closed unit cube
+about the updated state satisfies the same tests. This proves
+\eqref{eq:depth}. The two-step memory claim follows from
+\eqref{eq:raw} and \eqref{eq:labels}.
+\end{proof}
+
+The joint target compares the record at $H$ with the answers at
+the leaves. The leaves receive no feedback from $H$. It is equally important that
+$v$ has no incoming edges. We can prescribe a word at design time
+precisely because the controller at $v$ cannot adapt its commands
+to the queries.

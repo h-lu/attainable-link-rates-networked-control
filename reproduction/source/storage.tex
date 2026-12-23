@@ -1,0 +1,286 @@
+\section{What can persist at the prescribed radius?}\label{sec:storage}
+
+For a c.e.\ list the finite-state devices of the preceding section
+can begin repeating a period once they have found it on the list.
+In \eqref{eq:S} they may have to repeat it while the plant checks a
+computation of unbounded duration. We use the fact that equality is
+allowed in the depth condition. At radius one we can then test the
+sign of a quantity whose magnitude may decrease geometrically,
+without giving any information back to the controller.
+
+\subsection{A finite product that checks a computation}\label{sec:machine}
+We recall the correspondence method behind the undecidability of
+strict cutpoint problems for probabilistic automata. Even fixed
+transition matrices are possible in that theory
+\cite[Theorem~1(b),(d)]{Rote}. We give the version needed here,
+with a fixed initialization, a loadable input word, a strict sign
+on every finite word, and nonnegative contracting update matrices.
+The order of these operations will let the disturbance choose the
+certificate.
+
+\begin{lemma}\label{lem:score}
+There are a fixed finite alphabet, a computable sequence of prefix
+words $p_j$, a rational column $v_0$, nonnegative rational matrices
+$A_b$ and a nonnegative rational row $h$ with the following properties.
+For $w=b_1\cdots b_m$ write $A_w=A_{b_m}\cdots A_{b_1}$, with
+$A_\varnothing$ the identity. Then
+\begin{equation}\label{eq:score}
+      h A_{p_j w}v_0>0\text{ for some finite }w
+            \quad\Longleftrightarrow\quad
+           \text{machine }j\text{ halts}.
+\end{equation}
+The score is never zero. There is also a nonnegative row giving
+the opposite score. The maximum absolute row sums of the matrices
+can be made smaller than any given positive rational, with
+$\|v_0\|_\infty\le1$ and both row functionals of norm at most one
+on the unit cube.
+\end{lemma}
+
+\begin{proof}
+We first encode computation histories by pairs of strings, then
+test equality of the strings by an integer score and finally
+realize the score by nonnegative matrices.
+
+\parthead{Step 1. Encoding a history}
+Fix a universal deterministic machine with a one-sided tape and
+unary input $j$. A configuration is a finite word in which the
+state marks the scanned symbol. We start with the input and a fixed
+padding and extend the represented tape by one blank at each step.
+Read side by side, with the shorter word padded on the right, a
+configuration $C$ and its successor $D$ satisfy a regular relation.
+Indeed, a finite automaton can check the length difference and the
+presence of exactly one head on each side. To check each new symbol
+against the three old symbols centered there, it need only delay the
+check by one column, using the left boundary and blanks on the right.
+
+We use a regular language $L$ of candidate histories with two output
+strings $T,U$. Each input letter contributes a fixed, possibly empty,
+string to each output. Tags and delimiters distinguish three parts.
+\begin{itemize}
+\item A prefix $p_j$ prints the initial configuration $C_0(j)$ and
+a separator on $T$ only. These prefixes form a regular language
+and have an end marker.
+\item Each of zero or more successive blocks is a valid side-by-side
+pair $(C,D)$. It prints $D$ and a separator on $T$, and $C$ and
+a separator on $U$.
+\item A final block prints a halting configuration and a separator
+on $U$ only.
+\end{itemize}
+The regular check is local to the blocks. Equality $T=U$ on a
+word in $L$ identifies the input of each transition with the
+previous output and the final configuration with the last one
+produced. It therefore certifies precisely a halting computation,
+including the case of zero transitions.
+
+\parthead{Step 2. An integer score}
+We encode each word as a base-$b_0$ integer using distinct nonzero
+digits less than $b_0$. With zero for the empty word, the encoding
+$\nu$ is injective. The integer
+\begin{equation}\label{eq:integer}
+        2\mathbf 1_L-1-2\big(\nu(T)-\nu(U)\big)^2
+\end{equation}
+is positive exactly on valid certificates and is otherwise negative.
+Appending a fixed output string $s$ acts by
+$x\mapsto b_0^{|s|}x+\nu(s)$. Hence the six monomials of degree
+at most two in the two encoded integers update linearly over the
+integers. If we adjoin the unit vector representing the current
+state of an automaton for $L$, then \eqref{eq:integer} is a linear
+form on the resulting vector.
+
+\parthead{Step 3. Nonnegative matrices}
+For each integer update $M=M^+-M^-$ we use the identity
+\[
+      \begin{pmatrix}M^+&M^-\\M^-&M^+\end{pmatrix}
+              \binom{x}{-x}=\binom{Mx}{-Mx}.
+\]
+A signed final row $c$ is represented by $(c^+,c^-)$, and its
+negative by the row with the two parts interchanged. We now scale
+the initial vector, the matrices and the two rows by suitable positive
+rational factors, using the same factor for both rows. This preserves
+every sign and gives the stated bounds.
+\end{proof}
+
+\subsection{Universal choice by bounded disturbances}\label{sec:universal}
+A finite program at the origin of the array can write $p_j$ as
+successive command fields before beginning a final period. It
+uses finite tape calculations to produce the letters, with a
+separate waiting field for intervening ticks. Thereafter the same
+test field is repeated on every tick. We implement the test at
+the input-free source $v$.
+
+\begin{lemma}\label{lem:machine}
+At radius one the program can impose \eqref{eq:S} with no new
+edge, reading, or feedback to $v$. After the loading word $p_j$,
+an infinite test without reset is safe exactly when machine $j$
+never halts. An inactive test allows radius $3/2$. The additional
+maps are polynomial and strictly contractive in a common weighted
+maximum norm on the enclosing boxes for fixed actions and equal
+disturbances.
+\end{lemma}
+
+\begin{proof}
+We describe how the disturbances select a suffix, verify the sign
+test and then prove contraction.
+
+\emph{Choice of suffix.} We introduce fresh coordinates $a_i^+=w_i$,
+$|a_i|\le4$, $1\le i\le k$, taking $2^k$ at least as large as the
+alphabet. Fix a surjection $\pi$ from $\{-1,1\}^k$ onto the alphabet.
+On a test tick we use the matrix
+\begin{equation}\label{eq:mix}
+  A(a)=\sum_{\sigma\in\{-1,1\}^k}
+       \left(\prod_{i=1}^k\frac{1+\sigma_i a_i}{2}\right)A_{\pi(\sigma)} .
+\end{equation}
+On $[-1,1]^k$ it is a convex combination, and every matrix can
+be chosen at a vertex. On $[-4,4]^k$ the sum of absolute weights
+is at most $4^k$. Choose the scaling in \lref{lem:score} so that
+the induced maximum norm of \eqref{eq:mix} is at most $1/4$
+even on this larger box.
+
+\emph{Timing.} We store the product in a vector $y\in[-8,8]^m$
+and the score in $z\in[-16,1]$. The initialization command writes
+$y^+=v_0+w_y-\one$. We take $A=A_b$ when loading a letter $b$,
+$A=\frac14 I$ when waiting and $A=A(a)$ when testing. The updates
+on these ticks are
+\begin{equation}\label{eq:discount}
+ y^+=Ay+w_y-\one,\qquad
+ z^+=
+ \begin{cases}
+      h y+w_z-1,&\text{during testing},\\
+      -4+w_z,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The first test tick checks the value after loading. Initialization
+also uses $z^+=-4+w_z$. On reset or when unused, write zero plus
+noise for $y$ and $-4+w_z$ for $z$. The command rules require
+initialization before loading. At radius one the first block
+of \eqref{eq:discount} has norm at most four from the entire box.
+The lower bound on $z$ has ample slack since $\|h\|_1\le1$.
+At a test tick the depth requirement on its upper endpoint is
+$z^+\le0$.
+
+\emph{Sign of the score.} With $w_y=\one$ throughout, the value of
+$y$ after loading is a positive multiple of $A_{p_j}v_0$. At radius
+one the weights in \eqref{eq:mix} are nonnegative and sum to one.
+After $l$ test updates we therefore have the same positive multiple
+of a convex combination of the products for suffixes of length $l$.
+The next test scores this value of $y$. For fixed choices of $a$,
+no other sequence of $w_y$ can increase any coordinate, since the
+matrices are nonnegative.
+
+If $j$ never halts, the first row functional in \lref{lem:score}
+thus gives $z^+\le0$ for all disturbance sequences. If $j$ halts,
+we choose a witnessing word in \eqref{eq:score} and realize its
+letters at vertices in \eqref{eq:mix}, taking $w_y=\one,w_z=1$.
+These choices are independent of all other trials, including the
+fresh queries. We obtain $z^+>0$ in finite time, violating the depth
+requirement. When the test is inactive the updates satisfy depth
+one at radius $3/2$.
+
+\emph{Contraction.} For fixed commands and equal disturbances, the
+differences in the updated blocks $a,y,z$ are bounded respectively by
+\[
+       0,\qquad \tfrac14\|\Delta y\|_\infty+
+                    C\|\Delta a\|_\infty,\qquad
+                    \|\Delta y\|_\infty ,
+\]
+where $C$ is finite by polynomiality on the boxes. Give $a$ weight
+$4(C+1)$, $y$ weight one and $z$ weight $1/2$ in a weighted
+maximum norm. Each bound contracts by a factor at most $1/2$.
+The two-level shifts of \eqref{eq:raw} and \eqref{eq:labels}
+admit the same estimate by giving the first coordinates
+sufficiently large weights. The weights are used only to describe
+contraction. The safety and disturbance cubes retain the original
+maximum norm.
+\end{proof}
+
+A violation may be arbitrarily small. For a nonhalting machine
+the strict negative scores approach zero along long tests, so
+a uniform enlargement of the disturbance cube cannot be inferred
+from their signs. This explains how a finite-state protocol can
+encounter an unbounded verification problem even under contraction.
+
+\subsection{Two specifications on the same plant}\label{sec:joint}
+We now assemble the construction and distinguish the uses of extra
+disturbance room. The test in \lref{lem:machine} is needed only for the
+more general list in \eqref{eq:S}.
+
+\begin{proof}[Proof of sufficiency in \tref{thm:range}]
+\textup{(1)} We use the program of \crefsec{sec:realization} with
+the c.e.\ alternative for finite periods. By \lref{lem:plant} we can
+implement all the prescribed periods at radius $3/2$. Each listed
+period and each strictly enlarged rational generator admits a
+finite-state implementation.
+
+For \eqref{eq:C} the computable run of \lref{lem:Cmean} has rate
+$v_j$. For \eqref{eq:D} the construction following \eqref{eq:Dlimit}
+gives the computable bound $N(k)=2^{k+1}(T+2)$ at $u_j$, where $T$
+is the simulated start time of the chosen period. Both algorithms
+simulate only finitely many rows on any formal history, even an
+unreachable one. For $\A$ the digit and path choices following
+\lref{lem:jump} give rate $x$ for every $x\in U^\A$. In each case
+we take equality in \eqref{eq:lower}, so the calendar rates agree
+with the demand rates.
+
+To identify the envelope, suppose first that $K\ne\varnothing$.
+At radius one every successful table mean belongs to $K$ by
+\eqref{eq:prefix}, so the set in \eqref{eq:envelope} is contained
+in $K$. Conversely, strict rational periods approximate each
+generator in $B$ from above even at radius $3/2$. Thus
+\eqref{eq:envelope} gives $K$ under both specifications. For the empty case the argument
+after \eqref{eq:prefix} applies. At interior points in $I$ all
+four types are already present by \eqref{eq:chain}.
+Sections~\ref{sec:reset} and \ref{sec:separation} exclude extra
+boundary points even at radius one. The memory property follows
+from \lref{lem:plant}.
+
+\par\noindent\textup{(2)} At radius one we use the internal list in
+\eqref{eq:S} together with \lref{lem:machine}. Even a halting entry
+has assigned rate in $K_0$, so a finite trial using it still satisfies
+\eqref{eq:prefix}. But an extracted infinite run cannot have loaded
+that entry. Some finite prefix would already reach the step at which
+the disturbances in \lref{lem:machine} require a reset. The other
+alternatives disable the test, so the rest of the argument in
+\textup{(1)} applies at radius one. If $K_0$ is rational polyhedral,
+we can filter the list by rational inequalities before preparing
+any period.
+
+\par\noindent\textup{(3)} Let the program choose one of the two
+sets of rules immediately after each reset. All nonreset commands
+carry that choice, checked for consistency between resets.
+At $v$ add a radius selector $s_{\rm rad}\in[-1,9]$ independent
+of the action records $\ell,\widehat\ell$ in \eqref{eq:labels}
+and the score $z$ in \eqref{eq:discount}. Its update is
+\[
+ s_{\rm rad}^+=
+ \begin{cases}
+  1+w_{\rm rad},&\text{on a nonreset command of the radius-one program},\\
+  4+w_{\rm rad},&\text{on a reset or a command of the reserve program}.
+ \end{cases}
+\]
+Depth one requires $0\le s_{\rm rad}^+\le8$. Both branches satisfy
+this at radius one. At radius $r>1$ the first branch fails for
+$w_{\rm rad}=-r$. Only the second branch is then available.
+It allows radius $3/2$, and the reserve program keeps the
+product test of \lref{lem:machine} inactive.
+
+At radius one, if $K_0$ is nonempty, both programs satisfy
+\eqref{eq:prefix} with assigned rates in $K_0$ by \eqref{eq:vertical}.
+The same support \eqref{eq:normal} for $K_0$ applies to both
+programs, even after we subtract $\delta_t\one$ in
+\eqref{eq:buffer}. Since the choice cannot change between resets,
+an extracted infinite run stays in one program. In the reserve
+program the resulting membership implies the required radius-one
+membership by \eqref{eq:vertical}. This proves the joint assertion.
+
+Finally, if finite-state regions are unspecified, choose as their
+generators all rational points of $I$ strictly above a rational
+convex combination from the respective list $B$. These are c.e.\
+and generate exactly $I\cap\intt K$ in each case. The two choices
+are nested, so \textup{(1)} and the joint construction apply.
+\end{proof}
+
+The distinction in \eqref{eq:S} matters if rational membership in
+$K_0$ is difficult. A proposed period outside $K_0$ could run for
+a long time before rejection, and a finite trial ending there could
+then be repeated. Our general sufficient condition excludes precisely
+this use of an unverified base.

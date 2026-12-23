@@ -1,0 +1,236 @@
+\section{Which rate regions can occur?}\label{sec:range}
+
+By \eqref{eq:nest}, each plant, target and collection of sensors
+gives eight upper sets. Which of these sets can we prescribe
+simultaneously? We first characterize the four regions with a
+disturbance reserve. Comparing them with the regions at the
+prescribed radius on the same plant will show where storage in
+the physical state matters.
+
+For comparison, every compact convex set in finite dimensions
+is a rotation set for some continuous potential on a one-sided
+full shift \cite[Theorem~A in the preprint]{KW}. In that problem
+the vectors are integrals against invariant probability measures.
+Here a point must be realized by one protocol with a uniform bound
+on all sufficiently long intervals. Even after the convex set has
+been fixed, that requirement leaves a choice of boundary sets.
+
+\subsection{Descriptions of upper sets}\label{sec:descriptions}
+Throughout this section every peak is two. We vary the budgets of
+$d\ge1$ distinguished edges independently. The remaining edges have
+budget one, which they meet automatically. We also write
+$\Reg_\tau^\X$ for the resulting region in $\R_+^d$. Fix rationals
+\[
+                 0<h<\beta<1,\qquad I=[0,h]^d .
+\]
+The room between the box and the peak allows a trial to start at a
+strictly higher price than any point being tested. Put
+$U_\tau^\X=I\cap\Reg_\tau^\X$ and
+\begin{equation}\label{eq:envelope}
+\begin{split}
+ B_\tau&=\{b\in\Q^d\cap(0,\beta)^d:
+     \text{a safe finite table has mean strictly below } b\},\\
+ K_\tau&=\cl(\co B_\tau+\R_+^d).
+\end{split}
+\end{equation}
+Here strict inequality is required in every priced coordinate.
+The hull of the empty set is empty. By \eqref{eq:closure},
+$\cl\Reg_\tau^\X$ and $K_\tau$ agree on $[0,\beta)^d$.
+In particular
+\[
+ I\cap\cl\Reg_\tau^\X=I\cap K_\tau .
+\]
+This need not be $\cl(I\cap\Reg_\tau^\X)$.
+
+We recall the effective descriptions used below. A predicate is
+$\sig{k}$ or $\pio{k}$ if it has $k$ alternating blocks of number
+quantifiers, starting with an existential or universal block,
+respectively, over a decidable predicate. A computably enumerable
+(c.e.) set has a $\sig{1}$ description. We use computable many-one
+reductions for completeness on discrete inputs.
+
+An \emph{effective analytic} set has a $\siga$ definition. Given
+a name for the real argument, we quantify existentially over
+$\N^\N$ and then apply an arithmetic predicate. Equivalently, we
+can represent a point of $I$ in binary, allowing either expansion
+when there are two. At level $t$ a decidable tree test reads the
+first $t$ digits of each coordinate and the first $t$ entries of a
+witness in $\N^\N$. Membership means that some such pair of sequences
+passes at every level.
+
+To obtain the tree test, we put the arithmetic predicate in prenex
+form. For each existential number quantifier we include in the
+witness a function of the preceding universal variables. At level
+$t$ we dovetail the tests for $t$ steps, postponing a test whenever
+it needs more data. We also require all shorter checks to pass.
+Thus every finite rejection is eventually detected. Conversely,
+digit evaluation and equality of names are arithmetic.
+
+For $a\in\R^d$ write $\cyl a=\{x:x\ge a\}$. The next definition
+separates the geometry of the closed region from the selection of
+points on its boundary.
+
+\begin{definition}\label{def:admissible}
+A closed upper set $K$ and four subsets $U^\X$ of $I$ satisfy the
+\emph{range conditions} if the following requirements hold.
+\begin{enumerate}
+\item $K=\cl(\co B+\R_+^d)$ for a c.e.\ set
+$B\subset\Q^d\cap(0,\beta)^d$, and
+\begin{equation}\label{eq:chain}
+ I\cap\intt K\subseteq U^{\Sfin}\subseteq U^\D\subseteq U^\C
+       \subseteq U^\A\subseteq I\cap K .
+\end{equation}
+Here $\intt$ is ambient interior.
+\item $U^\A$ is an effective analytic upper set relative to $I$.
+\item There are $\pio{2}$ index sets $G_C,G_D$ and uniformly computable
+arrays of dyadic vectors $b_{jrs},a_{js}\in[0,\beta]^d$ such that
+\begin{align}
+ U^\C&=I\cap\bigcup_{j\in G_C}\cyl{v_j},&
+ v_j&=\inf_{r\ge1}\sup_{s\ge1} b_{jrs},\label{eq:C}\\
+ U^\D&=I\cap\bigcup_{j\in G_D}\cyl{u_j},&
+ u_j&=\sup_{s\ge1}a_{js}.\label{eq:D}
+\end{align}
+All extrema are coordinatewise. The arrays are total even on
+ineligible indices.
+\item $U^{\Sfin}=I\cap\bigcup_{s\in L}\cyl s$ for a c.e.\ set
+$L\subset I\cap\Q^d$.
+\end{enumerate}
+\end{definition}
+
+For example, in one dimension take $B=\{h\}$, so $K=[h,\infty)$.
+Since $I\cap\intt K=\varnothing$, we can take $U^\A=\{h\}$
+and $G_C=G_D=L=\varnothing$, with zero arrays. In a realization
+of these data the finite-state section has empty closure, whereas
+$I\cap\cl\Reg^{\Sfin}=\{h\}$.
+
+For the prescribed radius we also use a weaker requirement in
+item~(4). A c.e.\ list gives pairs $(s,M)$ of a rational $s\in I$
+and a machine $M$ with no input, and
+\begin{equation}\label{eq:S}
+ U^{\Sfin}= I\cap\bigcup_{\substack{(s,M)\ \mathrm{listed}\\
+                    M\ \mathrm{never\ halts}}}\cyl s .
+\end{equation}
+We call the list \emph{internal to $K$} if every listed $s$ belongs
+to $K$, including those with a halting machine. If rational membership
+in $I\cap K$ is c.e., the list can be restricted to such points by
+dovetailing, without changing the union.
+
+\subsection{The joint range theorem}\label{sec:statement}
+In the necessity proof we obtain $v_j$ in \eqref{eq:C} by
+truncating the rate of a program at $\beta$ in each coordinate.
+For $u_j$ in \eqref{eq:D} we truncate the least vector certified
+by a specified window bound in the same way. For any $y\ge0$ and $R\in I$,
+\[
+       \min(y,\beta\one)\le R\quad\Longleftrightarrow\quad y\le R ,
+\]
+since $h<\beta$. Thus truncation preserves exactly the comparisons
+needed in the box.
+
+\begin{mainthm}\label{thm:range}
+For binary peaks, the following statements hold for every $d,h,\beta$
+with $d\ge1$ and rational $0<h<\beta<1$.
+\begin{enumerate}
+\item With a disturbance reserve the possible tuples
+$(K_+,(U_+^\X)_\X)$ are exactly those in
+\dref{def:admissible}. Each can be realized with the same tuple
+at the prescribed radius. The plant can forget its initial state
+after a bounded number of ticks for every fixed sequence of actions
+and disturbances.
+\item At the prescribed radius, items \textup{(1)--(3)} of
+\dref{def:admissible} and \eqref{eq:S} are necessary. They suffice
+when \eqref{eq:S} has a list internal to $K_0$. In particular the
+description is exact for rational polyhedral $K_0$.
+\item The two realizations may be prescribed jointly, subject to
+the hypotheses for sufficiency in \textup{(1)} and \textup{(2)} and
+\begin{equation}\label{eq:vertical}
+          K_+\subseteq K_0,\qquad U_+^\X\subseteq U_0^\X
+                    \quad(\X=\A,\C,\D,\Sfin).
+\end{equation}
+If only $\A,\C,\D$ are specified, items \textup{(1)--(3)} of
+\dref{def:admissible} for each specification and \eqref{eq:vertical}
+are necessary and sufficient, with $\Sfin$ omitted throughout.
+In particular the first inclusion in \eqref{eq:chain} becomes
+$I\cap\intt K_\tau\subseteq U_\tau^\D$.
+\end{enumerate}
+In each realization the priced graph can be any prescribed simple
+bipartite graph with $d$ edges directed from sources to sinks.
+Four auxiliary edges form a tree attached at one source. In all three parts the updates can be contractions in a common
+weighted maximum norm on enclosing boxes for equal local actions
+and disturbances.
+The plants have rational polynomial dynamics, finite actions, finitely
+many readings obtained after bounded measurement errors, and a target
+which is a finite union of rational boxes. One may take $\eta=1$.
+\end{mainthm}
+
+Section~\ref{sec:slow} gives another sufficient hypothesis on
+$K_0$ and shows why \eqref{eq:S} alone fails in general.
+
+\subsection{What a protocol determines}\label{sec:necessary}
+The necessity argument applies to graphs with feedback and correlated
+initial states. We give it for the two radii together.
+
+\begin{proof}[Proof of the necessary conditions in \tref{thm:range}]
+\textup{(1)} By the finite tests in \crefsec{sec:mesh}, the set
+$B_\tau$ in \eqref{eq:envelope} is c.e. We first verify the two
+outer inclusions in \eqref{eq:chain}. For $x\in I\cap\intt K_\tau$
+some convex combination of generators lies strictly below $x$.
+The strict inequalities persist when we approximate the combination
+by periodically reusing finite tables. Thus $x\in U_\tau^{\Sfin}$.
+
+Conversely, suppose a protocol achieves $R\in I$. For each sufficiently
+small $\epsilon>0$ we can choose a rational vector
+$R<b<R+\epsilon\one<\beta\one$. By \eqref{eq:window} some long
+prefix has mean strictly below $b$, so $b\in B_\tau$. Letting
+$\epsilon$ tend to zero gives $R\in K_\tau$ by \eqref{eq:envelope},
+in agreement with \eqref{eq:closure}. The remaining inclusions in
+\eqref{eq:chain} follow from \eqref{eq:nest}.
+
+\emph{Arbitrary protocols.} One sequence of integers codes the local
+tables and calendars, and a second codes a window bound. Given a name
+for the budget, we can express consistency, safety on every finite
+prefix and \eqref{eq:mod} by arithmetic tests. We may include a
+larger rational radius in the code. This proves effective analyticity.
+The upper-set condition follows from monotonicity.
+
+\emph{Computable protocols.} We enumerate candidate programs for
+$\C$, including a rational radius $\rho>1$ in the index in the
+reserve case. Totality, legality and safety together form a
+$\pio{2}$ test. For each horizon there must be a step bound by
+which the program has computed all formal table entries for that
+horizon and they have passed the finite test.
+
+For an eligible program $j$ we obtain \eqref{eq:C} from
+\eqref{eq:window} as follows. For window length $r$, we simulate
+the program for $s$ steps on all starts up to $s$. We take the
+coordinatewise maximum of zero and the completed length-$r$
+averages, truncate at $\beta$ and round down to multiples of
+$2^{-s}$. Each fixed start eventually contributes, so the supremum
+over $s$ is the truncated worst average. Truncation commutes
+with both extrema in \eqref{eq:C} and preserves all comparisons
+in $I$.
+
+\emph{Computable window bounds.} For $\D$ we include a program
+for $N$ and test its totality as well. For this pair of programs
+the least vector certified by $N$ is
+\begin{equation}\label{eq:cert}
+ \max\left(0,\ \sup_{\substack{k\ge1,\,J\\|J|\ge N(k)}}
+       \big(\av_J c-2^{-k}\one\big)\right).
+\end{equation}
+Indeed, each inequality in \eqref{eq:mod} contributes one lower
+bound on $R$ in \eqref{eq:cert}. By simulating the finite computations
+we obtain dyadic lower approximations to \eqref{eq:cert} truncated
+at $\beta$, as required in \eqref{eq:D}.
+
+\emph{Finite machines.} A finite clock has rational period means.
+By \pref{prop:mesh} we can enumerate the successful finite machines
+with a reserve and retain the means in $I$.
+
+\par\noindent\textup{(2)} The same reasoning applies at radius one
+through \eqref{eq:cert}. For fixed finite machines a failure is
+detectable on a finite prefix. A machine searching for such a prefix
+gives exactly the test in \eqref{eq:S}, with $s$ the vector of
+period means.
+
+\par\noindent\textup{(3)} Monotonicity in the radius gives
+\eqref{eq:vertical} by \eqref{eq:envelope} and \eqref{eq:nest}.
+\end{proof}

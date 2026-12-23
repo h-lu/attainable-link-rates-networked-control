@@ -1,0 +1,253 @@
+\section{Introduction}\label{sec:intro}
+
+Kawan and Delvenne \cite[preprint, p.~1]{KD} ask which rates $R_{ij}$
+from the output of each subsystem $i$ to the input of each subsystem
+$j$ suffice for a given control objective. Their network entropy set
+addresses a related question in which each input has a bound on the
+total incoming rate. To see why the allocation among links matters,
+suppose we move one bit of capacity from one incoming link to another.
+The total stays the same, but the second encoder may never observe
+the part of the state that the first encoder needs to report.
+
+We study strong invariance of a joint set. Fix a compact target $Q$,
+a positive depth $\eta$, and local discrete-time polynomial plants
+with an independent additive disturbance of size at most one in
+every coordinate. Starting from any state in $Q$, we require the
+closed cube of radius $\eta$ about the state after each update to
+lie in $Q$, for all disturbances and all admissible sensor readings.
+Readings and actions take values in finite sets. Each sensor encodes
+its own history of readings. Each controller acts on the messages it
+has received, including those sent at the current tick. A sensor and
+a controller at the same vertex have separate histories.
+
+The calendar of an edge $e$ specifies in advance the alphabet size
+$M_e(t)$ at every tick $t$, subject to a finite peak. We ask whether
+a single protocol can meet the safety requirement and satisfy
+\begin{equation}\label{eq:intro}
+ \limsup_{n\to\infty}\ \sup_{a\ge0}
+        \frac{1}{n}\sum_{t=a}^{a+n-1}\log_2 M_e(t)\ \le\ R_e
+                       \qquad\text{on every edge }e .
+\end{equation}
+A finite startup cost has no effect on \eqref{eq:intro}. But the
+supremum over starting times counts long intervals of high cost
+however late they occur. We ask about attainment at the stated
+rates, since even a small increase on every link can simplify the
+problem considerably.
+
+\subsection{Attainment and robustness}
+We consider two safety requirements. In the first, the disturbance
+radius is one. In the second, we require a \emph{reserve}, meaning
+that the same protocol must work at some larger radius with the
+same depth and rates.
+
+We write $\A$ for arbitrary protocols and $\C$ for protocols given
+by total algorithms on times and finite histories, without rate
+oracles. A protocol of type $\D$ is computable and also supplies
+a total algorithm for a window length $N(k)$ at each precision
+$k\ge1$. On every interval of length at least $N(k)$, the average
+cost on each edge $e$ must be at most $R_e+2^{-k}$. In type
+$\Sfin$ both the devices and their clocks have finite state.
+
+An instance specifies the graph, the integer peaks, the budgets,
+the polynomials, the finite action values, the semialgebraic target
+and reading relations, and the depth. The plant data are rational.
+For decision problems the budgets are rational too. Varying the
+budgets on a fixed plant leaves all other data fixed. Completeness
+is under computable many-one reductions.
+The symbols $\sig{k}$ and $\pio{k}$ count alternating blocks of number
+quantifiers starting with an existential and a universal block,
+respectively. Effective analytic complexity $\siga$ allows an initial
+existential quantifier over infinite sequences of natural numbers
+followed by an arithmetic test.
+
+\begin{mainthm}\label{thm:levels}
+For rational budgets the membership problems in \eqref{eq:intro}
+are complete at the following levels.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Safety & $\A$ & $\C$ & $\D$ & $\Sfin$\\
+\midrule
+Prescribed radius & $\siga$ & $\sig{4}$ & $\sig{3}$ & $\sig{2}$\\
+With a disturbance reserve & $\siga$ & $\sig{4}$ & $\sig{3}$ & $\sig{1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One fixed plant on two sources and two sinks attains all the
+lower bounds with a single ellipsoidal target, depth one and
+binary peaks. Its entire budget matrix is
+\begin{equation}\label{eq:featured}
+     \frac12\begin{pmatrix}1+t&2-t\\2-t&1+t\end{pmatrix},
+                  \qquad 1/4\le t\le3/4 .
+\end{equation}
+Every row and column sums to $3/2$. On this plant the sets of
+feasible real $t$ for $\A$ can be non-Borel for both specifications.
+There can even be a closed subinterval on which every budget
+is feasible with a common reserve but no Borel function of $t$
+chooses successful alphabet sizes at all ticks.
+
+For equal actions and disturbances the updates can be strict
+contractions in a common weighted maximum norm on enclosing
+boxes. The reserve row alone admits a realization on the same
+graph with one ellipsoid in which the plant forgets its initial
+state in bounded time for any fixed inputs and disturbances.
+\end{mainthm}
+
+Why does the complexity change in the $\Sfin$ column? In the
+construction for radius one, a finite machine sends a periodic word
+while the plant tests the sign of a product whose magnitude tends to
+zero. An extreme disturbance sequence can reveal a failure arbitrarily
+late. With a reserve, by contrast, safety of a given finite machine
+has a finite certificate. We can realize the reserve row without the
+product test. Even then, a protocol may need unbounded memory although
+the plant forgets its initial state in bounded time.
+
+\subsection{The shape of the regions}
+Our main result, \tref{thm:range}, describes which four regions can
+occur together when we require a reserve. Suppose the peaks are
+binary and the auxiliary links have budget one. As the remaining
+$d$ budgets vary freely in $\R_+^d$, the four regions have the same
+closure $\overline{\Reg}$, a convex upper set. We take this closure
+before restricting budgets to $I=[0,h]^d$ with rational $0<h<1$.
+Every region contains
+$I\cap\intt\overline{\Reg}$, so within $I$ the types can differ
+only on $I\cap\partial\overline{\Reg}$. Taking closures after
+restriction can lose points where $\overline{\Reg}$ just meets
+a face of the box.
+
+For a given admissible closed set, the region for arbitrary
+protocols may be any effective analytic upper set between these
+interior and closed bounds, subject to nesting. Each of the other
+regions is a countable union of upper orthants restricted to $I$.
+The effective description of their bases depends on which
+algorithms must exist. For rational polyhedral envelopes the
+theorem also describes joint prescription at both radii.
+Even along a segment of minimal budgets the section for arbitrary
+protocols can be non-Borel.
+
+Suppose every budget in an interval is feasible. Can we choose a
+successful calendar as a Borel function of the budget? On one fixed
+plant we can encode the first argument $z$ of any closed relation
+between binary sequences and sequences of natural numbers in the
+parameter $t$. Given $z$ and any successful calendar at radius one,
+a Borel map recovers a compatible second argument
+(\pref{prop:nonselection}). A Borel choice of calendars can thus
+fail to exist even on a feasible interval. Yet after any fixed
+positive increase on every link, a finite list of periodic protocols
+suffices throughout that interval.
+
+Convergence to the boundary can be slow even when the closed
+region is computable. We construct such a region in two dimensions. In each
+realization there is an exposed rational point such that any
+protocol attaining it needs window bounds that eventually exceed
+every primitive recursive function of the precision. Nevertheless,
+one realization admits computable bounds at every rational point
+of the region (\tref{thm:slow}).
+
+To realize a prescribed region, we let a controller with no inputs
+run a program that selects rates. While the program computes the
+next rate, the plant continues to require the last one verified.
+Two terminals receive independent queries about columns in
+successive rows of the computation. We check each step by comparing
+the answers in the joint target, even if the program stops and
+restarts. Once a rational rate is approved, the controller generates
+the corresponding demands by rotating a finite word.
+
+When the prescribed closed set is nonempty, we round up so that
+the average cost vector on each finite prefix dominates some point
+of the set, coordinate by coordinate. At a boundary point we use a
+separating linear functional to bound the frequency of restarts.
+We can then extract from arbitrarily long runs an infinite computation
+that inherits \emph{all} subinterval bounds. The difficulty is to
+recover bounds on its choices even if the computation obtained in
+the limit is no longer computable.
+
+The graph determines whether this range of complexity is possible.
+Fix a directed graph with at most one edge per ordered pair. We vary
+the plant, assume binary peaks and rational budgets, and require a
+reserve. For disjoint communication pairs we obtain a finite graph
+test at each grid resolution, and the four classes agree. If two
+edges share an endpoint, even as consecutive edges of a directed
+walk, all four levels in the reserve row of \tref{thm:levels} occur
+(\tref{thm:graph}). Extra links of rate zero may still transmit
+infinitely often. We find long intervals free of such transmissions
+and allow the sensors to start a fresh test anywhere in them.
+
+A different threshold appears if we bound the cumulative excess on
+each interval by a fixed $B$. For a common peak $P$, the threshold
+is the smallest positive gap between the costs $\log_2 m$ for
+$1\le m\le P$. Below it, every fixed plant has only finitely many
+minimal rate vectors. At or above it, membership can again be
+undecidable on a single fixed plant (\tref{thm:burst}).
+
+\subsection{Relation to previous work}
+The network entropy set of Kawan and Delvenne is closed and convex
+\cite[Proposition~V.3]{KD}. Matveev and Savkin
+\cite[Theorem~2]{MS} already gave a capacity-domain equivalence
+for linear exponential stabilization under their Assumptions~1--4.
+The vector of logarithms of unstable eigenvalue moduli must lie in
+the interior of an almost additive capacity domain of a control-based
+network extension. Here the objective, the sensor histories and
+the question at equality are different. Partial observation in
+topological feedback entropy was studied by Hagihara and Nair
+\cite{HN}. For uncertain systems Tomar, Rungger and Zamani
+\cite[Theorem~6 in the preprint]{TRZ} identify invariance feedback
+entropy with an infimum of coder--controller rates. Yao \cite[abstract]{Yao} separates strict
+and ordinary invariance entropy using a Cantor coordinate that
+stores an infinite instruction. Here every coordinate is disturbed
+independently, and the reserve construction can even forget the
+initial state in bounded time.
+
+Pnueli and Rosner \cite{PR} prove undecidability of realizing
+a temporal specification by finite-state processes on a given
+distributed architecture. Finkbeiner and Schewe \cite{FS}
+characterize undecidable architectures by information forks in
+their synthesis model. Janin
+\cite[abstract]{Janin} gives $\pio{1}$-completeness for two-process
+safety games and $\siga$-completeness for general $\omega$-regular
+conditions. More recently, Bollig et al.\ \cite{Bollig} study
+distributed synthesis when an adversary controls message delivery.
+For arbitrary protocols at a fixed radius and a fixed burst bound,
+finite branching gives a $\pio{1}$ upper bound on rational membership
+(\tref{thm:burst}). With the long-window condition \eqref{eq:intro}
+we must also choose a function $k\mapsto N(k)$ as in
+\eqref{eq:tables}. This function bounds the lengths of windows on
+which the average exceeds the budget by more than $2^{-k}$.
+We determine which \emph{sets of budgets} can result from this
+additional quantifier, simultaneously for the four protocol classes.
+
+Related computability questions concern estimation and stabilization
+over noisy channels \cite{BBD} and the capacity functions of classical
+multiuser channels \cite[Theorem~1.1]{Peng}. The links here transmit
+their chosen letters exactly. In \crefsec{sec:allocation} the envelope $K$ used for the
+five reductions is a rational polyhedron. The quantifier over one
+protocol for all initial states also distinguishes this problem
+from global polynomial controllability \cite[Theorem~1.3]{Lu},
+where a steering input can be chosen for each pair of states.
+
+\parthead{Organization}
+The finite tables in \crefsec{sec:model} give the window criterion
+\eqref{eq:tables} and the common closure. Section~\ref{sec:range}
+proves necessity in \tref{thm:range}. For sufficiency we check
+computations locally in \crefsec{sec:impl}, use them to select
+rates in \crefsec{sec:realization} and combine the two safety
+specifications in \crefsec{sec:joint}. Section~\ref{sec:slow}
+tests the limits of the finite-state description at radius one.
+The reductions and selection results for \tref{thm:levels}
+start with auxiliary edges in \crefsec{sec:allocation}.
+Section~\ref{sec:allpriced} implements them on the four edges
+of \eqref{eq:featured}, and \tref{thm:convex}\textup{(4)}
+in \crefsec{sec:infinite} supplies the ellipsoid.
+The circulation test in \tref{thm:arch}\textup{(1)} gives one
+side of the graph dichotomy in \crefsec{sec:dichotomy}.
+Section~\ref{sec:burst} replaces long-window rates by hard bounds
+on cumulative excess. Section~\ref{sec:convex} treats joint convex
+targets and compares them with product targets.
+
+\parthead{Conventions and notation}
+Time and indices start at zero unless otherwise indicated, and
+$\N=\{0,1,\ldots\}$. All vector inequalities, maxima and minima
+are componentwise. We write $\one$ for an all-ones vector and use
+the maximum norm on states. Logarithms in rates are to base two.
+A finite interval $[a,b)$ of ticks consists of the integers
+$a,\ldots,b-1$.

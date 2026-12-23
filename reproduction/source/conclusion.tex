@@ -1,0 +1,55 @@
+\section{Scope and remaining questions}\label{sec:conclusion}
+
+Repeating safe finite tables gives the common closure in
+\eqref{eq:closure}. In the construction of \crefsec{sec:reset}, however,
+each reset incurs positive excess at the supporting vector
+in \eqref{eq:normal}. There may be no period of zero excess.
+Which boundary budgets are attainable then depends on how a
+protocol can continue without such a period.
+
+A disturbance reserve affects the safety test. Whenever a given
+finite machine is safe with a reserve, it has a finite certificate,
+although the search may run forever on a negative instance. Some
+feasible budgets still require unbounded private memory.
+
+A fixed burst bound lets us test the rate constraint on finite
+prefixes. Even if the burst constant may depend on the budget,
+there is a Borel selection on the feasible region. For a fixed
+$B$, the sharp condition for a finite basis on \emph{every} plant
+is $B<g$ in \tref{thm:burst}.
+
+Three questions remain. At the prescribed disturbance radius,
+\pref{prop:fast} covers fast approximation of distances, whereas
+\tref{thm:slow} shows that \eqref{eq:S} alone can fail. For a
+general closed region, which rejected trials can we allow without
+enlarging the region? An exact criterion would complete this part
+of \tref{thm:range}.
+
+The dichotomy in \tref{thm:graph} concerns a fixed graph with
+variable plant data. For a fixed plant with feedback, when is
+the compression in \crefsec{sec:compression} still exact if a
+sensor cannot reconstruct the action at its vertex?
+
+Finally, the construction of \tref{thm:convex} couples the local
+states by using additional dimensions and mixed quadratic terms.
+Which realizations survive under a fixed bound on the state
+dimension, or for product targets with feedback cycles through
+looped vertices outside the hypotheses of \pref{prop:product}?
+
+\section*{Reproducibility}
+The supplement's index \texttt{verification/README.md} gives the
+finite ranges for eight exact checks. They cover words, timing
+and encodings (\texttt{timing.py}, \texttt{paths.py}),
+observations and physical estimates (\texttt{signals.py},
+\texttt{products.py}, \texttt{geometry.py}), envelopes and flows
+(\texttt{envelopes.py}, \texttt{flows.py}), and critical intervals
+(\texttt{burst.py}). The driver \texttt{verification/run.py}
+compares the results with \texttt{expected.json}. The proofs do
+not depend on these finite checks.
+
+\section*{Declaration of AI use}
+OpenAI GPT-6.3 Astra, accessed through Codex, was used to assist in
+developing mathematical arguments, checking symbolic calculations,
+drafting and revising the manuscript, and reviewing the proofs and
+reproducibility materials. The author takes responsibility for the
+mathematical conclusions and the final content of the manuscript.

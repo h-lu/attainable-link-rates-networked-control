@@ -1,0 +1,258 @@
+\section{Information, disturbances and capacity}\label{sec:model}
+
+Each link has its own clock and a finite alphabet at each tick.
+To specify what can be sent over a link, we must distinguish the
+histories available at its two ends, even when both ends belong
+to the same subsystem.
+
+\subsection{Local histories and joint safety}\label{sec:histories}
+Let $G=(V,E)$ be a finite directed graph. At vertex $i$ the state
+$x_i(t)\in\R^{n_i}$ evolves by
+\begin{equation}\label{eq:plant}
+ x_i(t+1)=F_i(x_i(t),u_i(t))+w_i(t),\qquad
+ \|w_i(t)\|_\infty\le r .
+\end{equation}
+The maps are rational polynomials. Each action alphabet $U_i$ is a
+nonempty finite set of rational vectors. Every coordinate of the
+disturbance is free to vary throughout its interval at every tick.
+The target $Q\subset\prod_i\R^{n_i}$ is a nonempty compact rational
+semialgebraic set. It need not be a product. Write
+\[
+ Q_\eta=\{x:x+[-\eta,\eta]^{\sum_i n_i}\subset Q\},
+ \qquad \eta\in\Q,\quad \eta>0 .
+\]
+The number $\eta$ is part of the specification.
+
+A sensor at $i$ receives a letter $y_i(t)$ in a nonempty finite set.
+The permitted pairs $(x_i,y_i)$ form a total rational semialgebraic
+relation. This includes finite quantization after a bounded additive
+measurement error. All permitted choices are possible. The following
+order of events fixes the information pattern at $t=0,1,\ldots$.
+\begin{enumerate}
+\item Each sensor knows $y_i(0),\ldots,y_i(t)$ and sends a letter on
+each outgoing edge. The sends are simultaneous.
+\item Each controller knows the histories of all its incoming letters,
+including those just sent. It chooses $u_i(t)$.
+\item The disturbance in \eqref{eq:plant} acts.
+\end{enumerate}
+The maps in the first two steps are deterministic and may depend on
+time. A device can reconstruct its own earlier decisions. Co-location
+confers no access to the other device's observations or memory. A loop
+is a paid edge.
+
+\begin{definition}\label{def:safety}
+A protocol is safe at radius $r$ if, for every $x(0)\in Q$ and all
+admissible readings and disturbances,
+\begin{equation}\label{eq:depth}
+                    x(t)\in Q_\eta\qquad(t\ge1).
+\end{equation}
+We use subscript $0$ for safety at the prescribed radius $r=1$, and
+subscript $+$ for safety of one protocol at \emph{some} $r>1$.
+In the latter case we say that the protocol has a \emph{disturbance
+reserve}.
+\end{definition}
+
+We normalize the prescribed radius to one for convenience. By
+monotonicity, if a protocol has a reserve we can take the larger
+radius to be rational. The depth in \eqref{eq:depth} measures the
+distance to the complement of the target. In particular,
+$\dist_\infty(x(t),Q^c)\ge\eta$ for $t\ge1$. A reserve enlarges
+the set of disturbances allowed at every tick.
+
+\subsection{Long windows and algorithms}\label{sec:protocols}
+For each edge $e$ fix an integer peak $P_e\ge2$. The protocol prescribes
+integers $1\le M_e(t)\le P_e$ in advance, independently of all trials.
+Its letters at $t$ are $1,\ldots,M_e(t)$, at cost
+$c_e(t)=\log_2 M_e(t)$. In particular a singleton carries no information.
+For a bounded sequence $c$ and a nonempty finite integer interval $J$,
+put $\av_J c=|J|^{-1}\sum_{t\in J}c(t)$. We use the rates
+\begin{equation}\label{eq:window}
+ \LL(c)=\lim_{n\to\infty}\sup_{a\ge0}\av_{[a,a+n)}c
+       =\inf_{n\ge1}\sup_{a\ge0}\av_{[a,a+n)}c .
+\end{equation}
+Indeed, for any fixed block length we can partition a long interval
+into whole blocks and a remainder of bounded length. The limsup is
+therefore at most the supremum of the block averages for each block
+length, and hence at most the infimum in \eqref{eq:window}. The
+liminf is at least that infimum.
+
+A link of rate zero can still be used infinitely often. For binary
+costs the rate is the upper Banach density of the ones. The choice
+of starting time matters. Runs of $j$ ones starting at $2^{2^j}$,
+with zeros elsewhere, have upper asymptotic density zero but rate one.
+
+\begin{definition}\label{def:types}
+Let $R\in\R_+^E$. The region $\Reg_\tau^\X$, for
+$\tau\in\{0,+\}$, consists of the $R$ for which one safe protocol of
+type $\X$ satisfies $\LL(c_e)\le R_e$ on every edge.
+\begin{description}[style=multiline,leftmargin=2.4em,font=\normalfont]
+\item[$\A$] Arbitrary maps on the discrete histories and arbitrary calendars
+$M_e$ are allowed.
+\item[$\C$] Total algorithms give the calendars and all the local maps,
+including their values on unreachable formal histories.
+\item[$\D$] A protocol of type $\C$ comes with a total algorithm
+for $N\colon\N_{>0}\to\N_{>0}$ such that
+\begin{equation}\label{eq:mod}
+ |J|\ge N(k)\quad\Longrightarrow\quad
+      \av_J c_e\le R_e+2^{-k}\qquad(e\in E,\ k\ge1).
+\end{equation}
+\item[$\Sfin$] The devices are finite transducers with fixed initial
+states. Autonomous finite machines generate the calendars. There is
+no additional time input.
+\end{description}
+\end{definition}
+
+All maps of type $\A$ are Borel on their discrete domains. We allow
+different programs at different budgets, but no algorithm has the
+real rate vector as an oracle. Since finite clocks are ultimately
+periodic, bounds on the transient and the period give a computable
+$N$ whenever the period means meet $R$. Thus
+\begin{equation}\label{eq:nest}
+ \Reg_\tau^{\Sfin}\subseteq\Reg_\tau^\D
+ \subseteq\Reg_\tau^\C\subseteq\Reg_\tau^\A,\qquad
+ \Reg_+^\X\subseteq\Reg_0^\X .
+\end{equation}
+
+\subsection{A finite test for a disturbance reserve}\label{sec:mesh}
+A finite history table lists the calendars and all choices through a
+given number of ticks. For rational $r$ its safety is decidable by
+quantifier elimination over the reals \cite[Chapter~2]{BPR}. For each
+discrete trial one tests for initial states, disturbances and readings
+consistent with a failure of \eqref{eq:depth}. Grid approximation
+provides a further test valid for infinite protocols. Liu
+\cite[Theorem~2 in the preprint]{Liu} constructs a finite abstraction
+between two levels of perturbation and label strengthening. Here
+we keep the same depth, discrete observations, and local history
+maps on both sides of the approximation.
+
+\begin{proposition}\label{prop:mesh}
+There is an effective sequence of finite nondeterministic plants for
+the same sensors and controllers such that a given protocol has a
+disturbance reserve if and only if it is safe on at least one plant
+in the sequence. This holds for arbitrary protocols, with unchanged
+calendars and initial memories. In particular, safety with a reserve is
+computably enumerable for a given finite-state protocol.
+\end{proposition}
+
+\begin{proof}
+We enumerate rational pairs $(s,h)$ with $s>1$ and $h>0$. For each
+pair we can effectively find a box containing $Q$ and all its
+one-step images at radius $s$. We cover the box by closed rational
+cubes of diameter at most $h$ in the maximum norm. The initial
+abstract state represents exactly $Q$. Each subsequent state
+represents an entire cube and is unsafe unless the cube lies in $Q_\eta$.
+
+From a safe state denoting $B$ (initially $B=Q$), the possible joint
+readings $y$ are all those permitted at some $x\in B$. Given $y$ and
+the chosen joint action $u$, a cube $B'$ is a possible successor when
+\begin{equation}\label{eq:mesh}
+ \exists x\in B\quad
+ y\text{ is permitted at }x,\qquad
+ B'\cap(F(x,u)+[-s,s]^{\sum_i n_i})\ne\varnothing .
+\end{equation}
+These tests are semialgebraic. Each sensor sees only its component
+of $y$. We can follow any concrete run at radius $s$ in the finite
+plant up to the first unsafe cube. Hence safety on the finite plant
+implies safety at $s$.
+
+Conversely, suppose the protocol is safe at $r'>1$ and choose a pair
+with $s+h\le r'$. We prove by induction along each abstract history
+that every point of the current set is reachable at radius $r'$ with
+the \emph{same} past readings and actions. This holds initially since
+the initial set is $Q$. For a transition in \eqref{eq:mesh}, we can
+therefore reach the witnessing $x$ and take the indicated readings.
+The protocol then chooses $u$. One disturbance of size at most $s$
+reaches a point of $B'$. Every other point of $B'$ is within $h$ of
+that point, so we can reach it by changing just this last disturbance
+within the bound $r'$. This proves the induction and gives
+$B'\subset Q_\eta$.
+
+The induction requires no regularity of the reading relation.
+For finite machines we can test safety on each finite plant by
+reachability in a finite product graph.
+\end{proof}
+
+The two radii in the proof permit the whole successor cube to be used
+at the next step. At a prescribed radius the same induction would
+need extra information about the reachable part of the cube.
+
+\subsection{Reusing finite tables}\label{sec:tables}
+A table that succeeds from all of $Q$ may be used after any successful
+prefix. At a boundary between tables every device starts a new history.
+This observation gives both a test at equality and a description of
+the closure.
+
+\begin{proposition}\label{prop:tables}
+Fix rational $R$ and a rational radius. For $N\colon\N_{>0}\to\N_{>0}$ and
+$m\ge1$, let $T_m(N)$ mean that a safe $m$-tick table exists satisfying
+\eqref{eq:mod} for every $k\le m$ and every subinterval of the table.
+For $\A,\C,\D$, respectively, feasibility is equivalent to
+\begin{equation}\label{eq:tables}
+                \exists N\quad \forall m\quad T_m(N),
+\end{equation}
+where $N$ is arbitrary, the pointwise eventually constant limit of a
+computable array, or computable, respectively. With a reserve, one
+first chooses a single rational radius greater than one.
+\end{proposition}
+
+\begin{proof}
+\emph{Necessity.} For an arbitrary feasible protocol a modulus exists
+by \eqref{eq:window}. In type $\C$ we can enumerate, for each $k$,
+the intervals on which the cost bound in \eqref{eq:mod} fails on
+some edge, ignoring the length restriction. We can compare a finite
+sum of logarithms with a rational by clearing denominators and
+comparing integer powers. We start with a bound of one. Each time
+we find a violation we set the bound to one more than the largest
+length seen so far. Since
+the lengths of violations are bounded, this approximation stabilizes
+at a valid bound. In type $\D$ the bound is part of the protocol.
+
+\emph{Sufficiency.} We concatenate tables of lengths $1,2,\ldots$.
+In type $\C$, when choosing the table of length $m$ we try successive
+approximations to $N(1),\ldots,N(m)$ starting at stage $m$. We stop
+as soon as a table passes. The search terminates because these
+finitely many approximations stabilize and a table exists for their
+final values. For each fixed $k$, all sufficiently late tables are
+therefore tested with the final value of $N(k)$. In the other two
+cases we use $N$ directly.
+
+To estimate the average over a window of length $n$, put
+$p=\max(\{0\}\cup\{\ceil{\log_2 P_e}:e\in E\})$.
+Beyond a fixed initial segment of length $H$, every table has length
+at least $N(k+1)$ and tests precision $k+1$ correctly. After we
+discard the part of the window in that initial segment, only the
+two end pieces can be too short for the test. Discarding each such
+piece of length less than $N(k+1)$, we bound the average cost
+on edge $e$ by
+\[
+ R_e+2^{-k-1}+p\big(H+2N(k+1)\big)/n .
+\]
+For $\D$ we can take
+$H=\sum_{m<\max(k+1,N(k+1))}m$, which gives a computable bound
+at precision $k$. In both algorithmic cases each device can
+reconstruct the required table from the time.
+\end{proof}
+
+Let $W_\tau$ consist of the mean cost vectors of nonempty successful
+finite tables at the prescribed radius or at some larger rational
+radius, as appropriate. We use the ambient topology of $\R^E$.
+\begin{corollary}\label{cor:closed}
+For all four types,
+\begin{equation}\label{eq:closure}
+ \cl\Reg_\tau^\X=\cl(\co W_\tau+\R_+^E).
+\end{equation}
+A budget can be met with strict inequality on every edge exactly
+when it strictly dominates one member of $W_\tau$.
+\end{corollary}
+
+\begin{proof}
+Given an attainable vector, the mean of a sufficiently long prefix
+lies below any prescribed strict enlargement of that vector.
+Conversely, we can repeat any successful finite table periodically.
+This proves the strict inequality criterion. It also gives both
+inclusions in \eqref{eq:closure} once we allow time sharing.
+Indeed, we can approximate any convex combination of two table
+means by concatenating suitable numbers of copies of the tables
+and repeating the result. Both tables work at the smaller of their
+two radii.
+\end{proof}

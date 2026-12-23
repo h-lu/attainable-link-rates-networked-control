@@ -1,0 +1,66 @@
+{
+  "burst": {
+    "guard_word_comparisons": 12276,
+    "index_pairs_at_peaks_2_3_4_8": 196,
+    "intervals_at_exact_gap": 11048,
+    "two_letter_maximizers": 169,
+    "words_below_gap": 8158
+  },
+  "envelopes": {
+    "duration_and_deficit_bounds": 858,
+    "polygon_distances": 27,
+    "separation_comparisons": 6480
+  },
+  "flows": {
+    "circulation_budgets": 13,
+    "largest_observed_rotor_error": "153/37",
+    "potential_graphs": 81,
+    "rotor_edge_intervals": 25550,
+    "start_cases": 4
+  },
+  "geometry": {
+    "indicator_endpoints": 40,
+    "inequality_and_delay_bounds": 819,
+    "one_hot_corners": 1284,
+    "positive_score_checks": 9,
+    "radius_check_endpoints": 22,
+    "selector_vertices": 520,
+    "translated_norm_checks": 2331
+  },
+  "paths": {
+    "discrepancy_bounds": 90860,
+    "factor_tests": 22680,
+    "hostile_tail_blocks": 32,
+    "prefix_charge_histories_by_dynamic_programming": 43046721,
+    "small_passing_patterns_with_fixed_choices": 116
+  },
+  "products": {
+    "explicit_accepting_words": 9,
+    "matrix_divisor": 6400,
+    "matrix_row_bound_outside_unit_cube": "1/4",
+    "mixed_input_pairs": 100,
+    "products_compared": 27993
+  },
+  "signals": {
+    "marker_pairs": 21844,
+    "probe_indices": 8064,
+    "successor_cells_with_histories": 3868,
+    "valid_anchor_tables": 16,
+    "valid_reset_and_bit_tables": {
+      "01": 4,
+      "10": 4,
+      "11": 8
+    }
+  },
+  "timing": {
+    "finite_prefix_choices": 18084,
+    "finite_quantifier_tables": 256,
+    "mechanical_intervals": 94272,
+    "partial_frame_comparisons": 536250,
+    "paused_and_replaced_words": 1125,
+    "physical_prefixes": 56955,
+    "prepaid_cutoffs": 18720,
+    "price_comparisons": 2592,
+    "ternary_cylinders": 1874
+  }
+}

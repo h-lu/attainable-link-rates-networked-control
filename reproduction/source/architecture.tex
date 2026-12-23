@@ -1,0 +1,743 @@
+\section{Independent pairs and shared endpoints}\label{sec:arch}
+
+The four auxiliary edges in \crefsec{sec:allocation} let the
+target compare answers about one calculation without either
+respondent seeing the other question. We ask when the original
+links can perform this comparison. For disjoint communication
+pairs we can compress the histories to a finite graph of feasible
+one-step decisions, even if the target correlates the initial
+states. At a shared endpoint the difficulty is to separate the
+answers when one device can see both inputs.
+
+\begin{mainthm}\label{thm:arch}
+Assume binary peaks.
+\begin{enumerate}
+\item For rational budgets with a disturbance reserve, suppose each
+weak component of the directed graph
+is an isolated vertex, a single directed edge, or one vertex with
+one loop. The four feasibility problems coincide. They admit a
+test by enumeration of finite graphs and rational circulation
+problems. If the graph has an edge, with the plant as input they are $\sig{1}$-complete,
+already for one directed edge between two distinct vertices or
+for one loop.
+\item In any simple bipartite graph directed from sources to sinks,
+give two edges having a common endpoint budget one. On the
+remaining $d\ge1$ edges all the tuples allowed by the sufficiency
+conditions of \tref{thm:range} or \pref{prop:fast} can be realized
+without adding edges. The assertion here concerns the regions and envelopes.
+\item In a simple bipartite graph directed from sources to sinks,
+if two edges have a common receiver, we may price all $d$ edges,
+now including that pair. For $\Phi(x)=(\one+x)/2$ and
+any range data allowed by the sufficiency conditions of
+\tref{thm:range} or \pref{prop:fast}, there is a realization on this graph with
+\[
+ \Reg_\tau^\X\cap\Phi(I)=\Phi(U_\tau^\X),\qquad
+ (\cl\Reg_\tau^\X)\cap\Phi(I)=\Phi(I\cap K_\tau).
+\]
+For the reserve row alone the plant can have bounded memory.
+In particular the lower bounds of \tref{thm:levels} hold on
+the four-edge graph itself with budgets $\Phi(x(t))$.
+\end{enumerate}
+\end{mainthm}
+
+For bipartite graphs part~\textup{(2)} needs at least one
+priced edge besides the two used for queries. Two edges alone
+can already share a sender. Section~\ref{sec:dichotomy} deals
+with this case and with directed cycles.
+
+\subsection{The circulation test}\label{sec:circulation}
+A bound on every long window contains more information than an
+average from one starting time. Cycle criteria for several
+mean-payoff objectives and for finite memory have a long history
+\cite{Velner}. The point here is to obtain a reachable, strongly
+connected support from an arbitrary walk satisfying \eqref{eq:window}.
+Consider a finite directed multigraph with specified starting vertices
+and real vector costs $g(a)$ on its arcs.
+
+\begin{lemma}\label{lem:flow}
+There is an infinite walk from a starting vertex with
+$\LL(g)\le R$ coordinatewise if and only if there is a nonnegative
+flow $f$ satisfying
+\begin{equation}\label{eq:flow}
+ \sum_a f_a=1,\qquad
+ \sum_{a:\,a\text{ leaves }v} f_a
+      =\sum_{a:\,a\text{ enters }v} f_a\quad(\text{all }v),\qquad
+ \sum_a f_a g(a)\le R ,
+\end{equation}
+whose positive arcs form a reachable strongly connected graph on
+their endpoints. For rational costs and budgets an ultimately periodic walk suffices.
+\end{lemma}
+
+\begin{proof}
+\emph{Necessity.} Fix a feasible walk and choose a minimal set $S$
+of arcs in which the walk has arbitrarily long consecutive segments.
+For each $a\in S$, segments in $S$ that avoid $a$ have bounded
+length by minimality. Since $S$ is finite, some $L$ works for all
+arcs, so every length-$L$ segment in $S$ uses all its arcs.
+In a segment of length $2L$ we can thus find any prescribed arc
+in the first half and any other in the second. Hence the support
+is strongly connected, and it is reachable along the original walk.
+
+We take a limit of arc frequencies along segments in $S$ of lengths
+tending to infinity. Each arc of $S$ has limiting frequency at least
+$1/L$. The normalized imbalance at the endpoints tends to zero, and
+the cost bound is uniform in the starting time. The limiting flow
+therefore satisfies \eqref{eq:flow}.
+
+\emph{Sufficiency for rational data.} On the given support we
+maximize a common lower bound on the positive entries by rational
+linear programming. Since a real solution with that support exists,
+the optimum is positive and there is a rational solution with
+the same support. After clearing denominators we obtain an Euler
+tour, which we repeat after a finite path to the support.
+
+\emph{Sufficiency for a real flow.} Again we reach the support by
+a finite path. It suffices to control intervals in the subsequent
+walk, since this path contributes bounded error. On the support
+put $f_v=\sum_{a\text{ out of }v}f_a$ and $p_a=f_a/f_v$.
+After $k$ departures from $v$, let $N_a(k)$ count those along $a$.
+We choose any outgoing arc with $N_a(k)<(k+1)p_a$. Such an arc
+exists since the counts sum to $k$ and the thresholds to $k+1$.
+Induction gives $N_a(k)\le kp_a+1$. Summing the bounds for the
+other arcs gives the reverse bound within the outdegree. Thus on
+every length-$n$ interval the departure counts satisfy
+\[
+        n_a=p_a n_v+O(1),\qquad
+        n_v=\sum_{a:u\to v}p_a n_u+O(1).
+\]
+Indeed, the departures from each vertex form a consecutive segment
+of its local list, so we can subtract two prefix estimates with
+uniformly bounded errors. Let $P_{uv}=\sum_{a:u\to v}p_a$.
+Since $P^\top(f_v)_v=(f_v)_v$ on the support, the deviations satisfy
+\[
+ d=(n_v-nf_v)_v,\qquad (I-P^\top)d=r_n,\qquad
+ r_n=\Big(n_v-\sum_u P_{uv}n_u\Big)_v=O(1).
+\]
+Both $d$ and $r_n$ have sum zero. On this subspace $I-P^\top$
+maps into the same subspace and has trivial kernel. Indeed, if
+$P^\top z=z$, each ratio $z_v/f_v$ is a weighted average of the
+predecessor ratios. At a maximum every predecessor must attain the
+same maximum. By strong connectivity all ratios coincide, and a
+zero-sum $z$ must vanish. We may therefore apply the inverse on
+this subspace to $r_n$, obtaining $d=O(1)$ and $n_a=nf_a+O(1)$.
+Hence $\av_J g=\sum_a f_ag(a)+O(1/n)$ uniformly for $|J|=n$,
+so $\LL(g)\le R$ by \eqref{eq:flow}.
+\end{proof}
+
+The connectivity requirement can already be seen on two vertices.
+Give their loops costs $(1,0)$ and $(0,1)$ and put an arc of
+cost $(1,1)$ in each direction between them. At $(1/2,1/2)$ the
+only normalized feasible flow gives mass $1/2$ to each loop,
+since the sum of the two costs is strictly larger on a connecting
+arc. Its support is disconnected. On the other hand, taking
+$n-1$ turns at each loop and using each connecting arc once
+gives a period with both means $(n+1)/(2n)$. Thus even in a
+finite graph the closure can gain a point.
+
+For rational data we first restrict the graph to vertices reachable
+from the specified starts. A path to the support may use arcs that
+will carry zero flow. In each feasible subproblem we delete the
+arcs whose maximum flow in \eqref{eq:flow} is zero. Averaging the
+individual maximizers gives a flow positive on every surviving arc.
+If these arcs form a strongly connected graph on their endpoints,
+we accept. Otherwise we repeat the test within each strongly
+connected component containing arcs, since any possible strongly
+connected support lies in one such component. We discard infeasible
+subproblems. This requires polynomially many rational linear programs
+in the size of the explicit graph.
+
+One strictly complementary pair suffices per feasible subproblem.
+Write the constraints as $Af\le b$, including $-f_a\le0$
+and both inequalities for each equality, and maximize zero. If $y\ge0$, $A^\top y=0$, $b^\top y=0$ and
+$b-Af+y>0$ for a feasible $f$, each zero $f_a$ has positive
+multiplier. Since $y^\top(b-A\widehat f)=0$ for every feasible
+$\widehat f$, these are exactly the forced zeros. Conditional
+on the algorithm claimed in \cite[Theorem~1, pp.~1 and 12]{OAILP},
+the operation count is strongly polynomial in the explicit graph
+size in that exact arithmetic model. The rational algorithm above
+suffices for \tref{thm:arch}.
+
+\subsection{Compression of the private histories}\label{sec:compression}
+For a fixed abstraction in \pref{prop:mesh}, take a product grid
+over components. A component with one edge has one effective sensor
+and one controller receiving messages. Its source controller has
+an open-loop action. A loop has one sensor and one receiving
+controller. An isolated vertex may be treated as having a
+singleton message. Other readings do not affect any outgoing
+messages and can be ignored. The sensor in a component can
+reconstruct the messages it sent and the corresponding actions,
+given the protocol.
+
+\begin{proof}[Proof of \tref{thm:arch}\textup{(1)}, upper bound]
+We first treat initialization, then construct the graph and verify
+that it preserves feasibility.
+
+\parthead{Step 1. The initial relation}
+We enumerate the first-tick tables separately, rejecting any table
+for which some successor cell fails the joint safety test. For each
+retained table we use the exact initial step in \eqref{eq:mesh}
+to form the finite relation $\Theta$ of possible label tuples.
+Here $\ell_i=(o_i^0,q_i^1)$ records the first reading $o_i^0$ and
+the local successor cell $q_i^1$ in component $i$.
+
+Conditional on a tuple of these labels, subsequent local transitions
+and observation choices form a product, since \eqref{eq:plant}
+is local and we use the whole product cell. We still test safety
+jointly on the resulting tuple of cells and may mark any escape
+from the covering box as unsafe.
+
+\parthead{Step 2. Finite vertices and arcs}
+At a fixed time let $h$ range over possible private reading
+histories of component $i$ and write $s_i(h)$ for the word sent
+so far. There are three levels of information,
+\[
+ \begin{aligned}
+ B_i(h)&=\{(\ell_i,q_i):\text{initial label and current local cell
+                                  possible given }h\},\\
+ \mathcal B_i(s)&=\{B_i(h):s_i(h)=s\},\\
+ \mathfrak B_i&=\{\mathcal B_i(s):s\text{ is a possible sent word}\}.
+ \end{aligned}
+\]
+We compute local possibilities using projected initial labels and
+local transitions before testing joint safety. Each level takes
+values in a finite set. The tuple $(\mathfrak B_i)_i$ is a vertex.
+Initially $B_i(o_i^0)$ contains the pairs $(\ell_i,q_i^1)$ with
+that reading in the projection of $\Theta$. We group these sets by
+first message, retaining each distinct family once.
+
+An arc specifies the alphabet sizes and open-loop actions at the
+current tick. Within each component and each family $\mathcal B$
+we choose a message for every pair $(B,o)$ with $B\in\mathcal B$
+and $o$ a possible current reading at $B$. We choose one receiver
+action per message. To compute $B'$, we restrict $B$ to the cells
+allowing $o$ and take all successors under the chosen actions,
+keeping $\ell_i$ fixed.
+
+We check every combination of successor pairs across components
+whose labels form a tuple in $\Theta$. Each resulting product cell
+must be safe. Within each old family we then group the nonempty
+sets $B'$ by message. If $m(B,o)$ is the chosen message, the
+successor family at message $a$ is
+\[
+       \mathcal B_a=\{B'(B,o):B\in\mathcal B,\,
+              o\text{ possible at }B,\ m(B,o)=a\}.
+\]
+Collect the nonempty families over all old families and messages,
+removing duplicates, to get the next vertex. The arc cost
+is the vector of logarithms of the alphabet sizes.
+
+\parthead{Step 3. Both directions}
+Given a path of tables, both ends of a link know its current family
+from the messages. The sensor also tracks $B$. At every tick
+the actual tuple is among those checked, so the path gives a safe
+protocol. An ultimately periodic path needs only finite memory.
+
+Conversely, suppose we have a successful protocol. We maintain the
+following invariant. For each constructed family there is a single
+sent word of the same length in the original protocol whose family
+contains it. Each $B$ in the constructed family is the full set of
+possibilities for some original private history with that word.
+
+The invariant holds at initialization. For each family we choose
+one representative word and, for each $B$, one representative private
+history with that word. We use the original messages on extensions
+of these histories by $o$ and the original actions on extensions of
+the representative word by each message. Every combination tested
+jointly can occur in the original protocol. Indeed, whenever the
+labels belong to $\Theta$, the chosen histories can be combined
+because the subsequent local transitions are independent. The
+joint test therefore passes. Each $B'$ is the full local set for
+the corresponding extended private history, and all sets grouped
+together share the extended representative word. This proves the
+invariant without enlarging any alphabet.
+
+For each mesh and retained first table we now have precisely the
+walk problem of \lref{lem:flow}. Omitting the first cost does not
+change \eqref{eq:window}. By \pref{prop:mesh}, enumeration of these
+finite tests is exact with a reserve. On rational budgets the
+ultimately periodic path gives a finite-state protocol at some
+radius greater than one.
+\end{proof}
+
+\subsection{A single edge at zero rate}\label{sec:loop}
+The mesh is an existential choice. Even in the simplest feedback
+graph, a uniform decision procedure for this choice is impossible.
+
+\begin{proof}[Proof of \tref{thm:arch}\textup{(1)}, lower bound]
+We modify the updates of \lref{lem:machine} at the transmitting
+vertex in two ways. First, the command chooses each letter directly,
+without mixing. Second, a finish command tests \eqref{eq:discount}
+once with the opposite row of \lref{lem:score}, then starts a
+permanent idle phase. Only a reset can interrupt a trial before
+finish. An initial dummy label requires a reset. After each reset
+a finite control in the labels checks that the command word begins
+by loading $p_j$ for the given instance $j$. It then allows any
+suffix.
+
+We use one fresh sign as in \eqref{eq:raw}. At every tick before
+idle, including resets and the finish tick, the receiving action
+must report the sign. When sender and receiver occupy the same
+vertex, its action includes the report.
+
+If $j$ never halts, take the dummy initial state and the choices
+$w_y=\one,w_z=1$ on every active test and loading step, including
+initialization. Any attempt to finish violates the depth
+condition. On these trials an independent sign is required at
+every tick, so fixing the past and varying this sign requires
+at least two letters. The budget zero cannot be met.
+
+If $j$ halts, prescribe a finite accepting word, then finish
+and idle. Its opposite score is strictly negative. By the
+componentwise comparison in \lref{lem:machine}, the largest
+possible tested value is strictly below zero at radius one.
+All other tests have strictly more than the required depth,
+using the sign rule of \lref{lem:plant}. A sufficiently small
+increase of the radius preserves the sign test by continuity
+on this fixed finite word. The sign estimates themselves hold
+through radius $3/2$, as do the idle updates. The idle mode
+ignores any old score and sign reports. A binary alphabet
+up to finish and singleton alphabets thereafter give a finite
+protocol of rate zero. This proves the reduction from halting.
+\end{proof}
+
+\subsection{The cost of a ternary alphabet}\label{sec:peak4}
+The use of rational circulation weights deserves care. A Turing
+machine cannot in general be given exact real comparisons as
+primitive operations. The next extension covers the first
+nonintegral cost without such a comparison oracle.
+
+\begin{corollary}\label{cor:ternary}
+For the components in \tref{thm:arch}\textup{(1)}, the conclusions
+of that part hold also for peaks at most four.
+\end{corollary}
+
+\begin{proof}
+Compression uses only finiteness of the alphabets. The arc costs
+now belong to $\{0,1,\theta,2\}$, where $\theta=\log_2 3$.
+We fix the support of an actual flow in \eqref{eq:flow} and replace
+$\theta$ throughout by a variable $z$. By real quantifier elimination
+the set of $z$ admitting a flow positive on this support is
+semialgebraic over $\Q$. Its finite boundary points are algebraic.
+
+Unique factorization rules out rational $\theta$. If $\theta$ were
+algebraic irrational, $2^\theta$ would be transcendental by the
+Gelfond--Schneider theorem \cite[p.~1]{GS}. Thus $\theta$ is an
+interior point of the parameter set, and we may choose a rational
+$z>\theta$ in that set. A rational flow for $z$ still works at
+$\theta$, since lowering an arc cost preserves the inequalities.
+An Euler period therefore suffices. We can enumerate finite-state
+protocols and use \pref{prop:mesh} without finding $z$ from the
+original flow.
+The zero-rate reduction only needs the implication that a
+zero rate gives arbitrarily long runs of singleton alphabets.
+\end{proof}
+
+\subsection{How two saturated links separate the answers}\label{sec:fanout}
+The four auxiliary edges in \crefsec{sec:array} separated the queries
+by using two sources. With binary peaks the alphabet constraint
+itself can separate them. The pair automaton will now be implemented
+locally by a recurrent polynomial system.
+
+\begin{proof}[Proof of \tref{thm:arch}\textup{(2)}, common source]
+We first show that each answer depends on only one stream. We then
+implement the comparison of the two marker positions at the source.
+
+\parthead{Step 1. Separating the answers}
+Let $v$ have two outgoing edges to $L,L'$ with budget one. Other
+edges carry the separate data requirements as before. The controller
+at $v$ supplies the word of \crefsec{sec:realization}. We use two
+independent fresh signs $p,p'$ at $v$ as in \eqref{eq:raw}.
+At every tick, including resets, $L$ must report $p$ and $L'$ must
+report $p'$.
+
+On the forced trials $a,a'\in\{-1,1\}$, fix the data at all other
+sources. By simplicity and the bipartite orientation, all other
+letters entering either leaf are then fixed. At $L$ we must be able
+to recover the first $n$ bits from the word of length $n$ received
+from $v$. There are $2^n$ possible bit strings and at most $2^n$
+words. The sets of words giving the different bit strings are
+nonempty and pairwise disjoint, so each is a singleton. Thus the
+answer at $L$ cannot depend on the other stream. The same argument
+applies at $L'$.
+
+\parthead{Step 2. Comparing the markers}
+We must still check the relative positions of the two markers.
+Let $S$ be the state set of the finite automaton used at $H$ in
+\crefsec{sec:array}, with transition $\delta$. At $v$ give each
+$s\in S$ a coordinate $z_s\in[-1,2]$, normalized by dividing
+physical coordinates by $100$. A reset sets the vector to the
+initial unit vector before noise. The normalized disturbances
+have size at most $0.015$ at radius $3/2$.
+
+Let $\phi$ be zero on $(-\infty,1/4]$, one on $[3/4,\infty)$,
+and linear in between. Define $g_+$ in the same way with thresholds
+$1/5,4/5$ and put $g_-(a)=g_+(-a)$. For the nonreset updates use
+rational polynomials approximating, within $1/50$ uniformly on the
+boxes, the functions
+\begin{equation}\label{eq:soft}
+   \max_{\delta(s,b,b')=t}
+        \min\{\phi(z_s),g_b(a),g_{b'}(a')\}
+                  \qquad(t\in S),
+\end{equation}
+where the empty maximum is zero. Such polynomials can be computed.
+After rescaling to a unit cube of dimension $k$, the functions have
+a computable Lipschitz bound $L$ and rational values at rational
+points. Their tensor Bernstein polynomials of degree $N$ per
+variable have error at most $L\sqrt{k/(4N)}$. This follows by
+taking expectations at independent binomial fractions with the
+given means and bounding their mean squared Euclidean distance.
+
+At each tick the target checks the finite array conditions for state
+$t$ if the updated $z_t$ exceeds $1/2$. This is a union of closed
+boxes, using the alternative $z_t\le1/2$ or valid labels for $t$.
+The previous triples and commands are still stored as in
+\eqref{eq:labels}. Under the intended sign reports every false
+state has updated value at most $0.035$. Indeed, in
+\eqref{eq:soft} each predecessor is false or one input sign differs
+from the measured sign. The corresponding entry in the minimum is
+zero, since the measurement error is at most $1/10$. Induction
+starts at reset. The true state need not be large on ambiguous
+readings, but all its tests are satisfied. All numerical tests
+therefore have unit physical depth, including the state boxes.
+
+On the forced trials the true state is always at least $0.965$
+by the same induction, since the true predecessor and both input
+tests give one. Its checks are mandatory. The transcript counting
+argument now gives \lref{lem:array} on those trials. The extra input coordinates
+for the test of \lref{lem:machine} can be fixed independently,
+and the controller at $v$ remains input-free. Both the nominal
+and the reserve constructions therefore apply.
+\end{proof}
+
+Both query edges in this construction are saturated even during
+initialization. Allowing a larger peak at the same long-window rate
+would invalidate the transcript count. The separate-source
+construction of \crefsec{sec:array} does not rely on that count.
+
+\subsection{Two encoders and one receiver}\label{sec:merge}
+With a common receiver in \tref{thm:arch}\textup{(2)}, the two
+answers could in principle be chosen jointly. We use two compulsory outputs and one
+free input to force the receiver to reproduce the private choice
+of an encoder. Section~\ref{sec:allpriced} will interleave
+this test with data on the same two links.
+
+\begin{lemma}\label{lem:anchors}
+Two binary edges from distinct sources to one sink can perform the
+query and comparison tests of \crefsec{sec:array} in a fixed number
+$L$ of ticks per row. They must use both letters on each of those
+ticks. The source of one of these edges may issue the commands.
+All other edges in a simple directed bipartite graph may carry
+simultaneous data requirements as in \lref{lem:plant}.
+\end{lemma}
+
+\begin{proof}
+We describe the binary test, then its physical implementation.
+
+\parthead{Step 1. Two forced inputs and a wildcard}
+Choose a fixed $q$-bit code for a triple of array symbols, with
+arbitrary defaults for invalid questions, and let $L=1+q$.
+The first tick of a row carries a fresh query bit on each of the
+two edges. The sink reports both and updates the pair automaton
+of \crefsec{sec:array}. Each of the next $q$ ticks uses a fresh
+input from $\{-,*,+\}$ at each source. At input $-$ its reported
+bit must be zero. At input $+$ it must be one. The wildcard $*$
+has no individual bit constraint.
+
+Fix the past at such a tick and all other current inputs at the
+transmitting source. The two forced inputs must produce different
+letters, since we can hold all other messages entering the sink
+fixed. These letters exhaust the binary alphabet. The wildcard must
+therefore produce the same letter as one particular forced input.
+
+For that forced input the sink must report the same prescribed bit
+\emph{for every history of the other source} compatible with the
+fixed local history. Replacing the input by the wildcard changes
+nothing at the sink, so the encoder determines the wildcard bit.
+This argument uses only the product trials with independent fresh
+inputs and a common dummy initialization. Extra messages entering
+the sink come from distinct sources whose data we can fix
+independently, whatever the sink has learned in the past.
+
+At the end of the row, if both input strings of length $q$ consist
+of wildcards, the sink's two assembled strings are the two
+candidate triples. Apply the row tests when the current row and
+also the preceding row, if any, use only wildcards. On trials with
+wildcards throughout, the answers are private functions of the
+respective query histories by the preceding argument at each bit.
+Thus \lref{lem:array} applies. Conversely, on a wildcard the
+encoder sends its intended answer bit, computed from its own
+query history. On a forced input it sends the specified bit.
+The sink just records the received bits. It can retain the
+previous row and the current partial strings with finite labels.
+The target checks this bookkeeping against consecutive labels,
+including query updates, regardless of whether the row tests
+themselves are applied.
+
+\parthead{Step 2. Interval tests for the inputs}
+Use the fresh coordinate $a$ from \eqref{eq:raw} at each of the
+two sources. On query ticks use the sign reading and ordinary
+delayed sign test. On the other ticks read $a+\xi$ using the
+thresholds $-1/2,1/2$, with the middle region denoting $*$.
+These readings can be included together in the fixed sensor
+alphabet. In addition to \eqref{eq:raw} use, with $m=4L$ and
+$K'=100(m+1)$, the delays
+\begin{equation}\label{eq:probe}
+  b_1^+=K'a+a^2/64+w_1,\qquad
+  b_{j+1}^+=b_j+w_{j+1}\ (j<m),\qquad
+                       |b_j|\le4K'+10j .
+\end{equation}
+In the state after a bit tick require one for $b_1>3K'/4$
+and zero for $b_1<-3K'/4$. At a row test require the relevant
+triple conditions if all corresponding bit delays on both edges
+satisfy $|b_j|<K'/4$. The complement of each trigger is a union
+of closed intervals. The indices refer to the time elapsed since
+each bit, with $j=1$ for the just completed tick. The bound $4L$
+also covers the case of rows starting $2L$ ticks apart used below.
+
+On the forced trials take $a=-1,0,1$ with zero delay and
+measurement errors. All asserted implications then hold with
+their intended triggers. For the converse allow radius $3/2$.
+A reading other than $+$ implies $a\le0.6$, and one other than
+$-$ implies $a\ge-0.6$. Hence an incorrectly triggered forced
+bit is excluded with more than unit slack. For every nonwildcard
+reading $|a|\ge0.4$, so its corresponding delay satisfies
+\[
+              |b_j|\ge0.4K'-1/4-1.5m>K'/4+1.
+\]
+Thus wherever a triple test could be active within the unit
+cube, the encoders actually sent the desired bits. The delay
+boxes have the necessary slack even on the first shift from
+arbitrary initial values. A reset interrupts any phase and
+erases all partial answer records. A finite phase counter checked
+through \eqref{eq:labels} ensures that only post-reset delays are
+used. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \tref{thm:arch}\textup{(2)}, common receiver]
+We use \lref{lem:anchors} on the specified pair. The other edges
+carry the data, with a delay of one row so that we can check each
+command before charging for it. We verify the resulting prefix and
+window bounds and then account for the product tests.
+
+\emph{Timing.} A checked phase field keeps the command at the first
+source fixed throughout the row. Consecutive labels also record and
+check the preceding logical command. We perform all checks requiring
+a complete triple on the last tick of the row. A reset can interrupt
+any phase and costs one bit on each edge.
+
+Index the logical commands after a reset by $n=0,1,\ldots$.
+On the remaining edges let $d_n$ be the vector of minimum demands
+and $p_n$ the assignment in \eqref{eq:prefix}. During the $L$ ticks
+of row zero the demand is $\one$. We pay $d_n$ on each of the $L$
+ticks spent checking row $n+1$, with fresh data at every tick.
+Consecutive labels enforce this delay. Thus a demand can decrease
+only after the corresponding command has passed its check.
+
+\emph{Prefixes.} We count the reset tick and row zero separately
+at $\one$ per tick, even if row zero is interrupted. When row zero
+ends, its command has been checked but no tick has yet paid $d_0$.
+Starting with the \emph{next} tick, consider a prefix of $kL+j$
+ticks before the next reset, where $0\le j<L$. Put
+$S_k=\sum_{i<k}d_i$ and $P_k=\sum_{i<k}p_i$. The minimum cost
+over just these ticks is
+\[
+ \begin{cases}
+ L S_k, & j=0,\\
+ L S_k+j d_k=(L-j)S_k+jS_{k+1}, &0<j<L .
+ \end{cases}
+\]
+When $j=0$ we need no information about $d_k$. When $j>0$ row $k$
+has already passed its check. The coefficients of the two prefix
+sums are nonnegative, so $S_i\ge P_i$ from \eqref{eq:prefix}
+gives the same lower bounds with $P$ in place of $S$. This amounts
+to repeating each assignment for $L$ ticks. Extra alphabet capacity
+can only increase the actual cost.
+
+\emph{Windows and extraction.} The reset excess in
+\eqref{eq:resets} is unchanged. In the limit of \crefsec{sec:reset},
+each interval of $n$ logical payments occurs as $Ln$ aligned ticks
+in a sufficiently long run. A physical window bound $N$ therefore
+gives the logical bound $\ceil{N(k)/L}$ at precision $2^{-k}$.
+Conversely, in a single run at minimum cost, a window contains at
+most $2L$ ticks in partial payment blocks besides the fixed startup.
+This bounded error preserves computable moduli.
+
+In \crefsec{sec:separation} we count a row of a unary choice only
+when its \emph{payment} is complete, even if the choice itself is
+unfinished. Every completed choice in the limit occurs together
+with all its payments in a longer original prefix. Thus the same
+bound computable in $\halt$ applies.
+
+\emph{Product tests.} The choice in \crefsec{sec:joint} stays
+fixed throughout each row and until reset. Initialization, loading
+and product tests in \lref{lem:machine} occur at row ends, with
+positive scalar waiting updates between them. In particular, the
+first test of a proposed period precedes its first payment. For
+a proposal at distance $d(s)>0$ write $T=C(s,M)(m+1)^a$ for
+\eqref{eq:reject}.
+At most $LT$ ticks can pay for that period, even allowing a
+partial last payment. In \pref{prop:fast} the $D$ full-cost
+preparation outputs give $LD$ payment ticks before any such
+charge. Their surplus relative to $b$ covers the deficit relative
+to $s+d(s)\one$, since $LD(1-\beta)\ge LB(s,M)\ge Ld(s)T$.
+For $d(s)=0$ there is no deficit.
+Only a finite phase and one delayed command have been added to
+the implementations in \tref{thm:range}.
+\end{proof}
+
+\subsection{Pricing every edge of the graph}\label{sec:allpriced}
+We now use the same two incoming links for verification and data.
+In the first half of a frame every edge operates at full load.
+Only after verification can the alphabet size decrease. In
+Figure~\ref{fig:price} the two edges entering $D_1$ carry the
+queries, and $e_{ij}$ runs from $S_i$ to $D_j$. Each data slot
+requires a fresh bit at every tick. A slot marked \emph{singleton}
+requires no bit, though the calendar may provide extra capacity.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[>=Stealth,thick,x=1cm,y=1cm,
+ dot/.style={circle,draw,minimum size=7mm,inner sep=1pt},
+ query/.style={->,draw=blue!72!black},every node/.style={font=\small}]
+ \node[dot] (a) at (0,1.4) {$S_1$};
+ \node[dot] (b) at (0,0) {$S_2$};
+ \node[dot] (c) at (2.8,1.4) {$D_1$};
+ \node[dot] (d) at (2.8,0) {$D_2$};
+ \draw[->] (b) -- (d);
+ \draw[->] (a) -- (d);
+ \draw[query] (a) -- (c);
+ \draw[query] (b) -- (c);
+ \node at (6.1,2.18) {$L$ ticks};
+ \node at (8.65,2.18) {$L$ ticks};
+ \foreach \row/\edge/\kind/\out in {
+     0/11/query/1,1/21/query/0,2/12/data/0,3/22/data/1} {
+   \pgfmathsetmacro\yy{1.88-.58*\row}
+   \node at (4.31,\yy-.29) {$e_{\edge}$};
+   \ifnum\row<2
+    \fill[blue!12] (4.85,\yy) rectangle (7.35,\yy-.58);
+   \else
+    \fill[black!5] (4.85,\yy) rectangle (7.35,\yy-.58);
+   \fi
+   \draw (4.85,\yy) rectangle (7.35,\yy-.58);
+   \node at (6.10,\yy-.29) {\kind};
+   \ifnum\out=1
+    \fill[teal!18] (7.35,\yy) rectangle (9.95,\yy-.58);
+    \node at (8.65,\yy-.29) {data};
+   \else
+    \node at (8.65,\yy-.29) {singleton};
+   \fi
+   \draw (7.35,\yy) rectangle (9.95,\yy-.58);
+ }
+\end{tikzpicture}
+\caption{Minimum demands in a frame with $d_{11}=d_{22}=1$ and $d_{12}=d_{21}=0$.}
+\label{fig:price}
+\end{figure}
+
+\begin{proof}[Proof of \tref{thm:arch}\textup{(3)}]
+We first compute the cost of a frame, including any interrupted
+frame. We then bound the deficit of an incorrect proposal and
+transfer the window bounds and the closure to the new rates.
+
+\parthead{Step 1. Complete and interrupted frames}
+We allocate $2L$ ticks to each logical command. In the first $L$
+ticks we perform the test of \lref{lem:anchors}, requiring an
+independent fresh bit on every remaining edge at each tick.
+During the next $L$ ticks a verified output $d_e=1$ requires a fresh
+bit on edge $e$ at every tick. For $d_e=0$ the minimum alphabet
+size is one. Our protocol uses precisely these minima on all edges,
+including the two query edges. A reset requires one bit per edge
+and may interrupt either half.
+
+Consecutive labels as in \eqref{eq:labels} retain the command and
+finite answers until the next query. The probes in \eqref{eq:probe}
+retain the inputs for the wildcard test across the longer row
+spacing. Even if the calendar allows extra letters during data
+transmission, we can fix the entire past when applying the
+forced-input argument at the next query bit.
+
+Write $\Phi(x)=(\one+x)/2$. A complete frame costs at least
+$2L\Phi(d)$, and the intended protocol attains this bound.
+In an initial part of $j$ ticks the minimum coordinate cost is
+\begin{equation}\label{eq:frame}
+            \min(j,L)+(j-L)_+d_e\ \ge\ j\Phi(d_e)
+                         \qquad(0\le j\le2L).
+\end{equation}
+With $S_k,P_k$ as in \crefsec{sec:merge}, the minimum cost of
+$k$ complete frames after a reset is $L(k\one+S_k)$. Suppose
+we see $j$ more ticks. If $0\le j<L$, we add $j\one$ without
+using the unverified command. If $L\le j\le2L$, the command has
+passed its check and \eqref{eq:frame} gives the lower bound
+\[
+ (2L-j)\frac{k\one+S_k}{2}
+     + j\frac{(k+1)\one+S_{k+1}}{2}.
+\]
+By \eqref{eq:prefix} we may replace $S$ by $P$ in both lower
+bounds. We have thus assigned $\Phi(p_i)$ per tick of each verified
+frame and $\one$ per tick of a final unfinished checking half.
+Each reset still costs $\one$. Relative to $\Phi(R)$ the excess
+at the support \eqref{eq:normal} is half its previous value, hence
+at least $(1-h)/2$ per reset. With no generator, no verified
+command reduces any demand.
+
+\parthead{Step 2. The cost of a rejected proposal}
+The product updates of \lref{lem:machine} occur at the ends of the
+checking halves, with positive scalar waiting updates between them.
+The first test of a proposed period thus precedes its first data
+half. If $d(s)>0$, at most $T$ frames can reach this payment phase,
+where $T$ is the test bound \eqref{eq:reject}. Relative to $\Phi(b)$
+the $D$ preceding full-cost frames of \pref{prop:fast} contribute
+a surplus of at least $2LD(1-\beta)/2$ per edge. Relative to
+$\Phi(s+d(s)\one)$ the deficit is at most $2LTd(s)/2$, by the
+interpolation in Step~1 and the prefix bound for $W_s$. Since
+$D(1-\beta)\ge d(s)T$, the surplus covers the deficit even if the
+last frame is interrupted. For $d(s)=0$ the prefix bound alone
+suffices.
+
+\parthead{Step 3. Window bounds}
+At a boundary we extract a limit of complete frames from arbitrarily
+long runs. Each interval of $n$ logical commands occurs in the
+original word as $2Ln$ ticks. An average cost of at most
+$\Phi(R)+2^{-k-1}\one$ on these ticks bounds the average logical
+demand by $R+2^{-k}\one$, since inverting $\Phi$ doubles the error.
+Thus a physical modulus $N$ gives the logical modulus
+$\ceil{N(k+1)/(2L)}$. Conversely, in a single verified execution
+the two incomplete end frames cost at most $4L$ extra bits per edge.
+The fixed scale and this computable error bound preserve all the
+upper constructions, including type $\D$. For the upper inclusion
+on the boundary we apply Sections~\ref{sec:reset} and
+\ref{sec:separation} to the extracted logical runs, counting only
+complete frames for the unary choices.
+
+\parthead{Step 4. Closure}
+Suppose $K_\tau\ne\varnothing$. By the physical prefix bounds, every
+successful finite table at specification $\tau$ has mean in the
+closed convex upper set $\Phi(K_\tau)$. Hence the ambient closure
+is contained in this set by \eqref{eq:closure}. Conversely, the
+strict periods of \crefsec{sec:joint}\textup{(1)} approximate each
+transformed generator from above. If $K_\tau$ is empty, the full
+load excludes the entire box. In either case
+\[
+ \Phi(I)\cap\cl\Reg_\tau^\X=\Phi(I\cap K_\tau).
+\]
+Without the product test, the finite delay chains still forget
+their initial values in bounded time. We extend the weighted
+norm estimate of \lref{lem:machine} to these chains by assigning
+successively smaller positive weights to their coordinates.
+\end{proof}
+
+For the graph with two sources and two sinks in \eqref{eq:line}
+we use the two edges entering the first sink for queries.
+The four rates $\Phi(x(t))$ in \eqref{eq:featured} have row and
+column sums $3/2$, with no auxiliary edge. The five reductions and
+the non-Borel section of \crefsec{sec:hardness} are preserved by
+\eqref{eq:featured}. This proves the rate assertions of
+\tref{thm:levels}.
+
+For \pref{prop:nonselection}, the source issuing the commands still
+has no inputs. We test persistence on complete frames after a reset.
+This condition is Borel, and by \eqref{eq:frame} we recover the same
+limiting runs. In the forward direction each physical table entry
+uses only a finite portion of the logical execution. The common
+radius remains $3/2$. For the reserve row alone we still obtain
+all the lower bounds with bounded plant memory, with a bound
+depending on the finite code for a triple.
