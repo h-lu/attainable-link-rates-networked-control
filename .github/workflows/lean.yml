@@ -16,18 +16,25 @@ jobs:
       matrix:
         include:
           - config: formalization/RateReview/A/comparator.json
+            metadata: formalization/RateReview/A/formalization.yaml
             request: lnk020261227
           - config: formalization/RateReview/B/comparator.json
+            metadata: formalization/RateReview/B/formalization.yaml
             request: lnk120261227
           - config: formalization/RateReview/C/comparator.json
+            metadata: formalization/RateReview/C/formalization.yaml
             request: lnk220261227
           - config: formalization/RateReview/D/comparator.json
+            metadata: formalization/RateReview/D/formalization.yaml
             request: lnk320261227
           - config: formalization/RateReview/E/comparator.json
+            metadata: formalization/RateReview/E/formalization.yaml
             request: lnk420261227
           - config: formalization/RateReview/F/comparator.json
+            metadata: formalization/RateReview/F/formalization.yaml
             request: lnk520261227
           - config: formalization/RateReview/G/comparator.json
+            metadata: formalization/RateReview/G/formalization.yaml
             request: lnk620261227
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
@@ -37,4 +44,4 @@ jobs:
       request_id: ${{ matrix.request }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: ${{ format('{{"comparator_config_path":"{0}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config) }}
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}
