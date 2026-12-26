@@ -64,3 +64,17 @@ python3 -B verification/run.py
 The paper contains the analytical proofs and an AI-use declaration. The finite checks independently reproduce the specified finite identities and examples, not a formal proof assistant certificate.
 
 Paper and LaTeX manuscript: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Accompanying scripts and data are provided for reproducibility.
+
+
+## Lean formalization
+
+[![Lean verification](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml)
+
+**18/18 main targets proved.** The 18 frozen targets of Theorems A–G for attainable link rates in networked control. The exact proof declarations have been checked locally using Lean checker, Con-Ron and NanoDa, with only the three standard Lean axioms.
+
+- [Lean source and reproduction guide](formalization/README.md)
+- [Exact proof-source manifest](formalization/PROOF-SOURCES.sha256)
+- [Formalization metadata](formalization/formalization.yaml)
+- [Continuous integration](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml)
+
+Original Lean source is released under Apache-2.0; the original paper and other assets retain their existing terms.

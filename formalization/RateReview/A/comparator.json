@@ -1,0 +1,12 @@
+{
+  "challenge_module": "RateReview.A.Challenge",
+  "solution_module": "RateReview.A.Solution",
+  "theorem_names": [
+    "Attainable.theorem_A"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

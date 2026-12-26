@@ -1,0 +1,30 @@
+Attainable Link Rates for Robust Invariance in Networked Control
+Lean formalization, maintained by Haibo Lu.
+
+Mathematical source
+Haibo Lu, Attainable Link Rates for Robust Invariance in Networked Control,
+23 December 2026, https://doi.org/10.5281/zenodo.25549528
+https://github.com/h-lu/attainable-link-rates-networked-control/tree/0140ec8d041e7720ba6667b91e98aef4c1cc3a24
+Paper and manuscript licensed under Creative Commons Attribution 4.0
+International, https://creativecommons.org/licenses/by/4.0/ .
+Changes here are independent notation, coding of inputs, Lean definitions,
+grouping of the statements and explanations. The paper files are unchanged.
+The code license does not relicense the original work or the old projects.
+
+Prior formalizations
+Haibo Lu, The Exact Complexity of Global Controllability for Polynomial Systems
+https://github.com/h-lu/polynomial-global-controllability/tree/28eea9b3d16de729affffac7ca5adb4ee4b70c1c
+Apache License 2.0, full text in LICENSE. Bridge/Hierarchy.lean is the source
+for the Pi2 convention. The completeness interface is adapted to require
+reductions to land on admissible codes. No proof from this work is included.
+
+Haibo Lu, fixed-input-global-controllability
+https://github.com/h-lu/fixed-input-global-controllability/tree/9059e35ad935f14de644d40989340ba94cd61cd5
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .
+Used for comparison of the finite rational input and hierarchy interfaces.
+No source or proof from this work is distributed here.
+
+See REUSE.md and evidence/environment/versions.json for Lean and the pinned
+Mathlib dependency closure. No external checkout, built library or checker
+binary is redistributed in the source bundle. Copyright and license terms of
+the external distributions remain with their respective authors.

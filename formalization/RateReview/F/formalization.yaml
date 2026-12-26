@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: Theorem F. A sharp threshold for cumulative excess
+  description: The Lean development proves all 18 frozen targets across Theorems A–G,
+    covering exact membership complexity, simultaneous realization, non-Borel sections,
+    window lower bounds, graph restrictions, cumulative excess, and joint convex targets.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.LO
+  - cs.SY
+  msc2020:
+  - 93B70
+  - 93C55
+  - 03D55
+  - 03E15
+  - 03D78
+  - 03D30
+sources:
+- title: Attainable Link Rates for Robust Invariance in Networked Control
+  type: paper
+  authors:
+  - Haibo Lu
+  id: 10.5281/zenodo.25549528
+  location: https://doi.org/10.5281/zenodo.25549528
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization, source development and computational
+    verification.
+review:
+  status: Local proof verification completed
+  notes: 3 target declarations proved and checked by Lean checker, Con-Ron and NanoDa.
+    The proof declarations use only propext, Quot.sound and Classical.choice.
+alignment:
+  statements:
+  - source: Attainable.theorem_F1
+    lean: Attainable.theorem_F1
+    module: RateReview.F.Solution
+    status: proved
+  - source: Attainable.theorem_F2
+    lean: Attainable.theorem_F2
+    module: RateReview.F.Solution
+    status: proved
+  - source: Attainable.theorem_F3
+    lean: Attainable.theorem_F3
+    module: RateReview.F.Solution
+    status: proved

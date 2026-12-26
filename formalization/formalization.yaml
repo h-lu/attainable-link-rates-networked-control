@@ -1,0 +1,118 @@
+version: v0.4
+project:
+  name: Attainable Link Rates for Robust Invariance in Networked Control
+  description: The Lean development proves all 18 frozen targets across Theorems A–G,
+    covering exact membership complexity, simultaneous realization, non-Borel sections,
+    window lower bounds, graph restrictions, cumulative excess, and joint convex targets.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.LO
+  - cs.SY
+  msc2020:
+  - 93B70
+  - 93C55
+  - 03D55
+  - 03E15
+  - 03D78
+  - 03D30
+sources:
+- title: Attainable Link Rates for Robust Invariance in Networked Control
+  type: paper
+  authors:
+  - Haibo Lu
+  id: 10.5281/zenodo.25549528
+  location: https://doi.org/10.5281/zenodo.25549528
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization, source development and computational
+    verification.
+review:
+  status: Local proof verification completed
+  notes: 18 target declarations proved and checked by Lean checker, Con-Ron and NanoDa.
+    The proof declarations use only propext, Quot.sound and Classical.choice.
+alignment:
+  statements:
+  - source: Attainable.theorem_A
+    lean: Attainable.theorem_A
+    module: RateReview.A.Solution
+    status: proved
+  - source: Attainable.theorem_B_closure
+    lean: Attainable.theorem_B_closure
+    module: RateReview.B.Solution
+    status: proved
+  - source: Attainable.theorem_B
+    lean: Attainable.theorem_B
+    module: RateReview.B.Solution
+    status: proved
+  - source: Attainable.theorem_B_boundary
+    lean: Attainable.theorem_B_boundary
+    module: RateReview.B.Solution
+    status: proved
+  - source: Attainable.theorem_C
+    lean: Attainable.theorem_C
+    module: RateReview.C.Solution
+    status: proved
+  - source: Attainable.theorem_D1
+    lean: Attainable.theorem_D1
+    module: RateReview.D.Solution
+    status: proved
+  - source: Attainable.theorem_D2
+    lean: Attainable.theorem_D2
+    module: RateReview.D.Solution
+    status: proved
+  - source: Attainable.theorem_D3
+    lean: Attainable.theorem_D3
+    module: RateReview.D.Solution
+    status: proved
+  - source: Attainable.theorem_E
+    lean: Attainable.theorem_E
+    module: RateReview.E.Solution
+    status: proved
+  - source: Attainable.theorem_F1
+    lean: Attainable.theorem_F1
+    module: RateReview.F.Solution
+    status: proved
+  - source: Attainable.theorem_F2
+    lean: Attainable.theorem_F2
+    module: RateReview.F.Solution
+    status: proved
+  - source: Attainable.theorem_F3
+    lean: Attainable.theorem_F3
+    module: RateReview.F.Solution
+    status: proved
+  - source: Attainable.theorem_G1_range
+    lean: Attainable.theorem_G1_range
+    module: RateReview.G.Solution
+    status: proved
+  - source: Attainable.theorem_G2_G4_range
+    lean: Attainable.theorem_G2_G4_range
+    module: RateReview.G.Solution
+    status: proved
+  - source: Attainable.theorem_G1_graph
+    lean: Attainable.theorem_G1_graph
+    module: RateReview.G.Solution
+    status: proved
+  - source: Attainable.theorem_G2_G3_G4_graph
+    lean: Attainable.theorem_G2_G3_G4_graph
+    module: RateReview.G.Solution
+    status: proved
+  - source: Attainable.theorem_G1_burst
+    lean: Attainable.theorem_G1_burst
+    module: RateReview.G.Solution
+    status: proved
+  - source: Attainable.theorem_G5
+    lean: Attainable.theorem_G5
+    module: RateReview.G.Solution
+    status: proved

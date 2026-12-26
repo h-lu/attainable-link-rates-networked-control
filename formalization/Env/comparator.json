@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Env.Challenge",
+  "solution_module": "Env.Solution",
+  "theorem_names": ["RateEnvironment.smoke"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

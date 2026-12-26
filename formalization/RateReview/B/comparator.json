@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RateReview.B.Challenge",
+  "solution_module": "RateReview.B.Solution",
+  "theorem_names": [
+    "Attainable.theorem_B_closure",
+    "Attainable.theorem_B",
+    "Attainable.theorem_B_boundary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RateReview.G.Challenge",
+  "solution_module": "RateReview.G.Solution",
+  "theorem_names": [
+    "Attainable.theorem_G1_range",
+    "Attainable.theorem_G2_G4_range",
+    "Attainable.theorem_G1_graph",
+    "Attainable.theorem_G2_G3_G4_graph",
+    "Attainable.theorem_G1_burst",
+    "Attainable.theorem_G5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
