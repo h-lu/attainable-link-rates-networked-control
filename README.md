@@ -1,5 +1,9 @@
 # Attainable Link Rates for Robust Invariance in Networked Control
 
+[![Lean verification](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/attainable-link-rates-networked-control/actions/runs/52027042222)
+
+**Formalization scope:** 18 frozen target declarations of Theorems A–G passed official verification. [official run](https://github.com/h-lu/attainable-link-rates-networked-control/actions/runs/52027042222).
+
 **Haibo Lu** · Shanghai Institute of Technology
 
 [Zenodo DOI (v1.0.0)](https://doi.org/10.5281/zenodo.25549528) · [Hexagon (v1)](https://hexagonmath.org/2612.06362v1) · [Read the paper (PDF, 60 pages)](Attainable-Link-Rates.pdf) · [Complete LaTeX and reproducibility archive](Attainable-Link-Rates-reproduction.zip) · [Reproduction instructions](reproduction/README.md)
@@ -68,7 +72,7 @@ Paper and LaTeX manuscript: Creative Commons Attribution 4.0 International ([CC 
 
 ## Lean formalization
 
-[![Lean verification](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/attainable-link-rates-networked-control/actions/workflows/lean.yml)
+
 
 **18/18 main targets proved.** The 18 frozen targets of Theorems A–G for attainable link rates in networked control. The exact proof declarations have been checked locally using Lean checker, Con-Ron and NanoDa, with only the three standard Lean axioms.
 
